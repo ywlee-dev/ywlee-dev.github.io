@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능 1 켤 때 — 설정 부서 (기계로 보기)</title>
+<!-- box.css 를 그대로 넣음 — 파일로 바로 열어도(미리보기 · 더블클릭) 모양이 나오게. box.css 를 고치면 여기도 -->
+<style>
+/* 코드 지도 공용 모양 — 00-기초.html 과 같다 */
+:root { --bg:#15171c; --fg:#e8e6df; --muted:#a09e95; --line:#3a3d45; --card:#1c1f25; --sea:#101216; --off:#77746c; --metal:#8a877d; --hot:#f0a040; --bad:#f0605c; --hi:#57491c;
+    --wire:#c9974d; --wire-bg:#2a2117; --rule:#5aa7ec; --rule-bg:#142636; --mech:#45bda3; --mech-bg:#12302b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f7f6f2; --fg:#2a2a28; --muted:#6b6a64; --line:#cfcdc4; --card:#fff; --sea:#eef1f3; --off:#a5a299; --metal:#b8b4a8; --hot:#c25e00; --bad:#c0392b; --hi:#ffe9a8;
+    --wire:#8a5a14; --wire-bg:#fbf3e6; --rule:#185fa5; --rule-bg:#e6f1fb; --mech:#0f6e56; --mech-bg:#e1f5ee; } }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; padding:24px 20px 60px; max-width:860px; background:var(--bg); color:var(--fg); font:17px/1.7 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:20px; margin:0 0 4px; } h2 i { font-style:normal; color:var(--hot); margin-right:8px; }
+  p { margin:6px 0; } a { color:inherit; } .sub { color:var(--muted); font-size:14px; }
+  section { margin:34px 0 0; }
+  code, pre { font:14px/1.65 Consolas,"D2Coding",monospace; }
+  .w { color:var(--wire); } .r { color:var(--rule); } .e { color:var(--mech); } b.w, b.r, b.e { font-weight:700; }
+  .fig { overflow-x:auto; border-radius:12px; background:var(--sea); margin:10px 0 0; } .fig svg { display:block; width:100%; height:auto; }
+  svg text { font-family:inherit; }
+  .now { margin:8px 0 0; padding:10px 14px; border:2px solid var(--hot); border-radius:10px; background:var(--card); }
+  .now pre { margin:0; font-size:16px; font-weight:700; white-space:pre-wrap; overflow-wrap:anywhere; } .now p { margin:2px 0 0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+  button { font:inherit; font-size:15px; padding:6px 14px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--fg); cursor:pointer; }
+  button[aria-pressed="true"] { border-color:var(--hot); background:var(--hi); font-weight:700; }
+  button.go { border-color:var(--hot); color:var(--hot); font-weight:700; padding:8px 20px; }
+  .dots { color:var(--muted); font-size:14px; }
+  .motto { text-align:center; font-size:19px; border:2px solid var(--hot); border-radius:12px; padding:10px; margin:14px 0 0; }
+  .all { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:10px; margin-top:8px; }
+  .all pre { margin:0; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--card); white-space:pre-wrap; overflow-wrap:anywhere; font-size:13.5px; }
+  .all span { display:block; padding:0 4px; border-radius:4px; } .all span.on { background:var(--hi); }
+  ol.q { padding-left:0; list-style:none; counter-reset:q; } ol.q li { counter-increment:q; padding:6px 0 6px 40px; position:relative; }
+  ol.q li::before { content:counter(q); position:absolute; left:0; top:8px; width:27px; height:27px; line-height:27px; text-align:center; border-radius:14px; background:var(--hot); color:var(--bg); font-weight:700; }
+  table { border-collapse:collapse; width:100%; font-size:15.5px; } td,th { text-align:left; padding:7px 10px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-weight:400; }
+  details { border:1px solid var(--line); border-radius:12px; background:var(--card); margin-top:12px; padding:0 16px; } summary { cursor:pointer; padding:12px 0; font-weight:700; } details[open] { padding-bottom:12px; }
+  .hint { display:none; }
+  .flow { stroke-dasharray:8 5; animation:f .7s linear infinite; } @keyframes f { to { stroke-dashoffset:-13; } }
+  @media (prefers-reduced-motion:reduce) { .flow { animation:none; } }
+  @media (max-width:720px) { body { padding:16px 12px 40px; } .fig svg { min-width:620px; } .all { grid-template-columns:1fr; } .hint { display:block; text-align:center; } }
+  /* 팀 지도 */
+  body { max-width:940px; padding-bottom:220px; }
+  .man { cursor:pointer; } g.man.lit > rect { stroke:var(--hot); stroke-width:4.5; }
+  .peek { position:fixed; left:50%; transform:translateX(-50%); bottom:10px; width:min(860px,calc(100% - 20px)); max-height:40vh; overflow:auto; background:var(--card); border:2px solid var(--hot); border-radius:12px; padding:10px 14px; }
+  .peek pre { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  @media (max-width:720px) { .fig svg { min-width:760px; } }
+</style>
+<style>
+  .cap2 { color:var(--muted); font-size:14px; margin:14px 0 0; }
+  .part, .man { cursor:pointer; }
+  .man.off, .ln.off { opacity:.45; }
+  .case { margin-top:6px; }
+  .all .lab { color:var(--muted); font-size:13px; margin:0 0 2px; }
+  @media (max-width:720px) { .fig svg { min-width:720px; } }
+</style>
+</head>
+<body>
+<p class="sub"><a href="./">← 앱 구조</a> · <a href="basics.html">기초</a> · 장비연결 관제 (연습)</p>
+<h1>기능 1 켤 때 — 설정 부서</h1>
+<p>앱을 켜면 설정 부서가 <b>config.json 을 읽고, 룰에 묻고, 포트 숫자를 들고 있는다.</b> <b>다음 걸음 ▶</b>을 누르면 기계 · 지도 · 코드가 같이 켜진다.</p>
+<p class="sub">config.json 에 무엇이 적혀 있는지 골라 보자 — 누르면 처음부터 "딸깍"까지 저절로 넘어가고, 레버가 다른 쪽으로 꺾인다.</p>
+<div class="row case" id="cases"></div>
+
+<p class="cap2">🔧 기계로 보면</p>
+<div class="fig"><svg id="mach" viewBox="0 0 900 520" role="img" aria-label="뇌가 손잡이를 당기면 배선이 설정 파일을 읽고 룰에 물어 레버를 꺾어 포트 숫자를 들고 있는 기계 그림"></svg></div>
+
+<div class="now"><p id="say" aria-live="polite"></p></div>
+<div class="row"><button class="go" id="next">다음 걸음 ▶</button><button id="back">◀ 앞</button><span class="dots" id="dots"></span></div>
+
+<div class="all">
+  <div><p class="lab">🔌 config.wiring.js — 배선 (지금 줄이 노랗게)</p><pre id="wcode"></pre></div>
+  <div><p class="lab" id="olab"></p><pre id="ocode"></pre></div>
+</div>
+
+<p class="cap2">🗺️ 지도에서는 이렇게 줄여 그린다 — 칸 하나 = 파일 하나 (칸 · 부품을 누르면 그 파일 전체)</p>
+<div class="fig"><svg id="map" viewBox="0 0 900 500" role="img" aria-label="설정 부서 지도: main.js, config.wiring, config-file.mech, config.rules, 그 아래 창구 복도의 ipcMain"></svg></div>
+<p class="sub hint">↔ 그림은 옆으로 밀 수 있어요</p>
+
+<p class="motto"><b class="r">룰</b>이 정하고, <b class="w">배선</b>이 잇고, <b class="e">장비</b>가 움직인다.</p>
+
+<details><summary>이 장 밖의 칸</summary>
+  <p>설정 부서 <b>밖 0칸</b> — 이 부서 파일 셋은 다 나온다. 다만 이번에 안 쓰는 일이 있다.</p>
+  <ul>
+    <li><code>config.rules</code> 는 포트 말고도 식별자 · USV_ID · 테마 칸을 같이 검사한다 → 기능 3(테마) · 4(릴레이) · 9(설정 저장)에서 쓴다.</li>
+    <li><code>config-file.mech</code> 가 돌려주는 <code>broken</code>(깨진 이유)은 아직 아무도 안 본다 → 기능 9 깨진 파일 안내.</li>
+    <li>③ 창구에 선 꽂기(<code>ipcMain.handle('get-app-config', …)</code>)와 🧠 <code>main.js</code> 는 아직 짜지 않았다(점선).</li>
+  </ul>
+</details>
+<details><summary>개발자 말로는</summary>
+  <table>
+    <tr><th>기계</th><th>코드</th></tr>
+    <tr><td>🧠 손잡이를 당긴다</td><td><code>startConfigRoom({ configPath })</code> 부름 — 켜는 입구</td></tr>
+    <tr><td>서류철을 연다</td><td><code>readConfigFile(configPath)</code> 부름 → <code>{ data, broken }</code> 돌려받음</td></tr>
+    <tr><td>룰 카드에 묻는다</td><td><code>validateConfig(read.data)</code> — 순수 함수</td></tr>
+    <tr><td>레버가 딸깍</td><td>룰 안의 <code>isValidPort(port) ? port : 9505</code> 가 고른 값</td></tr>
+    <tr><td>들고 있는 칸</td><td>배선 안의 <code>const config</code> — 클로저. <code>get: () =&gt; config</code> 로 내준다</td></tr>
+  </table>
+  <p class="sub">진짜 기계와 다른 점: 레버는 그림이고, 코드에서는 룰이 고른 <b>값</b>이 그대로 돌아온다. 갈래를 고르는 <code>if</code> 는 룰 안에 있고 배선에는 없다.</p>
+</details>
+
+<div id="peek" class="peek" hidden></div>
+
+<!-- 파일 내용 — 그림을 만들 때 진짜 파일에서 그대로 넣었다 (2026-11-30) -->
+<script type="application/json" id="src">{"config.wiring":"// 🔌 배선 — 설정 방 배선 (코드 지도 카드 ②)\n// 스스로 일하지 않는다. 장비 · 지침서를 가져와서 잇기만 한다 — 📞 부름 하나, 📘 물음 하나.\n// 직접 만드는 함수는 둘뿐: 켜는 손잡이 startConfigRoom() 과 한 줄 콜백 get.\n// 어느 파일을 읽을지(configPath)는 ① main.js 가 정해 건넨다. 깨진 파일 안내는 기능 9 에서.\n\nconst { readConfigFile } = require('./config-file.mech.js'); // ⚙️ 설정 파일 장비\nconst { validateConfig } = require('./config.rules.js'); // 📘 설정 검사 지침서\n\nfunction startConfigRoom({ configPath }) { // 켜는 손잡이 — ①이 부르는 입구\n  const read = readConfigFile(configPath); // 📞 설정 파일아, 읽어 → { data, broken }\n  const config = validateConfig(read.data); // 📘 설정 검사 지침서야, 괜찮아?\n  return { get: () => config }; // ↳ 들고 있다가 달라면 내줌 (한 줄 콜백)\n}\n\nmodule.exports = { startConfigRoom };\n","config.rules":"// 📘 지침서 — 설정 검사 (설정 방)\n// 기준 · 숫자만 적혀 있다. 아무에게도 시키지 않고, 물으면 답만 한다(순수 함수 — 파일 · 화면 모름).\n// \"이 값 괜찮아?\" → 맞으면 그대로, 아니면 기본값. 없음 · 깨짐(= 빈 칸)이면 전부 기본값.\n// 기능 1 은 포트만 쓰지만, 같은 파일의 다른 칸(식별자 · 테마)도 이 지침서 하나가 맡는다 — 기능 3 · 4 · 9 가 쓴다.\n// 원본: usv-device-status-vue/electron/config/config-validator.js (기준 · 값 그대로)\n\nconst DEFAULT_CONFIG = Object.freeze({\n  socketServer: Object.freeze({ host: '0.0.0.0', port: 9505 }), // 9505 — 화면 쪽 header.rules.js 의 \"아직 안 왔을 때\"와 같아야 한다\n  protocol: Object.freeze({ srcHeader: '$CCS5', usvId: 0 }),\n  ui: Object.freeze({ theme: 'dark' }),\n});\n\nconst THEMES = new Set(['dark', 'light']);\n\n/**\n * @param {object | null} candidate  설정 파일에서 읽은 날것 (없음 · 깨짐이면 null)\n * @returns 모든 칸이 맞는 값으로 채워진 설정\n */\nfunction validateConfig(candidate) {\n  const socketServer = candidate?.socketServer || {};\n  const protocol = candidate?.protocol || {};\n  const ui = candidate?.ui || {};\n\n  return {\n    socketServer: {\n      host: isValidHost(socketServer.host) ? socketServer.host.trim() : DEFAULT_CONFIG.socketServer.host,\n      port: isValidPort(socketServer.port) ? socketServer.port : DEFAULT_CONFIG.socketServer.port,\n    },\n    protocol: {\n      srcHeader: isValidHeader(protocol.srcHeader) ? protocol.srcHeader.trim() : DEFAULT_CONFIG.protocol.srcHeader,\n      usvId: isValidUsvId(protocol.usvId) ? protocol.usvId : DEFAULT_CONFIG.protocol.usvId,\n    },\n    ui: {\n      theme: THEMES.has(ui.theme) ? ui.theme : DEFAULT_CONFIG.ui.theme,\n    },\n  };\n}\n\n// 칸마다 기준 — 바꿀 일이 생기면 여기만 고친다\nfunction isValidHost(host) {\n  return typeof host === 'string' && host.trim().length > 0;\n}\n\nfunction isValidPort(port) {\n  return Number.isInteger(port) && port >= 1 && port <= 65535;\n}\n\nfunction isValidHeader(header) {\n  return typeof header === 'string' && /^\\$[A-Za-z0-9_]+$/.test(header.trim());\n}\n\nfunction isValidUsvId(usvId) {\n  return Number.isInteger(usvId) && usvId >= 0;\n}\n\nmodule.exports = { DEFAULT_CONFIG, THEMES, validateConfig };\n","config-file.mech":"// ⚙️ 장비 — 설정 파일 읽기 (설정 방)\n// 시키면 config.json 을 읽어 날것 그대로 돌려준다. 값이 맞는지는 모른다 — 그건 📘 config.rules.js 가 안다.\n// 구분하는 것은 셋뿐: 읽었다 · 없다 · 깨졌다. 깨진 이유는 짧게 돌려주고, 알릴지 말지는 정하지 않는다.\n// 원본: usv-device-status-vue/electron/config/config-manager.js 의 readFile()\n\nconst fs = require('fs');\n\n/**\n * @param {string} configPath  config.json 경로 (어디인지는 배선이 정한다)\n * @returns {{ data: object | null, broken: string | null }}\n *   읽었다 → data = 파일 내용, broken = null\n *   없다   → data = null,      broken = null\n *   깨졌다 → data = null,      broken = 짧은 이유\n */\nfunction readConfigFile(configPath) {\n  let text;\n  try {\n    text = fs.readFileSync(configPath, 'utf8');\n  } catch (error) {\n    if (error.code === 'ENOENT') return { data: null, broken: null };\n    return { data: null, broken: error.code || 'read error' };\n  }\n\n  let data;\n  try {\n    data = JSON.parse(text.replace(/^﻿/, '')); // 메모장이 붙이는 BOM 은 오류가 아니다\n  } catch {\n    return { data: null, broken: 'JSON 오류' };\n  }\n  if (!data || typeof data !== 'object' || Array.isArray(data)) return { data: null, broken: 'JSON 모양이 아님' };\n  return { data, broken: null };\n}\n\nmodule.exports = { readConfigFile };\n"}</script>
+<script>
+(() => {
+const $ = (i) => document.getElementById(i);
+const SRC = JSON.parse($('src').textContent);
+const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const tx = (x,y,s,o={}) => `<text x="${x}" y="${y}" style="font-size:${o.z||13}px;text-anchor:${o.a||'middle'};fill:${o.f||'var(--fg)'};${o.b?'font-weight:700;':''}${o.m?'font-family:Consolas,monospace;':''}${o.i?'font-style:italic;':''}">${esc(s)}</text>`;
+const bx = (x,y,w,h,f,s,r=6,k=2,e='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${k}" ${e}/>`;
+const ln = (d,on,o={}) => `<path d="${d}" fill="none" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="${on?5:4}" stroke-linejoin="round" ${o.e||''}/>` + (on===2?dot(d):'');
+const sc = (x,y) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--metal)" stroke="var(--off)"/><path d="M${x-5} ${y-5}L${x+5} ${y+5}" stroke="#333" stroke-width="2"/>`;
+const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>';
+// 흐르는 중(on===2) = 실선 위로 쪽지(점)가 굴러감. 점선은 '짤 예정' 뜻으로만 쓴다
+const dot = (d) => `<circle r="6" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"><animateMotion dur="1.1s" repeatCount="indefinite" path="${d}"/></circle>`;
+const arrow = (d,on,dash) => `<path d="${d}" fill="none" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="3.5" marker-end="url(#ah)" ${dash?'stroke-dasharray="6 5"':''}/>` + (on&&!dash?dot(d):'');
+const paper = (x,y,on) => `<path d="M${x-13} ${y-18}H${x+6}L${x+13} ${y-11}V${y+18}H${x-13}Z" fill="${on?'#ffd24d55':'none'}" stroke="${on?'var(--hot)':'var(--mech)'}" stroke-width="2"/><path d="M${x-7} ${y-5}H${x+7}M${x-7} ${y+2}H${x+7}M${x-7} ${y+9}H${x+2}" stroke="${on?'var(--hot)':'var(--mech)'}" stroke-width="2"/>`;
+const phone = (x,y,on) => `<path d="M${x-18} ${y-4}Q${x} ${y-24} ${x+18} ${y-4}L${x+11} ${y+1}L${x+8} ${y-6}Q${x} ${y-10} ${x-8} ${y-6}L${x-11} ${y+1}Z" fill="${on?'var(--hot)':'var(--mech)'}"/><rect x="${x-13}" y="${y}" width="26" height="17" rx="3" fill="none" stroke="${on?'var(--hot)':'var(--mech)'}" stroke-width="2"/>`;
+
+// ── config.json 에 적힌 것 네 가지 (시험 test/config-room.test.js 와 같은 경우) ──
+const CASES = [
+  { tab:'19505 (맞는 값)', file:['{ "socketServer":', '  { "port": 19505 } }'], raw:'{ data: { socketServer: { port: 19505 } }, broken: null }', mret:'return { data, broken: null };   // 읽었다', q:'19505 괜찮아?', rule:0, pick:0, port:19505, valid:'isValidPort(19505)  → true  → 그대로 19505' },
+  { tab:'99999 (범위 밖)', file:['{ "socketServer":', '  { "port": 99999 } }'], raw:'{ data: { socketServer: { port: 99999 } }, broken: null }', mret:'return { data, broken: null };   // 읽었다 (틀린 값도 고치지 않는다)', q:'99999 괜찮아?', rule:1, pick:1, port:9505, valid:'isValidPort(99999) → false → DEFAULT 9505' },
+  { tab:'파일 없음', file:['(파일이 없다)'], raw:'{ data: null, broken: null }', mret:"if (error.code === 'ENOENT') return { data: null, broken: null };   // 없다", q:'빈 칸 괜찮아?', rule:2, pick:1, port:9505, valid:'candidate 가 null → 칸이 비었다 → DEFAULT 9505' },
+  { tab:'깨진 파일', file:['{ 깨진 json'], raw:"{ data: null, broken: 'JSON 오류' }", mret:"return { data: null, broken: 'JSON 오류' };   // 깨졌다", q:'빈 칸 괜찮아?', rule:2, pick:1, port:9505, valid:'candidate 가 null → 칸이 비었다 → DEFAULT 9505' },
+];
+const RULES = ['1~65535 정수 → 그대로', '아니면 → 9505', '없음 · 깨짐 → 9505'];
+const WAYS = [['그대로',500,330], ['기본값 9505',500,450]];
+
+// ── 기계 그림 ──
+function machine(n, c, pick) {
+  const hot = (k) => pick === k;
+  let h = DEFS;
+  // 🧠 뇌 (main 건물, 부서 밖)
+  h += `<g class="part" data-c="main.js">` + bx(24,12,180,46,'var(--card)',n===1||hot('main.js')?'var(--hot)':'var(--fg)',10,n===1?3:2,'stroke-dasharray="6 4"') + tx(114,41,'🧠 main.js',{b:1,m:1,z:14}) + '</g>';
+  // 부서 틀 · 복도
+  h += bx(6,74,712,440,'none','var(--line)',14,2,'stroke-dasharray="7 5"') + tx(22,100,'설정 부서',{a:'start',b:1,z:15}) + tx(22,120,'포트를 정해 들고 있는다',{a:'start',f:'var(--muted)',z:12.5});
+  h += `<rect x="728" y="74" width="166" height="440" fill="var(--mech-bg)" fill-opacity=".45"/><path d="M728 74V514M894 74V514" stroke="var(--mech)" stroke-width="3"/>` + tx(811,100,'복도 🚪 창구',{b:1,f:'var(--mech)',z:14});
+  // 📘 룰 카드
+  const ra = n===4||n===5||hot('config.rules');
+  h += `<g class="part" data-c="config.rules"><path d="M336 112H564L580 128V214H320V112Z" fill="var(--rule-bg)" stroke="${ra?'var(--hot)':'var(--rule)'}" stroke-width="${ra?3:2}"/>` + tx(450,133,'📘 룰 · config.rules',{f:'var(--rule)',b:1});
+  RULES.forEach((s,i) => { const y = 157+i*21, on = n>=5 && c.rule===i; if (on) h += bx(330,y-15,240,20,'var(--hi)','none',3,0); h += tx(450,y,s,{b:on,z:13}); });
+  h += '</g>';
+  h += arrow('M390 262V220', n===4) + arrow('M510 220V256', n===5);
+  h += tx(380,244, n>=4?c.q:'묻기', {a:'end',f:n===4?'var(--hot)':'var(--muted)',b:n===4}) + tx(522,244, n>=5?(c.pick?'9505':'그대로 '+c.port):'답', {a:'start',f:n===5?'var(--hot)':'var(--muted)',b:n===5});
+  // 🧠 → 배선 손잡이
+  h += ln('M204 35H244V300H270', n===1?2:0) + sc(270,300) + tx(236,214,'① 켜 (부름)',{a:'end',f:n===1?'var(--hot)':'var(--muted)',b:n===1});
+  // ⚙️ 장비 — 서류철
+  const mo = n===2||n===3||hot('config-file.mech');
+  h += `<g class="part" data-c="config-file.mech">` + tx(114,288,'⚙️ 장비',{f:'var(--mech)',b:1}) + bx(24,300,180,170,mo?'var(--hi)':'var(--mech-bg)',mo?'var(--hot)':'var(--mech)',7,mo?3:2) + paper(114,336,mo) + tx(114,384,'config-file.mech',{b:1,m:1,z:13});
+  c.file.forEach((s,i) => { h += tx(114,412+i*18,s,{m:1,z:11.5,f:'var(--muted)'}); });
+  h += '</g>';
+  h += arrow('M270 350H210', n===2) + tx(240,340,'② 읽어',{f:n===2?'var(--hot)':'var(--muted)',b:n===2,z:12.5});
+  h += ln('M204 430H270', n===3?2:0) + tx(237,456,'날것',{f:n===3?'var(--hot)':'var(--muted)',b:n===3,z:12.5});
+  // 🔌 배선 상자
+  const wo = hot('config.wiring');
+  h += `<g class="part" data-c="config.wiring">` + bx(270,262,430,236,'var(--wire-bg)',wo?'var(--hot)':'var(--wire)',10,wo?3.5:2.5) + tx(290,486,'🔌 배선 · config.wiring',{a:'start',f:'var(--wire)',b:1}) + '</g>';
+  h += sc(270,430) + ln('M279 430H330V390H380', n===3||n>=6?(n===3?2:1):0);
+  const joined = n>=6;
+  WAYS.forEach(([name,x,y],i) => { const on = joined && c.pick===i;
+    h += ln(i===0?'M508 330H540V372H574':'M508 450H540V408H574', on?(n===6?2:1):0);
+    h += `<circle cx="${x}" cy="${y}" r="8" fill="${on?'var(--hot)':'var(--card)'}" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="2.5"/>` + tx(x, i===0?y-16:y+28, name, {f:on?'var(--hot)':'',b:on,z:12.5}); });
+  const tip = joined ? WAYS[c.pick] : null;
+  h += `<path d="M380 390L${tip?`${tip[1]-8} ${tip[2]}`:'416 334'}" stroke="${joined?'var(--hot)':'var(--fg)'}" stroke-width="7" stroke-linecap="round"/><circle cx="380" cy="390" r="9" fill="var(--metal)" stroke="var(--off)" stroke-width="2"/>`;
+  if (n===6) h += tx(440,404,'딸깍!',{f:'var(--hot)',b:1,z:14,a:'start'});
+  // 들고 있는 칸 (배선 안의 const config)
+  h += bx(574,340,112,100,joined?'var(--hi)':'var(--card)',joined?'var(--hot)':'var(--wire)',8,2) + tx(630,360,'들고 있음',{z:12,f:'var(--muted)'}) + tx(630,402,joined?String(c.port):'—',{b:1,m:1,z:26}) + tx(630,428,'config',{m:1,z:12,f:'var(--muted)'});
+  // ③ 창구 전화기 (짤 예정)
+  h += arrow('M742 372H692', n===7, 1) + arrow('M688 408H738', n===7, 1);
+  h += `<g class="part" data-c="ipcMain">` + bx(746,340,130,100,'var(--mech-bg)',n===7||hot('ipcMain')?'var(--hot)':'var(--mech)',7,2,'stroke-dasharray="6 4"') + phone(811,372,n===7) + tx(811,422,'ipcMain',{b:1,m:1,i:1}) + '</g>';
+  h += tx(811,462,'③ ← 울림: 설정 줘',{f:n===7?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,482,'④ → 답 '+(joined?c.port:''),{f:n===7?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,502,'☐ 둘 다 짤 예정',{f:'var(--muted)',z:12});
+  $('mach').innerHTML = h;
+}
+
+// ── 줄인 지도 ──
+const K = { b:['🧠 뇌','var(--card)','var(--fg)',10], w:['🔌 배선','var(--wire-bg)','var(--wire)',8], r:['📘 룰','var(--rule-bg)','var(--rule)',22], m:['⚙️ 장비','var(--mech-bg)','var(--mech)',4] };
+const MEN = { 'main.js':['b',150,40,'',0], 'config.rules':['r',330,150,'1~65535 아니면 9505',1], 'config.wiring':['w',330,276,'잇는다',1], 'config-file.mech':['m',40,276,'config.json 읽기',1], 'ipcMain':['m',330,432,'main 쪽 전화기',0] };
+const LINES = { k:['M328 40H600V262H513','① 켜 · 부름',608,160,'start','in'], a1:['M330 262H223','② 읽어',276,254,'middle','in'], a2:['M218 290H325','날것',272,308,'middle','in'],
+  a3:['M388 239V192','③ 괜찮아? · 물음',378,222,'end','rule'], a4:['M452 187V234','답',462,216,'start','rule'], a5:['M390 402V318','④ 울림: 설정 줘',380,356,'end','hall',1], a6:['M450 318V402','답 · ☐ 짤 예정',460,356,'start','hall',1] };
+const CL = { in:'var(--hot)', rule:'var(--rule)', hall:'var(--mech)' };
+function map(l, m, pick) {
+  const all = !m.length, L = new Set(l), M = new Set(m);
+  let h = DEFS;
+  h += bx(16,78,700,268,'var(--card)','var(--wire)',14,2) + tx(34,106,'설정 부서',{a:'start',b:1,z:16.5}) + tx(34,128,'포트를 정해 들고 있는다',{a:'start',f:'var(--muted)'});
+  h += `<rect x="16" y="382" width="868" height="100" fill="var(--mech-bg)" fill-opacity=".5"/><path d="M16 382H884M16 482H884" stroke="var(--mech)" stroke-width="3"/>` + tx(34,410,'복도 🚪 창구',{a:'start',b:1,z:16.5,f:'var(--mech)'}) + tx(34,432,'두 건물을 잇는 전화',{a:'start',f:'var(--muted)'});
+  Object.entries(LINES).forEach(([k,[d,t,x,y,a,c,dash]]) => { const lit = L.has(k), dim = !all && !lit;
+    h += `<g class="ln ${dim?'off':''}"><path d="${d}" fill="none" stroke="${CL[c]}" stroke-width="${lit?5:3.5}" stroke-linejoin="round" marker-end="url(#ah)" ${dash?'stroke-dasharray="7 5"':''}/>` + (lit&&!dash?dot(d):'') + tx(x,y,t,{a,f:CL[c],b:1,z:13.5}) + '</g>'; });
+  Object.entries(MEN).forEach(([id,[k,x,cy,job,done]]) => { const q = K[k], g = job?74:54, y = cy-g/2, lit = M.has(id) || pick===id, dim = !all && !lit;
+    h += `<g class="man ${dim?'off':''}" data-c="${id}"><rect x="${x}" y="${y}" width="178" height="${g}" rx="${q[3]}" fill="${lit?'var(--hi)':q[1]}" stroke="${lit?'var(--hot)':q[2]}" stroke-width="${lit?4:2}" ${done?'':'stroke-dasharray="6 4"'}/>` + tx(x+89,y+20,q[0]+(id==='ipcMain'?' · Electron':''),{f:q[2],z:12}) + tx(x+89,y+41,id,{b:1,m:1,z:15,i:id==='ipcMain'}) + (job?tx(x+89,y+61,job,{z:12.5,f:'var(--muted)'}):'') + '</g>'; });
+  $('map').innerHTML = h;
+}
+
+// ── 걸음 — [지도 선, 지도 칸, 배선 줄, 오른쪽 칸 이름, 오른쪽 코드(c => …), 말(c => …)] ──
+const W0 = 6; // config.wiring.js 에서 보여 줄 첫 줄(파일의 줄 번호)
+const STEPS = [
+  [[],[], [6,7], '', () => '// 아직 아무도 안 불렀다', () => '부서 칸에 <b>자기 것 셋</b>을 놓았다 — 장비(서류철) · 룰(카드) · 배선(레버 상자). 아직 선에 전기가 없다.'],
+  [['k'],['main.js','config.wiring'], [9], '🧠 main.js — ☐ 짤 예정', () => "startConfigRoom({ configPath })   // 설정 부서 켜", () => '🧠 <b>뇌</b>가 손잡이를 당긴다(<b>부름</b>). 어느 파일을 읽을지(configPath)도 같이 건넨다. 뇌는 이것만 하고 쉰다.'],
+  [['a1'],['config.wiring','config-file.mech'], [10], '⚙️ config-file.mech.js', () => "text = fs.readFileSync(configPath, 'utf8');", () => '배선이 <b>장비</b>를 부른다. "서류철아, 읽어."'],
+  [['a2'],['config-file.mech','config.wiring'], [10], '⚙️ config-file.mech.js', (c) => c.mret + '\n\n// 배선이 받은 것\nread = ' + c.raw, (c) => `장비가 <b>날것 그대로</b> 돌려준다 — 맞는지 틀린지는 모른다. <code>${esc(c.raw)}</code>`],
+  [['a3'],['config.wiring','config.rules'], [11], '📘 config.rules.js', () => 'validateConfig(read.data)\n  port: isValidPort(socketServer.port)\n        ? socketServer.port\n        : DEFAULT_CONFIG.socketServer.port', (c) => `배선이 <b>룰</b>에 묻는다(<b>물음</b>). "${esc(c.q)}"`],
+  [['a4'],['config.rules','config.wiring'], [11], '📘 config.rules.js', (c) => 'function isValidPort(port) {\n  return Number.isInteger(port) && port >= 1 && port <= 65535;\n}\n\n// 이번에는\n' + c.valid, (c) => `룰이 카드의 <b>${RULES[c.rule]}</b> 줄로 답한다. 룰은 답만 하고 아무것도 안 움직인다.`],
+  [[],['config.wiring'], [11], '🔌 config.wiring.js', (c) => `const config = validateConfig(read.data);\n// config.socketServer.port === ${c.port}`, (c) => `레버가 <b>${c.pick?'기본값':'그대로'}</b> 쪽으로 <b>딸깍</b>. 배선이 <b>${c.port}</b> 를 들고 있는다.`],
+  [['a5','a6'],['config.wiring','ipcMain'], [12], '🚪 창구 — ☐ 짤 예정', () => "return { get: () => config };   // ✅ 짠 것\n\n// ☐ 다음에 짤 것 (main.js 에서)\nipcMain.handle('get-app-config', () => configRoom.get())", (c) => `그 뒤로는 <b>기다린다.</b> 나중에 화면 건물이 창구로 "설정 줘" 하면 전화기가 <b>울리고</b>, 배선이 들고 있던 ${c.port} 를 <b>같은 길로 답한다.</b> 설정 부서가 먼저 보내지는 않는다. (전화선은 아직 안 깔아서 점선)`],
+];
+
+let i = 0, ci = 0, pick = null;
+const wLines = SRC['config.wiring'].split(/\r?\n/);
+function draw() {
+  const [l, m, wl, olab, ocode, say] = STEPS[i], c = CASES[ci];
+  machine(i, c, pick); map(l, m, pick);
+  $('wcode').innerHTML = wLines.slice(W0-1, W0+7).map((s,k) => `<span class="${wl.includes(W0+k)?'on':''}">${esc(s)||' '}</span>`).join('');
+  $('olab').textContent = olab || '그 칸 안';
+  $('ocode').textContent = ocode(c);
+  $('say').innerHTML = say(c);
+  $('dots').textContent = `${i+1} / ${STEPS.length}`;
+  $('next').textContent = i === STEPS.length-1 ? '처음부터 ↺' : '다음 걸음 ▶';
+  document.querySelectorAll('[data-c]').forEach(e => e.onclick = () => show(e.dataset.c));
+}
+const PLAN = { 'main.js':"// ☐ 짤 예정 — electron/main.js\napp.whenReady().then(() => {\n  const configRoom = startConfigRoom({ configPath })   // 설정 부서 켜\n  ipcMain.handle('get-app-config', () => configRoom.get())\n  startWindowRoom()\n})", 'ipcMain':"// Electron 이 주는 장비 — main 쪽 전화기 (☐ 선 꽂기 짤 예정)\nipcMain.handle('get-app-config', () => configRoom.get())" };
+function show(id) {
+  pick = pick === id ? null : id;
+  $('peek').hidden = !pick;
+  if (pick) $('peek').innerHTML = `<b>${esc(pick)}</b> <span class="sub">${SRC[pick] ? '✅ 진짜 파일 전체' : '☐ 짤 예정 — 계획'} · 다시 누르면 닫힘</span><pre>${esc(SRC[pick] || PLAN[pick])}</pre>`;
+  draw();
+}
+CASES.forEach((c,k) => { const b = document.createElement('button'); b.textContent = c.tab; b.setAttribute('aria-pressed', k===0);
+  b.onclick = () => { ci = k; [...$('cases').children].forEach(x => x.setAttribute('aria-pressed', x===b)); run(); }; $('cases').append(b); });
+// 고르면 처음부터 "딸깍"(6번째 걸음)까지 저절로 넘긴다 — 레버가 꺾이는 것을 바로 보게. 버튼을 누르면 멈춘다
+const CLICK = 6;
+let timer = null;
+const stop = () => { clearInterval(timer); timer = null; };
+function run() {
+  stop(); i = 0; draw();
+  timer = setInterval(() => { i++; draw(); if (i >= CLICK) stop(); }, 700);
+}
+$('next').onclick = () => { stop(); i = (i+1) % STEPS.length; draw(); };
+$('back').onclick = () => { stop(); i = Math.max(0, i-1); draw(); };
+draw();
+})();
+</script>
+</body>
+</html>
