@@ -76,7 +76,8 @@
 <div class="row case" id="cases"></div>
 
 <p class="cap2">🔧 기계로 보면</p>
-<div class="fig"><svg id="mach" viewBox="0 0 900 650" role="img" aria-label="뇌가 손잡이를 당기면 배선이 설정 파일을 읽고 룰에 물어 레버를 꺾어 포트 숫자를 들고 있고, 깨진 파일이면 안내창을 띄우는 기계 그림"></svg></div>
+<p class="sub legend"><b style="color:var(--wire)">📞 부름</b> = 배선이 그 줄에서 <b>지금 바로</b> 시킨다 — 꼬리표가 <b>배선 상자 안</b>에 있다 · <b style="color:#b48cf0">📌 쪽지(콜백)</b> = 지금 건네 <b>맡겨 두는 함수</b> — 맡은 쪽(센서 · 창구) <b>옆에 붙어</b> 있다가 <b>나중에 그쪽이 실행</b>한다. 한 줄에 둘이 같이 있을 수 있다: "부르면서 쪽지를 건넨다". "N줄"은 배선 파일의 줄 번호.</p>
+<div class="fig"><svg id="mach" viewBox="0 0 900 680" role="img" aria-label="뇌가 손잡이를 당기면 배선이 설정 파일을 읽고 룰에 물어 레버를 꺾어 포트 숫자를 들고 있고, 깨진 파일이면 안내창을 띄우는 기계 그림"></svg></div>
 
 <div class="now"><p id="say" aria-live="polite"></p></div>
 <div class="row"><button class="go" id="next">다음 걸음 ▶</button><button id="back">◀ 앞</button><button id="full" aria-pressed="true">전체 보기</button><span class="dots" id="dots"></span></div>
@@ -110,6 +111,7 @@
     <tr><td>레버가 딸깍</td><td>룰 안의 <code>isValidPort(port) ? port : 9505</code> 가 고른 값</td></tr>
     <tr><td>알릴 것 목록</td><td><code>noticesToShow(read.broken)</code> — 순수 함수. 깨졌으면 한 줄, 아니면 <code>[]</code></td></tr>
     <tr><td>안내창을 띄운다</td><td><code>.forEach((text) =&gt; noticeWindow.show(text, configPath))</code> — 목록이 비면 0번. 장비 안은 Electron <code>dialog.showMessageBox</code></td></tr>
+    <tr><td>📞 부름 · 📌 쪽지</td><td>10 · 11 · 12줄은 켤 때 그 자리에서 부른다. 12줄 <code>forEach((text) =&gt; …)</code> 의 화살표 함수도 쪽지 모양이지만 <code>forEach</code> 가 받자마자 바로 돌려서 <b>지금</b> 일어나는 일이다. 13줄 <code>get: () =&gt; config</code> 는 <b>쪽지를 내주기만</b> 하고, 나중에 창구가 "설정 줘" 할 때 실행한다 — 그래서 그림에서 쪽지는 창구 옆에 있다.</td></tr>
     <tr><td>들고 있는 칸</td><td>배선 안의 <code>const config</code> — 클로저. <code>get: () =&gt; config</code> 로 내준다</td></tr>
   </table>
   <p class="sub">진짜 기계와 다른 점: 레버는 그림이고, 코드에서는 룰이 고른 <b>값</b>이 그대로 돌아온다. 갈래를 고르는 <code>if</code> 는 룰 안에 있고 배선에는 없다 — 안내창도 "몇 번 부르나"를 룰이 준 목록 길이로 정한다.</p>
@@ -131,6 +133,9 @@ const tx = (x,y,s,o={}) => `<text x="${x}" y="${y}" style="font-size:${o.z||13}p
 const bx = (x,y,w,h,f,s,r=6,k=2,e='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${k}" ${e}/>`;
 const ln = (d,on,o={}) => `<path d="${d}" fill="none" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="${on?5:4}" stroke-linejoin="round" ${o.e||''}/>` + (on===2?dot(d):'');
 const sc = (x,y) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--metal)" stroke="var(--off)"/><path d="M${x-5} ${y-5}L${x+5} ${y+5}" stroke="#333" stroke-width="2"/>`;
+// 📞 부름 = 지금 바로 시킴 · 📌 콜백 = 함수를 맡겨 두고 나중에 남이 부름 — 배선 함수의 몇째 줄인지 같이
+const CALL = 'var(--wire)', CB = '#b48cf0';
+const tag = (x,y,kind,line,a='start',on=false) => tx(x,y,(kind==='cb'?'📌 콜백':'📞 부름')+' · '+line+'줄',{a,z:11.5,b:1,f:kind==='cb'?CB:CALL});
 const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>';
 // 흐르는 중(on===2) = 실선 위로 쪽지(점)가 굴러감. 점선은 '짤 예정' 뜻으로만 쓴다
 const dot = (d) => FULL ? '' : `<circle r="6" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"><animateMotion dur="2.2s" repeatCount="indefinite" path="${d}"/></circle>`;
@@ -157,8 +162,8 @@ function machine(n, c, pick) {
   // 🧠 뇌 (main 건물, 부서 밖)
   h += `<g class="part" data-c="main.js">` + bx(24,12,180,46,'var(--card)',at(1)||hot('main.js')?'var(--hot)':'var(--fg)',10,at(1)?3:2,'stroke-dasharray="6 4"') + tx(114,41,'🧠 main.js',{b:1,m:1,z:14}) + '</g>';
   // 부서 틀 · 복도
-  h += bx(6,74,712,570,'none','var(--line)',14,2,'stroke-dasharray="7 5"') + tx(22,100,'설정 부서',{a:'start',b:1,z:15}) + tx(22,120,'포트를 정해 들고 있는다',{a:'start',f:'var(--muted)',z:12.5});
-  h += `<rect x="728" y="74" width="166" height="570" fill="var(--mech-bg)" fill-opacity=".45"/><path d="M728 74V644M894 74V644" stroke="var(--mech)" stroke-width="3"/>` + tx(811,100,'복도 🚪 창구',{b:1,f:'var(--mech)',z:14});
+  h += bx(6,74,712,596,'none','var(--line)',14,2,'stroke-dasharray="7 5"') + tx(22,100,'설정 부서',{a:'start',b:1,z:15}) + tx(22,120,'포트를 정해 들고 있는다',{a:'start',f:'var(--muted)',z:12.5});
+  h += `<rect x="728" y="74" width="166" height="596" fill="var(--mech-bg)" fill-opacity=".45"/><path d="M728 74V670M894 74V670" stroke="var(--mech)" stroke-width="3"/>` + tx(811,100,'복도 🚪 창구',{b:1,f:'var(--mech)',z:14});
   // 📘 룰 카드
   const ra = at(4)||at(5)||at(7)||hot('config.rules');
   h += `<g class="part" data-c="config.rules"><path d="M336 92H564L580 108V220H320V92Z" fill="var(--rule-bg)" stroke="${ra?'var(--hot)':'var(--rule)'}" stroke-width="${ra?3:2}"/>` + tx(450,113,'📘 룰 · config.rules',{f:'var(--rule)',b:1});
@@ -179,7 +184,7 @@ function machine(n, c, pick) {
   h += ln('M204 430H270', at(3)?2:0) + tx(237,456,'날것',{f:at(3)?'var(--hot)':'var(--muted)',b:at(3),z:12.5});
   // 🔌 배선 상자
   const wo = hot('config.wiring');
-  h += `<g class="part" data-c="config.wiring">` + bx(270,262,430,366,'var(--wire-bg)',wo?'var(--hot)':'var(--wire)',10,wo?3.5:2.5) + tx(688,614,'🔌 배선 · config.wiring',{a:'end',f:'var(--wire)',b:1}) + '</g>';
+  h += `<g class="part" data-c="config.wiring">` + bx(270,262,430,366,'var(--wire-bg)',wo?'var(--hot)':'var(--wire)',10,wo?3.5:2.5) + tx(698,652,'🔌 배선 · config.wiring — startConfigRoom() 안',{a:'end',f:'var(--wire)',b:1}) + '</g>';
   h += sc(270,430) + ln('M279 430H330V390H380', at(3)||n>=6?(at(3)?2:1):0);
   const joined = n>=6;
   WAYS.forEach(([name,x,y],i) => { const on = joined && c.pick===i;
@@ -192,18 +197,25 @@ function machine(n, c, pick) {
   h += bx(574,340,112,100,joined?'var(--hi)':'var(--card)',joined?'var(--hot)':'var(--wire)',8,2) + tx(630,360,'들고 있음',{z:12,f:'var(--muted)'}) + tx(630,402,joined?String(c.port):'—',{b:1,m:1,z:26}) + tx(630,428,'config',{m:1,z:12,f:'var(--muted)'});
   // 알릴 것 목록 (배선 안 — 룰이 준 목록, forEach 로 하나씩 안내창을 부른다)
   const listed = n>=7, ring = at(8) && c.warn, popped = n>=8 && c.warn, no = hot('notice-window.mech') || popped;
-  h += bx(330,508,256,72,at(7)?'var(--hi)':'var(--card)',at(7)?'var(--hot)':'var(--wire)',8,2) + tx(458,530,'알릴 것 (목록)',{z:12,f:'var(--muted)'}) + tx(458,560,listed?(c.warn?'[ 한 줄 ]':'[ ] 비었음'):'—',{b:1,m:1,z:16});
+  h += bx(330,508,256,72,at(7)?'var(--hi)':'var(--card)',at(7)?'var(--hot)':'var(--wire)',8,2) + tx(458,530,n>=8&&at(8)&&!c.warn?'0번 — 안내창 안 부름':'알릴 것 (목록)',{z:12,f:n>=8&&at(8)&&!c.warn?'var(--hot)':'var(--muted)',b:n>=8&&at(8)&&!c.warn}) + tx(458,560,listed?(c.warn?'[ 한 줄 ]':'[ ] 비었음'):'—',{b:1,m:1,z:16});
   h += arrow('M330 556H212', ring) + tx(240,546,'④ 띄워',{f:ring?'var(--hot)':'var(--muted)',b:ring,z:12.5});
-  if (at(8) && !c.warn) h += tx(332,604,'0번 — 안내창 안 부름',{a:'start',f:'var(--hot)',b:1,z:12.5});
   // ⚙️ 장비 — 안내창
   const nc = no?'var(--hot)':'var(--mech)';
   h += `<g class="part" data-c="notice-window.mech">` + tx(114,496,'⚙️ 장비',{f:'var(--mech)',b:1}) + bx(24,508,180,112,no?'var(--hi)':'var(--mech-bg)',nc,7,no?3:2)
     + bx(84,518,60,42,'none',nc,4,2) + `<path d="M84 528H144" stroke="${nc}" stroke-width="2"/>` + tx(114,552,'!',{z:15,f:nc,b:1})
     + tx(114,584,'notice-window.mech',{b:1,m:1,z:12.5}) + tx(114,606,popped?'⚠️ 경고창 뜸':'조용',{z:12,f:popped?'var(--hot)':'var(--muted)',b:popped}) + '</g>';
+  // 📌 쪽지(13줄 get) — 나중에 창구 전화기가 실행할 함수. 창구에 맡기는 줄(main.js)은 짤 예정
+  const gl = at(9) || hot('ipcMain');
+  h += bx(744,528,134,96,gl?'var(--hi)':'var(--card)',gl?'var(--hot)':CB,6,gl?3:2)
+    + tx(811,548,'📌 쪽지 · 13줄',{z:12,b:1,f:CB}) + tx(811,569,'get: () => config',{z:10.5,m:1})
+    + tx(811,590,'나중에 창구가 실행',{z:11,f:at(9)?'var(--hot)':'var(--muted)',b:at(9)}) + tx(811,610,'☐ 맡기기 짤 예정',{z:11,f:'var(--muted)'});
   // ⑤⑥ 창구 전화기 (짤 예정)
   h += arrow('M742 372H692', at(9), 1) + arrow('M688 408H738', at(9), 1);
   h += `<g class="part" data-c="ipcMain">` + bx(746,340,130,100,'var(--mech-bg)',at(9)||hot('ipcMain')?'var(--hot)':'var(--mech)',7,2,'stroke-dasharray="6 4"') + phone(811,372,at(9)) + tx(811,422,'ipcMain',{b:1,m:1,i:1}) + '</g>';
   h += tx(811,462,'⑤ ← 울림: 설정 줘',{f:at(9)?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,482,'⑥ → 답 '+(joined?c.port:''),{f:at(9)?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,502,'☐ 둘 다 짤 예정',{f:'var(--muted)',z:12});
+  const gut = (x,y,s,f=CALL) => tx(x,y,s,{a:'start',z:11.5,b:1,f}); // 왼쪽 줄 기둥 — 위에서 아래 = 코드 순서
+  h += tx(280,296,'코드 줄 ↓',{a:'start',z:11,f:'var(--muted)'})
+    + gut(280,346,'📞 10줄') + gut(280,376,'📞 11줄') + gut(280,530,'📞 12줄') + gut(280,604,'↩ 13줄 · 📌 쪽지 내줌 → 들고 있음',CB);
   $('mach').innerHTML = h;
 }
 
@@ -238,16 +250,21 @@ const STEPS = [
   [[],['config.wiring'], [11], '🔌 config.wiring.js', (c) => `const config = validateConfig(read.data);\n// config.socketServer.port === ${c.port}`, (c) => `레버가 <b>${c.pick?'기본값':'그대로'}</b> 쪽으로 <b>딸깍</b>. 배선이 <b>${c.port}</b> 를 들고 있는다.`],
   [['a3','a4'],['config.wiring','config.rules'], [12], '📘 config.rules.js', (c) => 'noticesToShow(read.broken)\n// read.broken === ' + (c.warn ? "'JSON 오류'" : 'null') + '\n// → ' + (c.warn ? "[ '" + NOTE + "' ]" : '[]   빈 목록'), (c) => c.warn ? '배선이 룰에 한 번 더 묻는다. "<b>알릴 것 있어?</b>" 깨진 이유(JSON 오류)가 있으니 룰이 <b>안내 한 줄</b>을 적어 준다.' : '배선이 룰에 한 번 더 묻는다. "<b>알릴 것 있어?</b>" 깨진 이유가 없으니 룰은 <b>빈 목록</b>을 준다. 범위 밖 · 파일 없음은 알리지 않는다 — 처음 깔면 파일이 없는 게 정상.'],
   [(c) => c.warn ? ['a7'] : [], (c) => c.warn ? ['config.wiring','notice-window.mech'] : ['config.wiring'], [12], '⚙️ notice-window.mech.js', (c) => c.warn ? "dialog.showMessageBox({ type: 'warning',\n  message: '설정 파일(config.json)을 읽을 수 없습니다',\n  detail: '" + NOTE + "' })\n// 기다리지 않는 창 — 앱은 그대로 9505 로 돈다" : '// 목록이 비었다 → forEach 가 0번 돈다\n// 안내창 장비는 안 불린다 (배선에 if 없음 — 정한 것은 룰)', (c) => c.warn ? '배선이 <b>안내창 장비</b>를 부른다(④ <b>부름</b>). ⚠️ 경고창이 뜬다. 앱은 기다리지 않고 9505 로 그대로 돈다.' : '목록이 비었으니 <b>0번</b> — 안내창은 안 울린다. <code>if</code> 는 배선이 아니라 룰 안에 있다.'],
-  [['a5','a6'],['config.wiring','ipcMain'], [13], '🚪 창구 — ☐ 짤 예정', () => "return { get: () => config };   // ✅ 짠 것\n\n// ☐ 다음에 짤 것 (main.js 에서)\nipcMain.handle('get-app-config', () => configRoom.get())", (c) => `그 뒤로는 <b>기다린다.</b> 나중에 화면 건물이 창구로 "설정 줘" 하면 전화기가 <b>울리고</b>, 배선이 들고 있던 ${c.port} 를 <b>같은 길로 답한다.</b> 설정 부서가 먼저 보내지는 않는다. (전화선은 아직 안 깔아서 점선)`],
+  [['a5','a6'],['config.wiring','ipcMain'], [13], '🚪 창구 — ☐ 짤 예정', () => "return { get: () => config };   // ✅ 짠 것\n\n// ☐ 다음에 짤 것 (main.js 에서)\nipcMain.handle('get-app-config', () => configRoom.get())", (c) => `13줄은 <b>📌 get 쪽지를 내주고</b> 끝 — 그 뒤로는 <b>기다린다.</b> 이 쪽지를 (main.js 가) 창구 전화기에 맡겨 두면, 화면이 "설정 줘" 할 때 <b>창구가 쪽지를 실행</b>해 ${c.port} 를 답한다. 설정 부서가 먼저 보내지는 않는다. (맡기는 줄 · 전화선은 아직 안 짜서 점선)`],
 ];
 
-const FLOW = (c) => [
-  '① 🧠 뇌가 손잡이를 당긴다 — <b>켜</b> (부름)',
-  '② 배선이 서류철 장비에 <b>읽어</b> → 날것 그대로 돌려받음',
-  `③ 룰 카드에 <b>"${c.q}"</b> → 레버 딸깍 → <b>${c.port}</b> 를 들고 있음`,
-  c.warn ? '④ 룰에 "알릴 것 있어?" → 한 줄 → 안내창 장비에 <b>띄워</b> ⚠️' : '④ 룰에 "알릴 것 있어?" → 빈 목록 → 안내창은 <b>안 부름</b>',
-  `⑤ ⑥ 그 뒤로는 기다림 — 화면이 창구로 "설정 줘" 하면 <b>${c.port}</b> 로 답 (☐ 짤 예정)`,
-];
+const FLOW = (c) => ({
+  now: [
+    '① 🧠 뇌가 손잡이를 당긴다 — <b>켜</b>',
+    '📞 ② 서류철 장비에 <b>읽어</b> → 날것 그대로 돌려받음',
+    `📞 ③ 룰 카드에 <b>"${c.q}"</b> → 레버 딸깍 → <b>${c.port}</b> 를 들고 있음`,
+    c.warn ? '📞 ④ 룰에 "알릴 것 있어?" → 한 줄 → 안내창 장비에 <b>띄워</b> ⚠️' : '📞 ④ 룰에 "알릴 것 있어?" → 빈 목록 → 안내창은 <b>안 부름</b>',
+    '↩ 13줄 <b>📌 get 쪽지</b>를 내주고 끝',
+  ],
+  later: [
+    `📌 ⑤⑥ 화면이 창구로 "설정 줘" → <b>창구가 get 쪽지를 실행</b> → <b>${c.port}</b> 답 (☐ 맡기기 · 전화선 짤 예정)`,
+  ],
+});
 let i = 0, ci = 0, pick = null;
 const wLines = SRC['config.wiring'].split(/\r?\n/);
 
@@ -258,7 +275,9 @@ function drawFull(c) {
   $('wcode').innerHTML = wLines.slice(W0-1, W0+9).map((x,k) => `<span class="${W0-1+k>s && W0-1+k<e ?'on':''}">${esc(x)||' '}</span>`).join('');
   $('olab').textContent = '전체 보기';
   $('ocode').textContent = '// 위 기계와 아래 지도에 모든 선이 한꺼번에 켜져 있다\n// 한 걸음씩 자세히 보려면 [한 걸음씩 ▶]';
-  $('say').innerHTML = '<b>전체 순서</b><ol class="flow">' + FLOW(c).map(x => `<li>${x}</li>`).join('') + '</ol>';
+  const F = FLOW(c);
+  $('say').innerHTML = '<b>⏱ 켤 때 지금</b> — 배선이 차례로 부른다<ol class="flow">' + F.now.map(x => `<li>${x}</li>`).join('') + '</ol>'
+    + `<b>⏳ 나중에</b> — 맡겨 둔 📌 쪽지를 맡은 쪽이 실행<ol class="flow" start="${F.now.length+1}">` + F.later.map(x => `<li>${x}</li>`).join('') + '</ol>';
   $('dots').textContent = '전체';
   $('next').textContent = '한 걸음씩 ▶';
   document.querySelectorAll('[data-c]').forEach(e => e.onclick = () => show(e.dataset.c));
