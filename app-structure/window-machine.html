@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능 1 켤 때 — 창 부서 (기계로 보기)</title>
+<!-- box.css 를 그대로 넣음 — 파일로 바로 열어도(미리보기 · 더블클릭) 모양이 나오게. box.css 를 고치면 여기도 -->
+<style>
+/* 코드 지도 공용 모양 — 00-기초.html 과 같다 */
+:root { --bg:#15171c; --fg:#e8e6df; --muted:#a09e95; --line:#3a3d45; --card:#1c1f25; --sea:#101216; --off:#77746c; --metal:#8a877d; --hot:#f0a040; --bad:#f0605c; --hi:#57491c;
+    --wire:#c9974d; --wire-bg:#2a2117; --rule:#5aa7ec; --rule-bg:#142636; --mech:#45bda3; --mech-bg:#12302b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f7f6f2; --fg:#2a2a28; --muted:#6b6a64; --line:#cfcdc4; --card:#fff; --sea:#eef1f3; --off:#a5a299; --metal:#b8b4a8; --hot:#c25e00; --bad:#c0392b; --hi:#ffe9a8;
+    --wire:#8a5a14; --wire-bg:#fbf3e6; --rule:#185fa5; --rule-bg:#e6f1fb; --mech:#0f6e56; --mech-bg:#e1f5ee; } }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; padding:24px 20px 60px; max-width:860px; background:var(--bg); color:var(--fg); font:17px/1.7 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:20px; margin:0 0 4px; } h2 i { font-style:normal; color:var(--hot); margin-right:8px; }
+  p { margin:6px 0; } a { color:inherit; } .sub { color:var(--muted); font-size:14px; }
+  section { margin:34px 0 0; }
+  code, pre { font:14px/1.65 Consolas,"D2Coding",monospace; }
+  .w { color:var(--wire); } .r { color:var(--rule); } .e { color:var(--mech); } b.w, b.r, b.e { font-weight:700; }
+  .fig { overflow-x:auto; border-radius:12px; background:var(--sea); margin:10px 0 0; } .fig svg { display:block; width:100%; height:auto; }
+  svg text { font-family:inherit; }
+  .now { margin:8px 0 0; padding:10px 14px; border:2px solid var(--hot); border-radius:10px; background:var(--card); }
+  .now pre { margin:0; font-size:16px; font-weight:700; white-space:pre-wrap; overflow-wrap:anywhere; } .now p { margin:2px 0 0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+  button { font:inherit; font-size:15px; padding:6px 14px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--fg); cursor:pointer; }
+  button[aria-pressed="true"] { border-color:var(--hot); background:var(--hi); font-weight:700; }
+  button.go { border-color:var(--hot); color:var(--hot); font-weight:700; padding:8px 20px; }
+  .dots { color:var(--muted); font-size:14px; }
+  .motto { text-align:center; font-size:19px; border:2px solid var(--hot); border-radius:12px; padding:10px; margin:14px 0 0; }
+  .all { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:10px; margin-top:8px; }
+  .all pre { margin:0; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--card); white-space:pre-wrap; overflow-wrap:anywhere; font-size:13.5px; }
+  .all span { display:block; padding:0 4px; border-radius:4px; } .all span.on { background:var(--hi); }
+  ol.q { padding-left:0; list-style:none; counter-reset:q; } ol.q li { counter-increment:q; padding:6px 0 6px 40px; position:relative; }
+  ol.q li::before { content:counter(q); position:absolute; left:0; top:8px; width:27px; height:27px; line-height:27px; text-align:center; border-radius:14px; background:var(--hot); color:var(--bg); font-weight:700; }
+  table { border-collapse:collapse; width:100%; font-size:15.5px; } td,th { text-align:left; padding:7px 10px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-weight:400; }
+  details { border:1px solid var(--line); border-radius:12px; background:var(--card); margin-top:12px; padding:0 16px; } summary { cursor:pointer; padding:12px 0; font-weight:700; } details[open] { padding-bottom:12px; }
+  .hint { display:none; }
+  .flow { stroke-dasharray:8 5; animation:f .7s linear infinite; } @keyframes f { to { stroke-dashoffset:-13; } }
+  @media (prefers-reduced-motion:reduce) { .flow { animation:none; } }
+  @media (max-width:720px) { body { padding:16px 12px 40px; } .fig svg { min-width:620px; } .all { grid-template-columns:1fr; } .hint { display:block; text-align:center; } }
+  /* 팀 지도 */
+  body { max-width:940px; padding-bottom:220px; }
+  .man { cursor:pointer; } g.man.lit > rect { stroke:var(--hot); stroke-width:4.5; }
+  .peek { position:fixed; left:50%; transform:translateX(-50%); bottom:10px; width:min(860px,calc(100% - 20px)); max-height:40vh; overflow:auto; background:var(--card); border:2px solid var(--hot); border-radius:12px; padding:10px 14px; }
+  .peek pre { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  @media (max-width:720px) { .fig svg { min-width:760px; } }
+</style>
+<style>
+  .cap2 { color:var(--muted); font-size:14px; margin:14px 0 0; }
+  .part, .man { cursor:pointer; }
+  .man.off, .ln.off { opacity:.45; }
+  .case { margin-top:6px; }
+  .all .lab { color:var(--muted); font-size:13px; margin:0 0 2px; }
+  @media (max-width:720px) { .fig svg { min-width:720px; } }
+
+  /* 전체 보기 (2026-12-01) */
+  .now ol.flow { margin:4px 0 0; padding-left:22px; } .now ol.flow li { margin:2px 0; }
+  button#full[aria-pressed="true"] { border-color:var(--hot); background:var(--hi); font-weight:700; }
+  /* 차례 띠 · 다음 장 단추 (2026-12-01) */
+  .toc { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; margin:0 0 16px; }
+  .toc span.k { color:var(--muted); margin-right:2px; }
+  .toc a, .toc b { padding:3px 11px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--muted); background:var(--card); }
+  .toc b { border:2px solid var(--hot); color:var(--hot); }
+  .toc i { color:var(--muted); font-style:normal; }
+  .nextp { margin:26px 0 0; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .nextp a { padding:10px 18px; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:var(--muted); }
+  .nextp a.go { border:2px solid var(--hot); color:var(--hot); font-weight:700; margin-left:auto; }
+</style>
+</head>
+<body>
+<nav class="toc"><span class="k">읽는 차례</span><a href="basics.html">1. 기초 — 지도 읽는 법</a> <i>→</i> <a href="boot-overview.html">2. 켤 때 한눈에</a> <i>→</i> <a href="config-machine.html">3. 설정 부서</a> <i>→</i> <b>4. 창 부서</b> <i>·</i> <span class="k">장비연결 관제 (연습)</span> <i>·</i> <a href="./">앱 구조 목차</a></nav>
+<h1>기능 1 켤 때 — 창 부서</h1>
+<p>앱을 켜면 창 부서가 <b>창을 만들고, 제목에 버전을 달고, 화면을 불러온다.</b> 화면이 제목을 바꾸려 하면 <b>🔔 센서</b>가 울려 버전을 다시 붙인다. 처음엔 <b>전체 보기</b> — 모든 선과 번호가 한꺼번에 켜져 있다. <b>한 걸음씩 ▶</b>을 누르면 기계 · 지도 · 코드가 걸음마다 같이 켜진다.</p>
+<p class="sub">어떻게 켰는지 골라 보자 — 전체 보기에서는 그 경우의 전체가 바로 바뀌고, 한 걸음씩 보기에서는 처음부터 "불러와"까지 저절로 넘어간다. 레버가 다른 쪽으로 꺾인다.</p>
+<div class="row case" id="cases"></div>
+
+<p class="cap2">🔧 기계로 보면</p>
+<div class="fig"><svg id="mach" viewBox="0 0 900 640" role="img" aria-label="뇌가 손잡이를 당기면 배선이 창을 만들고, 룰에 물어 제목에 버전을 달고, 센서를 걸고, 레버로 불러올 곳을 골라 화면을 불러오는 기계 그림"></svg></div>
+
+<div class="now"><p id="say" aria-live="polite"></p></div>
+<div class="row"><button class="go" id="next">다음 걸음 ▶</button><button id="back">◀ 앞</button><button id="full" aria-pressed="true">전체 보기</button><span class="dots" id="dots"></span></div>
+
+<div class="all">
+  <div><p class="lab">🔌 window.wiring.js — 배선 (지금 줄이 노랗게)</p><pre id="wcode"></pre></div>
+  <div><p class="lab" id="olab"></p><pre id="ocode"></pre></div>
+</div>
+
+<p class="cap2">🗺️ 지도에서는 이렇게 줄여 그린다 — 칸 하나 = 파일 하나 (칸 · 부품을 누르면 그 파일 전체)</p>
+<div class="fig"><svg id="map" viewBox="0 0 900 500" role="img" aria-label="창 부서 지도: main.js, window.wiring, main-window.mech, window.rules, 그 아래 창구 복도의 preload.js"></svg></div>
+<p class="sub hint">↔ 그림은 옆으로 밀 수 있어요</p>
+
+<p class="motto"><b class="r">룰</b>이 정하고, <b class="w">배선</b>이 잇고, <b class="e">장비</b>가 움직인다.</p>
+
+<details><summary>이 장 밖의 칸</summary>
+  <p>창 부서 <b>밖 0칸</b> — 이 부서 파일 셋은 다 나온다. 다만 원본 창 장비에는 있는데 이번에 안 옮긴 일이 있다.</p>
+  <ul>
+    <li>창 크기에 맞춰 배율 맞추기 · Ctrl +/- 막기 → 기능 5(카드형) 때.</li>
+    <li>두 번 켜면 이미 뜬 창을 앞으로 올리기 · 화면에 "이미 실행 중" 보내기 → 기능 2.</li>
+    <li>🧠 <code>main.js</code> 와 🚪 <code>preload.js</code> 는 아직 짜지 않았다(점선). 창 장비는 Electron 이 있어야 뜨므로, 시험에서는 "무엇을 시켰나"만 적는 가짜 창으로 본다(<code>test/window-room.test.js</code>).</li>
+  </ul>
+</details>
+<details><summary>개발자 말로는</summary>
+  <table>
+    <tr><th>기계</th><th>코드</th></tr>
+    <tr><td>🧠 손잡이를 당긴다</td><td><code>startWindowRoom({ preload, isPackaged, rootDir, version })</code> — 켜는 입구</td></tr>
+    <tr><td>창을 만든다 · 창구를 단다</td><td><code>openMainWindow({ ...WINDOW_OPTIONS, preload })</code> → 안에서 <code>new BrowserWindow({ webPreferences: { preload } })</code></td></tr>
+    <tr><td>룰 카드에 "제목 뭐로?"</td><td><code>titleWithVersion(title, version)</code> — 순수 함수</td></tr>
+    <tr><td>센서를 단다 · 울린다</td><td><code>win.onTitleChange(콜백)</code> — 안에서 Electron <code>'page-title-updated'</code> 이벤트를 막고(<code>preventDefault</code>) 콜백을 부른다</td></tr>
+    <tr><td>레버가 딸깍</td><td>룰 안의 <code>isPackaged ? { file: …dist/index.html } : { url: 'http://localhost:5190' }</code></td></tr>
+    <tr><td>불러온다</td><td><code>win.load(page)</code> → <code>loadFile</code> 또는 <code>loadURL</code></td></tr>
+  </table>
+  <p class="sub">진짜 기계와 다른 점: 레버는 그림이고, 코드에서는 룰이 고른 <b>값</b>이 그대로 돌아온다. 갈래를 고르는 <code>?</code> 는 룰 안에 있고 배선에는 없다. 창 장비 안의 <code>page.file ? loadFile : loadURL</code> 은 "어떻게 불러오나"(장비의 손재주)라 장비에 둔다.</p>
+</details>
+
+<p class="nextp"><a href="config-machine.html">← 3. 설정 부서</a><a class="go" href="./">끝 — 앱 구조 목차로</a></p>
+
+<div id="peek" class="peek" hidden></div>
+
+<!-- 파일 내용 — 그림을 만들 때 진짜 파일에서 그대로 넣었다 (2026-12-01) -->
+<script type="application/json" id="src">{"window.wiring": "// 🔌 배선 — 창 방 배선\n// 스스로 일하지 않는다. 장비 · 지침서를 가져와서 잇기만 한다 — 📞 부름 셋, 📘 물음 셋, 🔔 센서 하나.\n// 직접 만드는 함수는 둘뿐: 켜는 손잡이 startWindowRoom() 과 센서에 거는 한 줄 콜백.\n// 창구 파일(preload) · 설치본인가 · 버전은 ① main.js 가 정해 건넨다.\nconst mainWindow = require('./main-window.mech.js'); // ⚙️ 창 장비\nconst { WINDOW_OPTIONS, titleWithVersion, pageToLoad } = require('./window.rules.js'); // 📘 창 지침서\n\nfunction startWindowRoom({ preload, isPackaged, rootDir, version }) { // 켜는 손잡이 — ①이 부르는 입구\n  const win = mainWindow.openMainWindow({ ...WINDOW_OPTIONS, preload }); // 📞 창아, 만들어 (창구도 달아)\n  win.setTitle(titleWithVersion(WINDOW_OPTIONS.title, version)); // 📘 제목 뭐로? → 📞 달아\n  win.onTitleChange((title) => win.setTitle(titleWithVersion(title, version))); // 🔔 제목 바뀌면 → 버전 붙여 다시 달아\n  win.load(pageToLoad({ isPackaged, rootDir })); // 📘 어디서 불러와? → 📞 불러와\n  return win;\n}\n\nmodule.exports = { startWindowRoom };\n", "window.rules": "// 📘 지침서 — 창 (창 방)\n// 기준 · 숫자만 적혀 있다. 아무에게도 시키지 않고, 물으면 답만 한다(순수 함수 — 창 · 파일 모름).\n// \"제목 뭐로?\" → 이름 뒤에 버전. \"어디서 불러와?\" → 개발 중이면 개발 서버, 설치본이면 dist/index.html.\n// 원본: usv-device-status-vue/electron/window/main-window.js 의 WINDOW_OPTIONS · 제목 · loadFile/loadURL 갈래\n// (배율 맞추기 · 확대 단축키 막기는 기능 5, 두 번 켬 앞으로 올리기는 기능 2)\n\nconst path = require('path');\n\nconst WINDOW_OPTIONS = Object.freeze({ title: 'USV 장비연결 관제 (연습)', width: 960, height: 900, minWidth: 560, minHeight: 700 });\nconst DEV_SERVER = 'http://localhost:5190'; // 원본(5173~5178)과 안 겹치게 — 계획/01-켤때.md\n\n/** 제목 표시줄 — 깔린 버전이 헷갈리지 않게 늘 버전을 붙인다 (6개 앱 공통, 2026-11-18) */\nfunction titleWithVersion(title, version) {\n  return `${title} v${version}`;\n}\n\n/**\n * @param {{ isPackaged: boolean, rootDir: string }} where  설치본인가 · electron/ 폴더 위치\n * @returns {{ file: string } | { url: string }}  창이 불러올 화면\n */\nfunction pageToLoad({ isPackaged, rootDir }) {\n  return isPackaged ? { file: path.join(rootDir, '..', 'dist', 'index.html') } : { url: DEV_SERVER };\n}\n\nmodule.exports = { WINDOW_OPTIONS, DEV_SERVER, titleWithVersion, pageToLoad };\n", "main-window.mech": "// ⚙️ 장비 — 창 (창 방)\n// 시키면 창을 만들고 · 제목을 달고 · 화면을 불러온다. 제목이 뭔지 · 어디서 불러올지는 모른다 — 📘 window.rules.js 가 안다.\n// 센서 하나: 화면(index.html <title>)이 제목을 바꾸면 울린다. Electron 이 덮어쓰기 전에 막고, 배선이 건 콜백을 부른다.\n// 원본: usv-device-status-vue/electron/window/main-window.js 의 create() (창 · 제목 · 불러오기만)\n\n/**\n * @param {object} options  WINDOW_OPTIONS + preload(창구 파일 경로)\n * @returns 창 손잡이 — setTitle · onTitleChange · load\n */\nfunction openMainWindow({ preload, ...options }) {\n  const { BrowserWindow } = require('electron'); // 부를 때 가져온다 — 시험(node)에서는 이 장비를 바꿔 끼운다\n  const win = new BrowserWindow({\n    ...options,\n    autoHideMenuBar: true,\n    webPreferences: { preload, contextIsolation: true, nodeIntegration: false }, // 🚪 창구를 창에 단다\n  });\n  win.maximize();\n  return {\n    setTitle: (text) => win.setTitle(text),\n    onTitleChange: (callback) => win.on('page-title-updated', (event, title) => { // 🔔 센서\n      event.preventDefault();\n      callback(title);\n    }),\n    load: (page) => (page.file ? win.loadFile(page.file) : win.loadURL(page.url)),\n  };\n}\n\nmodule.exports = { openMainWindow };\n"}</script>
+<script>
+(() => {
+const $ = (i) => document.getElementById(i);
+const SRC = JSON.parse($('src').textContent);
+let FULL = true; // 처음 열면 전체 보기
+const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const tx = (x,y,s,o={}) => `<text x="${x}" y="${y}" style="font-size:${o.z||13}px;text-anchor:${o.a||'middle'};fill:${o.f||'var(--fg)'};${o.b?'font-weight:700;':''}${o.m?'font-family:Consolas,monospace;':''}${o.i?'font-style:italic;':''}">${esc(s)}</text>`;
+const bx = (x,y,w,h,f,s,r=6,k=2,e='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${k}" ${e}/>`;
+// 흐르는 중(on===2) = 실선 위로 쪽지(점)가 굴러감. 점선은 '짤 예정' 뜻으로만 쓴다
+const dot = (d) => FULL ? '' : `<circle r="6" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"><animateMotion dur="2.2s" repeatCount="indefinite" path="${d}"/></circle>`;
+const ln = (d,on) => `<path d="${d}" fill="none" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="${on?5:4}" stroke-linejoin="round"/>` + (on===2?dot(d):'');
+const arrow = (d,on,dash) => `<path d="${d}" fill="none" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="3.5" marker-end="url(#ah)" ${dash?'stroke-dasharray="6 5"':''}/>` + (on&&!dash?dot(d):'');
+const sc = (x,y) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--metal)" stroke="var(--off)"/><path d="M${x-5} ${y-5}L${x+5} ${y+5}" stroke="#333" stroke-width="2"/>`;
+const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>';
+
+// ── 어떻게 켰나 두 가지 (시험 test/window-room.test.js 와 같은 경우) ──
+const NAME = 'USV 장비연결 관제 (연습)', VER = '0.1.0', TITLE = `${NAME} v${VER}`;
+const CASES = [
+  { tab:'개발 중 (npm run dev)', pick:0, page:'localhost:5190', sub:'개발 서버 화면', code:"{ url: 'http://localhost:5190' }", how:'isPackaged === false → 개발 서버' },
+  { tab:'설치본 (.exe)', pick:1, page:'dist/index.html', sub:'설치된 화면 파일', code:"{ file: '…\\\\dist\\\\index.html' }", how:'isPackaged === true → dist/index.html' },
+];
+const RULES = ['제목 = 이름 + " v" + 버전', '개발 중 → localhost:5190', '설치본 → dist/index.html'];
+const WAYS = [['개발 서버',470,510], ['설치본',470,580]];
+
+// ── 기계 그림 ──
+function machine(n, c, pick) {
+  const at = (k) => FULL || n === k; // 전체 보기면 모든 걸음이 켜짐
+  const hot = (k) => pick === k;
+  let h = DEFS;
+  // 🧠 뇌 (main 건물, 부서 밖) — 손잡이 줄은 위로 돌아 배선 상자 오른쪽 위에 꽂힌다
+  h += `<g class="part" data-c="main.js">` + bx(24,12,180,46,'var(--card)',at(1)||hot('main.js')?'var(--hot)':'var(--fg)',10,at(1)?3:2,'stroke-dasharray="6 4"') + tx(114,41,'🧠 main.js',{b:1,m:1,z:14}) + '</g>';
+  // 부서 틀 · 복도
+  h += bx(6,74,712,556,'none','var(--line)',14,2,'stroke-dasharray="7 5"') + tx(22,100,'창 부서',{a:'start',b:1,z:15}) + tx(22,120,'창을 만들어 화면을 띄운다',{a:'start',f:'var(--muted)',z:12.5});
+  h += `<rect x="728" y="74" width="166" height="556" fill="var(--mech-bg)" fill-opacity=".45"/><path d="M728 74V630M894 74V630" stroke="var(--mech)" stroke-width="3"/>` + tx(811,100,'복도 🚪 창구',{b:1,f:'var(--mech)',z:14});
+  // 📘 룰 카드
+  const asking = at(3)||at(6)||at(8), ra = asking||hot('window.rules');
+  h += `<g class="part" data-c="window.rules"><path d="M336 92H624L640 108V206H320V92Z" fill="var(--rule-bg)" stroke="${ra?'var(--hot)':'var(--rule)'}" stroke-width="${ra?3:2}"/>` + tx(480,113,'📘 룰 · window.rules',{f:'var(--rule)',b:1});
+  const sel = at(8) ? 0 : n>=6 ? 1+c.pick : n>=3 ? 0 : -1;
+  RULES.forEach((s,i) => { const y = 137+i*21, on = sel===i || (FULL && (i===0 || i===1+c.pick)); if (on) h += bx(330,y-15,300,20,'var(--hi)','none',3,0); h += tx(480,y,s,{b:on,z:13}); });
+  h += '</g>';
+  h += arrow('M400 262V212', asking) + arrow('M600 212V256', asking);
+  const q = FULL ? '③⑥⑧ 물음' : n>=8 ? '⑧ 제목 뭐로?' : n>=6 ? '⑥ 어디서 불러와?' : n>=3 ? '③ 제목 뭐로?' : '묻기';
+  const a = FULL ? '답' : n>=8 ? 'v 붙여 줌' : n>=6 ? (c.pick?'dist':':5190') : n>=3 ? 'v 붙여 줌' : '답';
+  h += tx(390,240,q,{a:'end',f:asking?'var(--hot)':'var(--muted)',b:asking}) + tx(612,240,a,{a:'start',f:asking?'var(--hot)':'var(--muted)',b:asking});
+  h += ln('M204 35H690V262', at(1)?2:0) + sc(690,262) + tx(682,160,'① 켜',{a:'end',f:at(1)?'var(--hot)':'var(--muted)',b:at(1)});
+  // ⚙️ 장비 — 창 (그림 자체가 창 모양)
+  const made = n>=2, mo = at(2)||at(4)||at(5)||at(7)||at(8)||hot('main-window.mech');
+  const title = n<2 ? '' : n<4 ? NAME : TITLE;
+  h += `<g class="part" data-c="main-window.mech">` + tx(124,288,'⚙️ 장비',{f:'var(--mech)',b:1})
+    + bx(24,300,200,220,made?'var(--mech-bg)':'none',mo?'var(--hot)':'var(--mech)',7,mo?3:2,made?'':'stroke-opacity=".5"')
+    + bx(24,300,200,28,mo?'var(--hi)':'var(--card)',mo?'var(--hot)':'var(--mech)',7,mo?3:2)
+    + tx(34,319,title||'(창 없음)',{a:'start',z:10.5,b:at(4)||at(8),f:title?(at(4)||at(8)?'var(--hot)':'var(--fg)'):'var(--muted)'});
+  const loaded = n>=7;
+  h += tx(124,400,loaded?c.page:made?'(빈 창)':'',{b:loaded,m:1,z:13,f:loaded?(at(7)?'var(--hot)':'var(--fg)'):'var(--muted)'}) + (loaded?tx(124,422,c.sub,{z:11.5,f:'var(--muted)'}):'');
+  h += tx(124,508,'main-window.mech',{b:1,m:1,z:13}) + '</g>';
+  h += tx(124,546,n>=5?'🔔 센서: 제목 바뀌면 울림':'🔔 센서 (아직 안 닮)',{z:12,f:at(5)||at(8)?'var(--hot)':'var(--muted)',b:at(5)||at(8)});
+  // 배선 ↔ 창 사이 줄 다섯
+  h += arrow('M310 340H230', at(2)) + tx(267,332,'② 만들어',{z:12,f:at(2)?'var(--hot)':'var(--muted)',b:at(2)});
+  h += arrow('M310 380H230', at(4)||at(8)) + tx(267,372,FULL?'④ 달아 · ⑧ 다시':at(8)?'⑧ 다시 달아':'④ 제목 달아',{z:12,f:at(4)||at(8)?'var(--hot)':'var(--muted)',b:at(4)||at(8)});
+  h += arrow('M310 420H230', at(5)) + tx(267,412,'⑤ 센서 달아',{z:12,f:at(5)?'var(--hot)':'var(--muted)',b:at(5)});
+  h += arrow('M224 460H304', at(8)) + tx(267,452,'⑧ 울림',{z:12,f:at(8)?'var(--hot)':'var(--muted)',b:at(8)});
+  h += arrow('M310 500H230', at(7)) + tx(267,492,'⑦ 불러와',{z:12,f:at(7)?'var(--hot)':'var(--muted)',b:at(7)});
+  // 🔌 배선 상자
+  const wo = hot('window.wiring');
+  h += `<g class="part" data-c="window.wiring">` + bx(310,262,400,350,'var(--wire-bg)',wo?'var(--hot)':'var(--wire)',10,wo?3.5:2.5) + tx(690,600,'🔌 배선 · window.wiring',{a:'end',f:'var(--wire)',b:1}) + '</g>';
+  // 제목 칸
+  const tl = at(3)||at(4)||at(8);
+  h += bx(330,284,250,52,tl?'var(--hi)':'var(--card)',tl?'var(--hot)':'var(--wire)',8,2) + tx(455,302,'제목',{z:12,f:'var(--muted)'}) + tx(455,325,n>=3?TITLE:'—',{b:1,z:12.5});
+  // 센서 콜백 칸
+  const sl = at(5)||at(8);
+  h += bx(330,398,250,44,sl?'var(--hi)':'var(--card)',sl?'var(--hot)':'var(--wire)',8,2,n>=5?'':'stroke-dasharray="6 4"') + tx(455,425,n>=5?'🔔 걸어 둠: 바뀌면 v 붙여 다시':'🔔 콜백 (아직)',{z:12,b:sl,f:n>=5?'var(--fg)':'var(--muted)'});
+  // 레버 — 룰의 답이 위에서 내려와 고른다
+  const joined = n>=6;
+  h += ln('M600 266V531', at(6)?2:joined?1:0);
+  WAYS.forEach(([name,x,y],i) => { const on = joined && c.pick===i;
+    h += ln(`M462 ${y}H420V500H316`, on?(at(7)?2:1):0);
+    h += `<circle cx="${x}" cy="${y}" r="8" fill="${on?'var(--hot)':'var(--card)'}" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="2.5"/>` + tx(x, i===0?y-16:y+22, name, {f:on?'var(--hot)':'',b:on,z:12.5}); });
+  const tip = joined ? WAYS[c.pick] : null;
+  h += `<path d="M600 540L${tip?`${tip[1]+8} ${tip[2]}`:'560 500'}" stroke="${joined?'var(--hot)':'var(--fg)'}" stroke-width="7" stroke-linecap="round"/><circle cx="600" cy="540" r="9" fill="var(--metal)" stroke="var(--off)" stroke-width="2"/>`;
+  if (at(6)) h += tx(620,575,'딸깍!',{f:'var(--hot)',b:1,z:14,a:'start'});
+  // 🚪 창구 — preload.js (짤 예정), 창 만들 때 같이 건넴
+  const pl = at(2)||hot('preload.js');
+  h += arrow('M710 345H742', at(2), 1);
+  h += `<g class="part" data-c="preload.js">` + bx(746,300,130,90,'var(--mech-bg)',pl?'var(--hot)':'var(--mech)',7,2,'stroke-dasharray="6 4"') + tx(811,340,'🚪',{z:20}) + tx(811,372,'preload.js',{b:1,m:1}) + '</g>';
+  h += tx(811,414,'② 창에 달림',{f:pl?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,434,'☐ 짤 예정',{f:'var(--muted)',z:12});
+  $('mach').innerHTML = h;
+}
+
+// ── 줄인 지도 ──
+const K = { b:['🧠 뇌','var(--card)','var(--fg)',10], w:['🔌 배선','var(--wire-bg)','var(--wire)',8], r:['📘 룰','var(--rule-bg)','var(--rule)',22], m:['⚙️ 장비','var(--mech-bg)','var(--mech)',4] };
+const MEN = { 'main.js':['b',150,40,'',0], 'window.rules':['r',360,150,'제목 · 불러올 곳',1], 'window.wiring':['w',360,276,'잇는다',1], 'main-window.mech':['m',20,276,'창 · 제목 · 불러오기',1], 'preload.js':['m',360,432,'창구 (화면 쪽 전화선)',0] };
+const LINES = { k:['M328 40H620V262H543','① 켜 · 부름',628,160,'start','in'], a1:['M360 256H203','②④⑤⑦ 부름',280,246,'middle','in'], a2:['M203 296H355','⑧ 울림',280,324,'middle','in'],
+  a3:['M418 239V192','③⑥⑧ 물음',408,222,'end','rule'], a4:['M482 187V234','답',492,216,'start','rule'], a5:['M449 318V402','창구 달기 · ☐ 짤 예정',459,370,'start','hall',1] };
+const CL = { in:'var(--hot)', rule:'var(--rule)', hall:'var(--mech)' };
+function map(l, m, pick) {
+  const all = !m.length, L = new Set(l), M = new Set(m);
+  let h = DEFS;
+  h += bx(16,78,868,268,'var(--card)','var(--wire)',14,2) + tx(34,106,'창 부서',{a:'start',b:1,z:16.5}) + tx(34,128,'창을 만들어 화면을 띄운다',{a:'start',f:'var(--muted)'});
+  h += `<rect x="16" y="382" width="868" height="100" fill="var(--mech-bg)" fill-opacity=".5"/><path d="M16 382H884M16 482H884" stroke="var(--mech)" stroke-width="3"/>` + tx(34,410,'복도 🚪 창구',{a:'start',b:1,z:16.5,f:'var(--mech)'}) + tx(34,432,'두 건물을 잇는 전화',{a:'start',f:'var(--muted)'});
+  Object.entries(LINES).forEach(([k,[d,t,x,y,a,c,dash]]) => { const lit = L.has(k), dim = !all && !lit;
+    h += `<g class="ln ${dim?'off':''}"><path d="${d}" fill="none" stroke="${CL[c]}" stroke-width="${lit?5:3.5}" stroke-linejoin="round" marker-end="url(#ah)" ${dash?'stroke-dasharray="7 5"':''}/>` + (lit&&!dash?dot(d):'') + tx(x,y,t,{a,f:CL[c],b:1,z:13.5}) + '</g>'; });
+  Object.entries(MEN).forEach(([id,[k,x,cy,job,done]]) => { const q = K[k], g = job?74:54, y = cy-g/2, lit = M.has(id) || pick===id, dim = !all && !lit;
+    h += `<g class="man ${dim?'off':''}" data-c="${id}"><rect x="${x}" y="${y}" width="178" height="${g}" rx="${q[3]}" fill="${lit?'var(--hi)':q[1]}" stroke="${lit?'var(--hot)':q[2]}" stroke-width="${lit?4:2}" ${done?'':'stroke-dasharray="6 4"'}/>` + tx(x+89,y+20,q[0],{f:q[2],z:12}) + tx(x+89,y+41,id,{b:1,m:1,z:15}) + (job?tx(x+89,y+61,job,{z:12.5,f:'var(--muted)'}):'') + '</g>'; });
+  $('map').innerHTML = h;
+}
+
+// ── 걸음 — [지도 선, 지도 칸, 배선 줄, 오른쪽 칸 이름, 오른쪽 코드(c => …), 말(c => …)] ──
+const LAST = () => STEPS.length - 1;
+const W0 = 5; // window.wiring.js 에서 보여 줄 첫 줄(파일의 줄 번호)
+const STEPS = [
+  [[],[], [5,6], '', () => '// 아직 아무도 안 불렀다', () => '부서 칸에 <b>자기 것 셋</b>을 놓았다 — 장비(창) · 룰(카드) · 배선(레버 상자). 창은 아직 없다.'],
+  [['k'],['main.js','window.wiring'], [8], '🧠 main.js — ☐ 짤 예정', () => "startWindowRoom({ preload, isPackaged, rootDir, version })   // 창 부서 켜", () => '🧠 <b>뇌</b>가 손잡이를 당긴다(<b>부름</b>). 창구 파일(preload) · 설치본인가 · 버전도 같이 건넨다. 뇌는 이것만 하고 쉰다.'],
+  [['a1','a5'],['window.wiring','main-window.mech','preload.js'], [9], '⚙️ main-window.mech.js', () => "new BrowserWindow({\n  title: 'USV 장비연결 관제 (연습)', width: 960, height: 900,\n  webPreferences: { preload, contextIsolation: true },\n});\nwin.maximize();", () => '배선이 <b>창 장비</b>를 부른다. "창아, 만들어." 창 크기 · 이름은 룰 카드에 적힌 것(<code>WINDOW_OPTIONS</code>)을 그대로 건넨다. 이때 <b>🚪 창구(preload.js)</b>도 창에 같이 단다.'],
+  [['a3','a4'],['window.wiring','window.rules'], [10], '📘 window.rules.js', () => "function titleWithVersion(title, version) {\n  return `${title} v${version}`;\n}\n\n// 이번에는\ntitleWithVersion('USV 장비연결 관제 (연습)', '0.1.0')\n  → 'USV 장비연결 관제 (연습) v0.1.0'", () => '배선이 <b>룰</b>에 묻는다(<b>물음</b>). "제목 뭐로?" 룰은 이름 뒤에 <b>버전</b>을 붙여 답한다 — 깔린 버전이 헷갈리지 않게(6개 앱 공통).'],
+  [['a1'],['window.wiring','main-window.mech'], [10], '⚙️ main-window.mech.js', () => "win.setTitle('USV 장비연결 관제 (연습) v0.1.0')", () => '배선이 창에 <b>제목을 단다</b>(<b>부름</b>). 창 위 줄에 v0.1.0 이 붙었다.'],
+  [['a1'],['window.wiring','main-window.mech'], [11], '⚙️ main-window.mech.js', () => "onTitleChange: (callback) =>\n  win.on('page-title-updated', (event, title) => {\n    event.preventDefault();   // Electron 이 덮어쓰기 전에 막고\n    callback(title);          // 배선이 건 콜백을 부른다\n  })", () => '배선이 창에 <b>🔔 센서</b>를 단다. "화면이 제목을 바꾸면 나를 불러." 지금은 아무 일도 안 일어난다 — 걸어 두기만.'],
+  [['a3','a4'],['window.wiring','window.rules'], [12], '📘 window.rules.js', (c) => "pageToLoad({ isPackaged, rootDir })\n  return isPackaged\n    ? { file: path.join(rootDir, '..', 'dist', 'index.html') }\n    : { url: 'http://localhost:5190' };\n\n// 이번에는\n" + c.how, (c) => `배선이 룰에 또 묻는다. "<b>어디서 불러와?</b>" 레버가 <b>${c.pick?'설치본':'개발 서버'}</b> 쪽으로 <b>딸깍</b>.`],
+  [['a1'],['window.wiring','main-window.mech'], [12], '⚙️ main-window.mech.js', (c) => "load: (page) => (page.file ? win.loadFile(page.file) : win.loadURL(page.url))\n\n// 이번에는\nwin.load(" + c.code + ")", (c) => `배선이 창에 "<b>불러와</b>"(<b>부름</b>). 창 안에 <b>${c.page}</b> 화면이 뜬다. 여기까지가 켤 때 — 그 뒤로는 기다린다.`],
+  [['a2','a3','a4','a1'],['main-window.mech','window.wiring','window.rules'], [11], '🔔 센서가 울림', () => "// 화면(index.html)이 뜨며 <title> 을 단다\n// → Electron 이 창 제목을 그걸로 덮어쓰려 함\n// → 센서가 막고(preventDefault) 콜백을 부른다\n(title) => win.setTitle(titleWithVersion(title, version))\n// → 'USV 장비연결 관제 (연습) v0.1.0'", () => '그 뒤 <b>일이 생기면</b>: 화면이 뜨며 자기 <code>&lt;title&gt;</code> 로 제목을 바꾸려 한다 → <b>🔔 센서가 울림</b> → 배선 콜백이 룰에 "제목 뭐로?" → 버전을 붙여 <b>다시 단다.</b> 그래서 버전이 안 사라진다.'],
+];
+
+const FLOW = (c) => [
+  '① 🧠 뇌가 손잡이를 당긴다 — <b>켜</b> (부름)',
+  '② 배선이 창 장비에 <b>만들어</b> — 🚪 창구(preload.js)도 같이 닮',
+  '③ 룰에 "제목 뭐로?" → ④ 창에 <b>제목 달아</b> (v0.1.0)',
+  '⑤ 창에 <b>🔔 센서 달아</b> — 걸어 두기만',
+  `⑥ 룰에 "어디서 불러와?" → 레버 딸깍 → ⑦ <b>${c.page}</b> 불러와`,
+  '⑧ 그 뒤 화면이 제목을 바꾸면 <b>센서가 울림</b> → 룰에 물어 버전을 <b>다시</b> 단다',
+];
+let i = 0, ci = 0, pick = null;
+const wLines = SRC['window.wiring'].split(/\r?\n/);
+
+// ── 전체 보기 — 모든 걸음의 선 · 번호를 한꺼번에, 움직임 없이 (처음 열면 이것) ──
+function drawFull(c) {
+  machine(LAST(), c, pick); map([], [], pick);
+  const s = wLines.findIndex(x => x.startsWith('function ')), e = wLines.findIndex((x,k) => k > s && x.startsWith('}'));
+  $('wcode').innerHTML = wLines.slice(W0-1, W0+9).map((x,k) => `<span class="${W0-1+k>s && W0-1+k<e ?'on':''}">${esc(x)||' '}</span>`).join('');
+  $('olab').textContent = '전체 보기';
+  $('ocode').textContent = '// 위 기계와 아래 지도에 모든 선이 한꺼번에 켜져 있다\n// 한 걸음씩 자세히 보려면 [한 걸음씩 ▶]';
+  $('say').innerHTML = '<b>전체 순서</b><ol class="flow">' + FLOW(c).map(x => `<li>${x}</li>`).join('') + '</ol>';
+  $('dots').textContent = '전체';
+  $('next').textContent = '한 걸음씩 ▶';
+  document.querySelectorAll('[data-c]').forEach(e => e.onclick = () => show(e.dataset.c));
+}
+function draw() {
+  $('full').setAttribute('aria-pressed', FULL);
+  if (FULL) return drawFull(CASES[ci]);
+  const [l, m, wl, olab, ocode, say] = STEPS[i], c = CASES[ci];
+  machine(i, c, pick); map(l, m, pick);
+  $('wcode').innerHTML = wLines.slice(W0-1, W0+9).map((s,k) => `<span class="${wl.includes(W0+k)?'on':''}">${esc(s)||' '}</span>`).join('');
+  $('olab').textContent = olab || '그 칸 안';
+  $('ocode').textContent = ocode(c);
+  $('say').innerHTML = say(c);
+  $('dots').textContent = `${i+1} / ${STEPS.length}`;
+  $('next').textContent = i === STEPS.length-1 ? '처음부터 ↺' : '다음 걸음 ▶';
+  document.querySelectorAll('[data-c]').forEach(e => e.onclick = () => show(e.dataset.c));
+}
+const PLAN = { 'main.js':"// ☐ 짤 예정 — electron/main.js\napp.whenReady().then(() => {\n  const configRoom = startConfigRoom({ configPath })\n  startWindowRoom({ preload: path.join(__dirname, 'preload.js'), isPackaged: app.isPackaged, rootDir: __dirname, version: app.getVersion() })   // 창 부서 켜\n})", 'preload.js':"// ☐ 짤 예정 — electron/preload.js (🚪 창구, 화면 쪽 전화선)\ncontextBridge.exposeInMainWorld('electronAPI', {\n  getAppConfig: () => ipcRenderer.invoke('get-app-config'),\n})" };
+function show(id) {
+  pick = pick === id ? null : id;
+  $('peek').hidden = !pick;
+  if (pick) $('peek').innerHTML = `<b>${esc(pick)}</b> <span class="sub">${SRC[pick] ? '✅ 진짜 파일 전체' : '☐ 짤 예정 — 계획'} · 다시 누르면 닫힘</span><pre>${esc(SRC[pick] || PLAN[pick])}</pre>`;
+  draw();
+}
+CASES.forEach((c,k) => { const b = document.createElement('button'); b.textContent = c.tab; b.setAttribute('aria-pressed', k===0);
+  b.onclick = () => { ci = k; [...$('cases').children].forEach(x => x.setAttribute('aria-pressed', x===b)); FULL ? draw() : run(); }; $('cases').append(b); });
+// 고르면 처음부터 "불러와"(8번째 걸음)까지 저절로 넘긴다 — 레버가 꺾이고 화면이 뜨는 것을 바로 보게. 버튼을 누르면 멈춘다
+const CLICK = 7;
+let timer = null;
+const stop = () => { clearInterval(timer); timer = null; };
+function run() {
+  stop(); i = 0; draw();
+  timer = setInterval(() => { i++; draw(); if (i >= CLICK) stop(); }, 1800);
+}
+$('next').onclick = () => { stop(); if (FULL) { FULL = false; i = 0; } else i = (i+1) % STEPS.length; draw(); };
+$('back').onclick = () => { stop(); if (FULL) { FULL = false; i = 0; } else i = Math.max(0, i-1); draw(); };
+$('full').onclick = () => { stop(); FULL = !FULL; if (!FULL) i = 0; draw(); };
+draw();
+})();
+</script>
+</body>
+</html>

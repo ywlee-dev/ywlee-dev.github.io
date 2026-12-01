@@ -1,0 +1,39 @@
+/* 코드 지도 공용 모양 — 00-기초.html 과 같다 */
+:root { --bg:#15171c; --fg:#e8e6df; --muted:#a09e95; --line:#3a3d45; --card:#1c1f25; --sea:#101216; --off:#77746c; --metal:#8a877d; --hot:#f0a040; --bad:#f0605c; --hi:#57491c;
+    --wire:#c9974d; --wire-bg:#2a2117; --rule:#5aa7ec; --rule-bg:#142636; --mech:#45bda3; --mech-bg:#12302b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f7f6f2; --fg:#2a2a28; --muted:#6b6a64; --line:#cfcdc4; --card:#fff; --sea:#eef1f3; --off:#a5a299; --metal:#b8b4a8; --hot:#c25e00; --bad:#c0392b; --hi:#ffe9a8;
+    --wire:#8a5a14; --wire-bg:#fbf3e6; --rule:#185fa5; --rule-bg:#e6f1fb; --mech:#0f6e56; --mech-bg:#e1f5ee; } }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; padding:24px 20px 60px; max-width:860px; background:var(--bg); color:var(--fg); font:17px/1.7 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:20px; margin:0 0 4px; } h2 i { font-style:normal; color:var(--hot); margin-right:8px; }
+  p { margin:6px 0; } a { color:inherit; } .sub { color:var(--muted); font-size:14px; }
+  section { margin:34px 0 0; }
+  code, pre { font:14px/1.65 Consolas,"D2Coding",monospace; }
+  .w { color:var(--wire); } .r { color:var(--rule); } .e { color:var(--mech); } b.w, b.r, b.e { font-weight:700; }
+  .fig { overflow-x:auto; border-radius:12px; background:var(--sea); margin:10px 0 0; } .fig svg { display:block; width:100%; height:auto; }
+  svg text { font-family:inherit; }
+  .now { margin:8px 0 0; padding:10px 14px; border:2px solid var(--hot); border-radius:10px; background:var(--card); }
+  .now pre { margin:0; font-size:16px; font-weight:700; white-space:pre-wrap; overflow-wrap:anywhere; } .now p { margin:2px 0 0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+  button { font:inherit; font-size:15px; padding:6px 14px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--fg); cursor:pointer; }
+  button[aria-pressed="true"] { border-color:var(--hot); background:var(--hi); font-weight:700; }
+  button.go { border-color:var(--hot); color:var(--hot); font-weight:700; padding:8px 20px; }
+  .dots { color:var(--muted); font-size:14px; }
+  .motto { text-align:center; font-size:19px; border:2px solid var(--hot); border-radius:12px; padding:10px; margin:14px 0 0; }
+  .all { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:10px; margin-top:8px; }
+  .all pre { margin:0; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--card); white-space:pre-wrap; overflow-wrap:anywhere; font-size:13.5px; }
+  .all span { display:block; padding:0 4px; border-radius:4px; } .all span.on { background:var(--hi); }
+  ol.q { padding-left:0; list-style:none; counter-reset:q; } ol.q li { counter-increment:q; padding:6px 0 6px 40px; position:relative; }
+  ol.q li::before { content:counter(q); position:absolute; left:0; top:8px; width:27px; height:27px; line-height:27px; text-align:center; border-radius:14px; background:var(--hot); color:var(--bg); font-weight:700; }
+  table { border-collapse:collapse; width:100%; font-size:15.5px; } td,th { text-align:left; padding:7px 10px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--muted); font-weight:400; }
+  details { border:1px solid var(--line); border-radius:12px; background:var(--card); margin-top:12px; padding:0 16px; } summary { cursor:pointer; padding:12px 0; font-weight:700; } details[open] { padding-bottom:12px; }
+  .hint { display:none; }
+  .flow { stroke-dasharray:8 5; animation:f .7s linear infinite; } @keyframes f { to { stroke-dashoffset:-13; } }
+  @media (prefers-reduced-motion:reduce) { .flow { animation:none; } }
+  @media (max-width:720px) { body { padding:16px 12px 40px; } .fig svg { min-width:620px; } .all { grid-template-columns:1fr; } .hint { display:block; text-align:center; } }
+  /* 팀 지도 */
+  body { max-width:940px; padding-bottom:220px; }
+  .man { cursor:pointer; } g.man.lit > rect { stroke:var(--hot); stroke-width:4.5; }
+  .peek { position:fixed; left:50%; transform:translateX(-50%); bottom:10px; width:min(860px,calc(100% - 20px)); max-height:40vh; overflow:auto; background:var(--card); border:2px solid var(--hot); border-radius:12px; padding:10px 14px; }
+  .peek pre { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  @media (max-width:720px) { .fig svg { min-width:760px; } }

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능 1 켤 때 — 한눈에 (부서 여섯 · 복도 둘)</title>
+<link rel="stylesheet" href="box.css">
+<style>
+  /* 차례 띠 · 다음 장 단추 (2026-12-01) */
+  .toc { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; margin:0 0 16px; }
+  .toc span.k { color:var(--muted); margin-right:2px; }
+  .toc a, .toc b { padding:3px 11px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--muted); background:var(--card); }
+  .toc b { border:2px solid var(--hot); color:var(--hot); }
+  .toc i { color:var(--muted); font-style:normal; }
+  .nextp { margin:26px 0 0; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .nextp a { padding:10px 18px; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:var(--muted); }
+  .nextp a.go { border:2px solid var(--hot); color:var(--hot); font-weight:700; margin-left:auto; }
+</style>
+</head>
+<body>
+<nav class="toc"><span class="k">읽는 차례</span><a href="basics.html">1. 기초 — 지도 읽는 법</a> <i>→</i> <b>2. 켤 때 한눈에</b> <i>→</i> <a href="config-machine.html">3. 설정 부서</a> <i>→</i> <a href="window-machine.html">4. 창 부서</a> <i>·</i> <span class="k">장비연결 관제 (연습)</span> <i>·</i> <a href="./">앱 구조 목차</a></nav>
+<h1>기능 1 켤 때 — 한눈에</h1>
+<p>앱을 켜면 포트 숫자 <b>19505</b> 가 머리줄에 뜨기까지, 부서 여섯 칸이 어떻게 이어지는지 <b>한 장</b>으로 본다.</p>
+<p><b class="w">부서 안에는 자기 것만</b> 있다. <b class="e">부서끼리는 복도로만</b> 만난다. 번호 ①②③ 은 그 부서 안의 순서.</p>
+<p class="sub">주황 선 = 부서 안 · 파란 선 = 룰에 묻고 답 · 청록 선 = 복도와 주고받음. 이름을 누르면 코드가 나온다. 실선 칸 ✅ 진짜 코드 · 점선 칸 ☐ 짤 예정.<br>
+지금 코드가 있는 곳: <b>설정 부서 · 창 부서</b> (main 건물 위쪽 둘). 이 둘은 다음 장부터 <b>기계로 뜯어</b> 본다.</p>
+<div class="fig"><svg id="fig" viewBox="0 0 900 1264" role="img" aria-label="main 건물에 설정 부서와 창 부서, 그 아래 창구 복도, 화면 건물에 펌프 부서, 보관함 복도, 머리줄 부서"></svg></div>
+<p class="sub hint">↔ 그림은 옆으로 밀 수 있어요</p>
+<p class="nextp"><a href="basics.html">← 1. 기초 — 지도 읽는 법</a><a class="go" href="config-machine.html">다음 장 → 3. 설정 부서</a></p>
+<div id="peek" class="peek" hidden></div>
+<script src="box.js"></script>
+<script>
+// 이 지도의 내용만 적는다 — 그림은 box.js 가 그린다
+DeptMap({
+  frames: [
+    { k:'bld', x:4, y:4, w:892, h:456, name:'🏢 main 건물' },
+    { k:'bld', x:4, y:700, w:892, h:560, name:'🖥 화면 건물' },
+    { k:'dept', x:16, y:78, w:550, h:368, name:'설정 부서', does:'포트를 정해 들고 있는다 · 깨졌으면 알린다' },
+    { k:'dept', x:584, y:78, w:300, h:368, name:'창 부서', does:'창을 연다' },
+    { k:'hall', x:16, y:482, w:868, h:196, name:'복도 🚪 창구', does:'두 건물을 잇는 전화' },
+    { k:'dept', x:16, y:776, w:868, h:126, name:'펌프 부서', does:'물어보고, 답을 옮긴다' },
+    { k:'hall', x:16, y:936, w:868, h:100, name:'복도 🗄️ 보관함', does:'펌프만 넣는다' },
+    { k:'dept', x:16, y:1070, w:868, h:172, name:'머리줄 부서', does:'포트를 보여 준다' },
+  ],
+  // [이름, 왼쪽 x, 가운데 y]
+  men: [
+    ['main.js',150,42], ['App.vue',150,738],
+    ['config.rules',300,150], ['config.wiring',300,276], ['config-file.mech',30,276], ['notice-window.mech',30,390],
+    ['window.rules',644,170], ['window.wiring',644,282], ['main-window.mech',644,400],
+    ['ipcMain',300,532], ['preload.js',644,580], ['electronAPI',300,630],
+    ['ipc-pump.wiring',300,844],
+    ['config-store.mech',300,986],
+    ['header.rules',30,1168], ['header.wiring',300,1168], ['HeaderBar.vue',644,1168],
+  ],
+  // [길, 글, x, y, 맞춤, 종류]  in 부서 안 · rule 룰 · hall 복도
+  lines: [
+    ['','① 설정 부서 켬 · ② 창 부서 켬 · 그 뒤 쉼',348,47,'start','in'],
+    ['','① 펌프 부서 켬 · ② 머리줄 부서 켬 · 그 뒤 쉼',486,743,'start','in'],
+    // 설정 부서
+    ['M300 262H213','① 읽어',256,254,'middle','in'], ['M208 290H295','19505',254,308,'middle','in'],
+    ['M358 239V192','② 괜찮아?',348,220,'end','rule'], ['M422 187V234','그대로 19505',432,216,'start','rule'],
+    ['M330 318V390H213','③ 깨지면 띄워',272,378,'middle','in'],
+    ['M358 495V318','④ 물음',348,420,'end','hall'], ['M422 313V490','⑤ 답 19505',432,420,'start','hall'],
+    // 창 부서
+    ['M700 240V212','② 물음',690,232,'end','rule'], ['M766 212V240','답',776,232,'start','rule'],
+    ['M733 324V358','① 만들어 · ③ 불러와',743,346,'start','in'],
+    ['M733 442V538','④ 창구 달아',743,492,'start','hall'],
+    ['M478 532H560V566H640','',0,0,'','hall2'], ['M478 630H560V594H640','',0,0,'','hall2'],
+    // 화면 건물
+    ['M422 807V672','① 설정 줘',432,692,'start','hall'], ['M358 667V802','② 답 도착',348,692,'end','hall'],
+    ['M389 881V944','③ 담아 19505',399,924,'start','hall'],
+    ['M389 1023V1126','① 바뀌면 울림',399,1058,'start','hall'],
+    ['M300 1154H213','② 뭘 보여 줘?',256,1122,'middle','rule'], ['M208 1182H295','19505',254,1200,'middle','rule'],
+    ['M478 1168H639','③ 그려 19505',558,1158,'middle','in'],
+  ],
+  cast: {
+    'main.js':{ k:'b', job:'', code:`// ☐ 짤 예정
+app.whenReady().then(() => {
+  const configRoom = startConfigRoom({ configPath })
+  startWindowRoom({ preload, isPackaged, rootDir, version })
+  ipcMain.handle('get-app-config', () => configRoom.get())
+})` },
+    'App.vue':{ k:'b', job:'', code:`// ☐ 짤 예정
+startIpcPump()
+const header = createHeaderWiring()
+<HeaderBar :port="header.port" />` },
+    'config.wiring':{ k:'w', done:1, job:'잇는다', code:"function startConfigRoom({ configPath }) { // 켜는 손잡이 — ①이 부르는 입구\n  const read = readConfigFile(configPath); // 📞 설정 파일아, 읽어 → { data, broken }\n  const config = validateConfig(read.data); // 📘 설정 검사 지침서야, 괜찮아?\n  noticesToShow(read.broken).forEach((text) => noticeWindow.show(text, configPath)); // 📘 알릴 것 있어? → 📞 안내창아, 띄워 (없으면 0번)\n  return { get: () => config }; // ↳ 들고 있다가 달라면 내줌 (한 줄 콜백)\n}" },
+    'config.rules':{ k:'r', done:1, job:'1~65535 아니면 9505', code:`function isValidPort(port) {
+  return Number.isInteger(port) && port >= 1 && port <= 65535;
+}
+function noticesToShow(broken) {
+  if (!broken) return [];
+  return [\`설정 파일을 읽을 수 없어 기본값으로 켰습니다(\${broken}) — …\`];
+}` },
+    'config-file.mech':{ k:'m', done:1, job:'config.json 읽기', code:"text = fs.readFileSync(configPath, 'utf8');   // → { data, broken }" },
+    'notice-window.mech':{ k:'m', done:1, job:'경고창 띄우기', code:"dialog.showMessageBox({ type: 'warning', message: '설정 파일(config.json)을 읽을 수 없습니다', … })" },
+    'window.wiring':{ k:'w', done:1, job:'잇는다', code:"function startWindowRoom({ preload, isPackaged, rootDir, version }) { // 켜는 손잡이 — ①이 부르는 입구\n  const win = mainWindow.openMainWindow({ ...WINDOW_OPTIONS, preload }); // 📞 창아, 만들어 (창구도 달아)\n  win.setTitle(titleWithVersion(WINDOW_OPTIONS.title, version)); // 📘 제목 뭐로? → 📞 달아\n  win.onTitleChange((title) => win.setTitle(titleWithVersion(title, version))); // 🔔 제목 바뀌면 → 버전 붙여 다시 달아\n  win.load(pageToLoad({ isPackaged, rootDir })); // 📘 어디서 불러와? → 📞 불러와\n  return win;\n}" },
+    'window.rules':{ k:'r', done:1, job:'제목 · 불러올 곳', code:`titleWithVersion(title, version)   // → 'USV 장비연결 관제 (연습) v0.1.0'
+pageToLoad({ isPackaged, rootDir })  // 개발 중 → localhost:5190 · 설치본 → dist/index.html` },
+    'main-window.mech':{ k:'m', done:1, job:'창 · 제목 · 불러오기', code:"new BrowserWindow({ …, webPreferences: { preload } })   // 창구(preload.js)를 창에 닮 ④" },
+    'ipcMain':{ k:'m', lib:'Electron', job:'main 쪽 전화기', code:"ipcMain.handle('get-app-config', …)   // ☐ 선 꽂기는 main.js 에서" },
+    'preload.js':{ k:'m', job:'전화선', code:"// ☐ 짤 예정\ngetAppConfig: () => ipcRenderer.invoke('get-app-config')" },
+    'electronAPI':{ k:'m', lib:'preload 가 내놓음', job:'화면 쪽 전화기', code:'window.electronAPI.getAppConfig()' },
+    'ipc-pump.wiring':{ k:'w', job:'잇는다', code:`// ☐ 짤 예정
+export function startIpcPump() {
+  window.electronAPI.getAppConfig()              // ①
+    .then(raw => useConfigStore().setRaw(raw))   // ② ③
+}` },
+    'config-store.mech':{ k:'m', job:'담기만 한다', code:'// ☐ 짤 예정\nuseConfigStore()   setRaw(raw)' },
+    'header.wiring':{ k:'w', job:'잇는다', code:`// ☐ 짤 예정
+export function createHeaderWiring() {
+  const config = useConfigStore()
+  const port = computed(             // ① 보관함이 바뀌면
+    () => portToShow(config.raw))    // ②
+  return { port }                    // ③ App.vue 가 HeaderBar 에 건넴
+}` },
+    'header.rules':{ k:'r', job:'아직이면 9505', code:'// ☐ 짤 예정\nportToShow(raw)\n// 아직 안 왔으면 9505, 왔으면 그 포트' },
+    'HeaderBar.vue':{ k:'m', job:'머리줄 그리기', code:'// ☐ 짤 예정\n수신 포트: {{ port }}' },
+  },
+});
+</script>
+</body>
+</html>

@@ -53,20 +53,33 @@
   .case { margin-top:6px; }
   .all .lab { color:var(--muted); font-size:13px; margin:0 0 2px; }
   @media (max-width:720px) { .fig svg { min-width:720px; } }
+
+  /* 전체 보기 (2026-12-01) */
+  .now ol.flow { margin:4px 0 0; padding-left:22px; } .now ol.flow li { margin:2px 0; }
+  button#full[aria-pressed="true"] { border-color:var(--hot); background:var(--hi); font-weight:700; }
+  /* 차례 띠 · 다음 장 단추 (2026-12-01) */
+  .toc { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:14px; margin:0 0 16px; }
+  .toc span.k { color:var(--muted); margin-right:2px; }
+  .toc a, .toc b { padding:3px 11px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--muted); background:var(--card); }
+  .toc b { border:2px solid var(--hot); color:var(--hot); }
+  .toc i { color:var(--muted); font-style:normal; }
+  .nextp { margin:26px 0 0; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .nextp a { padding:10px 18px; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:var(--muted); }
+  .nextp a.go { border:2px solid var(--hot); color:var(--hot); font-weight:700; margin-left:auto; }
 </style>
 </head>
 <body>
-<p class="sub"><a href="./">← 앱 구조</a> · <a href="basics.html">기초</a> · 장비연결 관제 (연습)</p>
+<nav class="toc"><span class="k">읽는 차례</span><a href="basics.html">1. 기초 — 지도 읽는 법</a> <i>→</i> <a href="boot-overview.html">2. 켤 때 한눈에</a> <i>→</i> <b>3. 설정 부서</b> <i>→</i> <a href="window-machine.html">4. 창 부서</a> <i>·</i> <span class="k">장비연결 관제 (연습)</span> <i>·</i> <a href="./">앱 구조 목차</a></nav>
 <h1>기능 1 켤 때 — 설정 부서</h1>
-<p>앱을 켜면 설정 부서가 <b>config.json 을 읽고, 룰에 묻고, 포트 숫자를 들고 있는다.</b> 파일이 깨졌으면 <b>⚠️ 안내창</b>도 띄운다. <b>다음 걸음 ▶</b>을 누르면 기계 · 지도 · 코드가 같이 켜진다.</p>
-<p class="sub">config.json 에 무엇이 적혀 있는지 골라 보자 — 누르면 처음부터 안내창 걸음까지 저절로 넘어간다 — 레버가 다른 쪽으로 꺾이고, 깨진 파일만 안내창이 울린다.</p>
+<p>앱을 켜면 설정 부서가 <b>config.json 을 읽고, 룰에 묻고, 포트 숫자를 들고 있는다.</b> 파일이 깨졌으면 <b>⚠️ 안내창</b>도 띄운다. 처음엔 <b>전체 보기</b> — 모든 선과 번호가 한꺼번에 켜져 있다. <b>한 걸음씩 ▶</b>을 누르면 기계 · 지도 · 코드가 걸음마다 같이 켜진다.</p>
+<p class="sub">config.json 에 무엇이 적혀 있는지 골라 보자 — 전체 보기에서는 그 경우의 전체가 바로 바뀌고, 한 걸음씩 보기에서는 처음부터 안내창 걸음까지 저절로 넘어간다. 레버가 다른 쪽으로 꺾이고, 깨진 파일만 안내창이 울린다.</p>
 <div class="row case" id="cases"></div>
 
 <p class="cap2">🔧 기계로 보면</p>
 <div class="fig"><svg id="mach" viewBox="0 0 900 650" role="img" aria-label="뇌가 손잡이를 당기면 배선이 설정 파일을 읽고 룰에 물어 레버를 꺾어 포트 숫자를 들고 있고, 깨진 파일이면 안내창을 띄우는 기계 그림"></svg></div>
 
 <div class="now"><p id="say" aria-live="polite"></p></div>
-<div class="row"><button class="go" id="next">다음 걸음 ▶</button><button id="back">◀ 앞</button><span class="dots" id="dots"></span></div>
+<div class="row"><button class="go" id="next">다음 걸음 ▶</button><button id="back">◀ 앞</button><button id="full" aria-pressed="true">전체 보기</button><span class="dots" id="dots"></span></div>
 
 <div class="all">
   <div><p class="lab">🔌 config.wiring.js — 배선 (지금 줄이 노랗게)</p><pre id="wcode"></pre></div>
@@ -102,6 +115,8 @@
   <p class="sub">진짜 기계와 다른 점: 레버는 그림이고, 코드에서는 룰이 고른 <b>값</b>이 그대로 돌아온다. 갈래를 고르는 <code>if</code> 는 룰 안에 있고 배선에는 없다 — 안내창도 "몇 번 부르나"를 룰이 준 목록 길이로 정한다.</p>
 </details>
 
+<p class="nextp"><a href="boot-overview.html">← 2. 켤 때 한눈에</a><a class="go" href="window-machine.html">다음 장 → 4. 창 부서</a></p>
+
 <div id="peek" class="peek" hidden></div>
 
 <!-- 파일 내용 — 그림을 만들 때 진짜 파일에서 그대로 넣었다 (2026-11-30, 안내창 갈래 2026-12-01) -->
@@ -110,6 +125,7 @@
 (() => {
 const $ = (i) => document.getElementById(i);
 const SRC = JSON.parse($('src').textContent);
+let FULL = true; // 처음 열면 전체 보기
 const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const tx = (x,y,s,o={}) => `<text x="${x}" y="${y}" style="font-size:${o.z||13}px;text-anchor:${o.a||'middle'};fill:${o.f||'var(--fg)'};${o.b?'font-weight:700;':''}${o.m?'font-family:Consolas,monospace;':''}${o.i?'font-style:italic;':''}">${esc(s)}</text>`;
 const bx = (x,y,w,h,f,s,r=6,k=2,e='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${k}" ${e}/>`;
@@ -117,7 +133,7 @@ const ln = (d,on,o={}) => `<path d="${d}" fill="none" stroke="${on?'var(--hot)':
 const sc = (x,y) => `<circle cx="${x}" cy="${y}" r="9" fill="var(--metal)" stroke="var(--off)"/><path d="M${x-5} ${y-5}L${x+5} ${y+5}" stroke="#333" stroke-width="2"/>`;
 const DEFS = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>';
 // 흐르는 중(on===2) = 실선 위로 쪽지(점)가 굴러감. 점선은 '짤 예정' 뜻으로만 쓴다
-const dot = (d) => `<circle r="6" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"><animateMotion dur="1.1s" repeatCount="indefinite" path="${d}"/></circle>`;
+const dot = (d) => FULL ? '' : `<circle r="6" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"><animateMotion dur="2.2s" repeatCount="indefinite" path="${d}"/></circle>`;
 const arrow = (d,on,dash) => `<path d="${d}" fill="none" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="3.5" marker-end="url(#ah)" ${dash?'stroke-dasharray="6 5"':''}/>` + (on&&!dash?dot(d):'');
 const paper = (x,y,on) => `<path d="M${x-13} ${y-18}H${x+6}L${x+13} ${y-11}V${y+18}H${x-13}Z" fill="${on?'#ffd24d55':'none'}" stroke="${on?'var(--hot)':'var(--mech)'}" stroke-width="2"/><path d="M${x-7} ${y-5}H${x+7}M${x-7} ${y+2}H${x+7}M${x-7} ${y+9}H${x+2}" stroke="${on?'var(--hot)':'var(--mech)'}" stroke-width="2"/>`;
 const phone = (x,y,on) => `<path d="M${x-18} ${y-4}Q${x} ${y-24} ${x+18} ${y-4}L${x+11} ${y+1}L${x+8} ${y-6}Q${x} ${y-10} ${x-8} ${y-6}L${x-11} ${y+1}Z" fill="${on?'var(--hot)':'var(--mech)'}"/><rect x="${x-13}" y="${y}" width="26" height="17" rx="3" fill="none" stroke="${on?'var(--hot)':'var(--mech)'}" stroke-width="2"/>`;
@@ -135,58 +151,59 @@ const WAYS = [['그대로',500,330], ['기본값 9505',500,450]];
 
 // ── 기계 그림 ──
 function machine(n, c, pick) {
+  const at = (k) => FULL || n === k; // 전체 보기면 모든 걸음이 켜짐
   const hot = (k) => pick === k;
   let h = DEFS;
   // 🧠 뇌 (main 건물, 부서 밖)
-  h += `<g class="part" data-c="main.js">` + bx(24,12,180,46,'var(--card)',n===1||hot('main.js')?'var(--hot)':'var(--fg)',10,n===1?3:2,'stroke-dasharray="6 4"') + tx(114,41,'🧠 main.js',{b:1,m:1,z:14}) + '</g>';
+  h += `<g class="part" data-c="main.js">` + bx(24,12,180,46,'var(--card)',at(1)||hot('main.js')?'var(--hot)':'var(--fg)',10,at(1)?3:2,'stroke-dasharray="6 4"') + tx(114,41,'🧠 main.js',{b:1,m:1,z:14}) + '</g>';
   // 부서 틀 · 복도
   h += bx(6,74,712,570,'none','var(--line)',14,2,'stroke-dasharray="7 5"') + tx(22,100,'설정 부서',{a:'start',b:1,z:15}) + tx(22,120,'포트를 정해 들고 있는다',{a:'start',f:'var(--muted)',z:12.5});
   h += `<rect x="728" y="74" width="166" height="570" fill="var(--mech-bg)" fill-opacity=".45"/><path d="M728 74V644M894 74V644" stroke="var(--mech)" stroke-width="3"/>` + tx(811,100,'복도 🚪 창구',{b:1,f:'var(--mech)',z:14});
   // 📘 룰 카드
-  const ra = n===4||n===5||n===7||hot('config.rules');
+  const ra = at(4)||at(5)||at(7)||hot('config.rules');
   h += `<g class="part" data-c="config.rules"><path d="M336 92H564L580 108V220H320V92Z" fill="var(--rule-bg)" stroke="${ra?'var(--hot)':'var(--rule)'}" stroke-width="${ra?3:2}"/>` + tx(450,113,'📘 룰 · config.rules',{f:'var(--rule)',b:1});
   const sel = n>=7 ? (c.warn?3:-1) : n>=5 ? c.rule : -1;
-  RULES.forEach((s,i) => { const y = 137+i*21, on = sel===i; if (on) h += bx(330,y-15,240,20,'var(--hi)','none',3,0); h += tx(450,y,s,{b:on,z:13}); });
+  RULES.forEach((s,i) => { const y = 137+i*21, on = sel===i || (FULL && i===c.rule); if (on) h += bx(330,y-15,240,20,'var(--hi)','none',3,0); h += tx(450,y,s,{b:on,z:13}); });
   h += '</g>';
-  h += arrow('M390 262V226', n===4||n===7) + arrow('M510 226V256', n===5||n===7);
-  const asking = n===4||n===7, answering = n===5||n===7;
-  h += tx(380,244, n===7?'③ 알릴 것 있어?':n>=4?'③ '+c.q:'③ 묻기', {a:'end',f:asking?'var(--hot)':'var(--muted)',b:asking}) + tx(522,244, n===7?(c.warn?'한 줄':'없음 []'):n>=5?(c.pick?'9505':'그대로 '+c.port):'답', {a:'start',f:answering?'var(--hot)':'var(--muted)',b:answering});
+  h += arrow('M390 262V226', at(4)||at(7)) + arrow('M510 226V256', at(5)||at(7));
+  const asking = at(4)||at(7), answering = at(5)||at(7);
+  h += tx(380,244, FULL?'③ 괜찮아? · 알릴 것?':at(7)?'③ 알릴 것 있어?':n>=4?'③ '+c.q:'③ 묻기', {a:'end',f:asking?'var(--hot)':'var(--muted)',b:asking}) + tx(522,244, FULL?(c.pick?'9505':'그대로')+' · '+(c.warn?'한 줄':'없음'):at(7)?(c.warn?'한 줄':'없음 []'):n>=5?(c.pick?'9505':'그대로 '+c.port):'답', {a:'start',f:answering?'var(--hot)':'var(--muted)',b:answering});
   // 🧠 → 배선 손잡이
-  h += ln('M204 35H244V300H270', n===1?2:0) + sc(270,300) + tx(236,214,'① 켜 (부름)',{a:'end',f:n===1?'var(--hot)':'var(--muted)',b:n===1});
+  h += ln('M204 35H244V300H270', at(1)?2:0) + sc(270,300) + tx(236,214,'① 켜 (부름)',{a:'end',f:at(1)?'var(--hot)':'var(--muted)',b:at(1)});
   // ⚙️ 장비 — 서류철
-  const mo = n===2||n===3||hot('config-file.mech');
+  const mo = at(2)||at(3)||hot('config-file.mech');
   h += `<g class="part" data-c="config-file.mech">` + tx(114,288,'⚙️ 장비',{f:'var(--mech)',b:1}) + bx(24,300,180,170,mo?'var(--hi)':'var(--mech-bg)',mo?'var(--hot)':'var(--mech)',7,mo?3:2) + paper(114,336,mo) + tx(114,384,'config-file.mech',{b:1,m:1,z:13});
   c.file.forEach((s,i) => { h += tx(114,412+i*18,s,{m:1,z:11.5,f:'var(--muted)'}); });
   h += '</g>';
-  h += arrow('M270 350H210', n===2) + tx(240,340,'② 읽어',{f:n===2?'var(--hot)':'var(--muted)',b:n===2,z:12.5});
-  h += ln('M204 430H270', n===3?2:0) + tx(237,456,'날것',{f:n===3?'var(--hot)':'var(--muted)',b:n===3,z:12.5});
+  h += arrow('M270 350H210', at(2)) + tx(240,340,'② 읽어',{f:at(2)?'var(--hot)':'var(--muted)',b:at(2),z:12.5});
+  h += ln('M204 430H270', at(3)?2:0) + tx(237,456,'날것',{f:at(3)?'var(--hot)':'var(--muted)',b:at(3),z:12.5});
   // 🔌 배선 상자
   const wo = hot('config.wiring');
   h += `<g class="part" data-c="config.wiring">` + bx(270,262,430,366,'var(--wire-bg)',wo?'var(--hot)':'var(--wire)',10,wo?3.5:2.5) + tx(688,614,'🔌 배선 · config.wiring',{a:'end',f:'var(--wire)',b:1}) + '</g>';
-  h += sc(270,430) + ln('M279 430H330V390H380', n===3||n>=6?(n===3?2:1):0);
+  h += sc(270,430) + ln('M279 430H330V390H380', at(3)||n>=6?(at(3)?2:1):0);
   const joined = n>=6;
   WAYS.forEach(([name,x,y],i) => { const on = joined && c.pick===i;
-    h += ln(i===0?'M508 330H540V372H574':'M508 450H540V408H574', on?(n===6?2:1):0);
+    h += ln(i===0?'M508 330H540V372H574':'M508 450H540V408H574', on?(at(6)?2:1):0);
     h += `<circle cx="${x}" cy="${y}" r="8" fill="${on?'var(--hot)':'var(--card)'}" stroke="${on?'var(--hot)':'var(--off)'}" stroke-width="2.5"/>` + tx(x, i===0?y-16:y+28, name, {f:on?'var(--hot)':'',b:on,z:12.5}); });
   const tip = joined ? WAYS[c.pick] : null;
   h += `<path d="M380 390L${tip?`${tip[1]-8} ${tip[2]}`:'416 334'}" stroke="${joined?'var(--hot)':'var(--fg)'}" stroke-width="7" stroke-linecap="round"/><circle cx="380" cy="390" r="9" fill="var(--metal)" stroke="var(--off)" stroke-width="2"/>`;
-  if (n===6) h += tx(440,404,'딸깍!',{f:'var(--hot)',b:1,z:14,a:'start'});
+  if (at(6)) h += tx(440,404,'딸깍!',{f:'var(--hot)',b:1,z:14,a:'start'});
   // 들고 있는 칸 (배선 안의 const config)
   h += bx(574,340,112,100,joined?'var(--hi)':'var(--card)',joined?'var(--hot)':'var(--wire)',8,2) + tx(630,360,'들고 있음',{z:12,f:'var(--muted)'}) + tx(630,402,joined?String(c.port):'—',{b:1,m:1,z:26}) + tx(630,428,'config',{m:1,z:12,f:'var(--muted)'});
   // 알릴 것 목록 (배선 안 — 룰이 준 목록, forEach 로 하나씩 안내창을 부른다)
-  const listed = n>=7, ring = n===8 && c.warn, popped = n>=8 && c.warn, no = hot('notice-window.mech') || popped;
-  h += bx(330,508,256,72,n===7?'var(--hi)':'var(--card)',n===7?'var(--hot)':'var(--wire)',8,2) + tx(458,530,'알릴 것 (목록)',{z:12,f:'var(--muted)'}) + tx(458,560,listed?(c.warn?'[ 한 줄 ]':'[ ] 비었음'):'—',{b:1,m:1,z:16});
+  const listed = n>=7, ring = at(8) && c.warn, popped = n>=8 && c.warn, no = hot('notice-window.mech') || popped;
+  h += bx(330,508,256,72,at(7)?'var(--hi)':'var(--card)',at(7)?'var(--hot)':'var(--wire)',8,2) + tx(458,530,'알릴 것 (목록)',{z:12,f:'var(--muted)'}) + tx(458,560,listed?(c.warn?'[ 한 줄 ]':'[ ] 비었음'):'—',{b:1,m:1,z:16});
   h += arrow('M330 556H212', ring) + tx(240,546,'④ 띄워',{f:ring?'var(--hot)':'var(--muted)',b:ring,z:12.5});
-  if (n===8 && !c.warn) h += tx(332,604,'0번 — 안내창 안 부름',{a:'start',f:'var(--hot)',b:1,z:12.5});
+  if (at(8) && !c.warn) h += tx(332,604,'0번 — 안내창 안 부름',{a:'start',f:'var(--hot)',b:1,z:12.5});
   // ⚙️ 장비 — 안내창
   const nc = no?'var(--hot)':'var(--mech)';
   h += `<g class="part" data-c="notice-window.mech">` + tx(114,496,'⚙️ 장비',{f:'var(--mech)',b:1}) + bx(24,508,180,112,no?'var(--hi)':'var(--mech-bg)',nc,7,no?3:2)
     + bx(84,518,60,42,'none',nc,4,2) + `<path d="M84 528H144" stroke="${nc}" stroke-width="2"/>` + tx(114,552,'!',{z:15,f:nc,b:1})
     + tx(114,584,'notice-window.mech',{b:1,m:1,z:12.5}) + tx(114,606,popped?'⚠️ 경고창 뜸':'조용',{z:12,f:popped?'var(--hot)':'var(--muted)',b:popped}) + '</g>';
   // ⑤⑥ 창구 전화기 (짤 예정)
-  h += arrow('M742 372H692', n===9, 1) + arrow('M688 408H738', n===9, 1);
-  h += `<g class="part" data-c="ipcMain">` + bx(746,340,130,100,'var(--mech-bg)',n===9||hot('ipcMain')?'var(--hot)':'var(--mech)',7,2,'stroke-dasharray="6 4"') + phone(811,372,n===9) + tx(811,422,'ipcMain',{b:1,m:1,i:1}) + '</g>';
-  h += tx(811,462,'⑤ ← 울림: 설정 줘',{f:n===9?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,482,'⑥ → 답 '+(joined?c.port:''),{f:n===9?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,502,'☐ 둘 다 짤 예정',{f:'var(--muted)',z:12});
+  h += arrow('M742 372H692', at(9), 1) + arrow('M688 408H738', at(9), 1);
+  h += `<g class="part" data-c="ipcMain">` + bx(746,340,130,100,'var(--mech-bg)',at(9)||hot('ipcMain')?'var(--hot)':'var(--mech)',7,2,'stroke-dasharray="6 4"') + phone(811,372,at(9)) + tx(811,422,'ipcMain',{b:1,m:1,i:1}) + '</g>';
+  h += tx(811,462,'⑤ ← 울림: 설정 줘',{f:at(9)?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,482,'⑥ → 답 '+(joined?c.port:''),{f:at(9)?'var(--hot)':'var(--mech)',b:1,z:12.5}) + tx(811,502,'☐ 둘 다 짤 예정',{f:'var(--muted)',z:12});
   $('mach').innerHTML = h;
 }
 
@@ -209,6 +226,7 @@ function map(l, m, pick) {
 }
 
 // ── 걸음 — [지도 선, 지도 칸, 배선 줄, 오른쪽 칸 이름, 오른쪽 코드(c => …), 말(c => …)] ──
+const LAST = () => STEPS.length - 1;
 const W0 = 5; // config.wiring.js 에서 보여 줄 첫 줄(파일의 줄 번호)
 const STEPS = [
   [[],[], [5,6,7], '', () => '// 아직 아무도 안 불렀다', () => '부서 칸에 <b>자기 것 넷</b>을 놓았다 — 장비 둘(서류철 · 안내창) · 룰(카드) · 배선(레버 상자). 아직 선에 전기가 없다.'],
@@ -223,9 +241,31 @@ const STEPS = [
   [['a5','a6'],['config.wiring','ipcMain'], [13], '🚪 창구 — ☐ 짤 예정', () => "return { get: () => config };   // ✅ 짠 것\n\n// ☐ 다음에 짤 것 (main.js 에서)\nipcMain.handle('get-app-config', () => configRoom.get())", (c) => `그 뒤로는 <b>기다린다.</b> 나중에 화면 건물이 창구로 "설정 줘" 하면 전화기가 <b>울리고</b>, 배선이 들고 있던 ${c.port} 를 <b>같은 길로 답한다.</b> 설정 부서가 먼저 보내지는 않는다. (전화선은 아직 안 깔아서 점선)`],
 ];
 
+const FLOW = (c) => [
+  '① 🧠 뇌가 손잡이를 당긴다 — <b>켜</b> (부름)',
+  '② 배선이 서류철 장비에 <b>읽어</b> → 날것 그대로 돌려받음',
+  `③ 룰 카드에 <b>"${c.q}"</b> → 레버 딸깍 → <b>${c.port}</b> 를 들고 있음`,
+  c.warn ? '④ 룰에 "알릴 것 있어?" → 한 줄 → 안내창 장비에 <b>띄워</b> ⚠️' : '④ 룰에 "알릴 것 있어?" → 빈 목록 → 안내창은 <b>안 부름</b>',
+  `⑤ ⑥ 그 뒤로는 기다림 — 화면이 창구로 "설정 줘" 하면 <b>${c.port}</b> 로 답 (☐ 짤 예정)`,
+];
 let i = 0, ci = 0, pick = null;
 const wLines = SRC['config.wiring'].split(/\r?\n/);
+
+// ── 전체 보기 — 모든 걸음의 선 · 번호를 한꺼번에, 움직임 없이 (처음 열면 이것) ──
+function drawFull(c) {
+  machine(LAST(), c, pick); map([], [], pick);
+  const s = wLines.findIndex(x => x.startsWith('function ')), e = wLines.findIndex((x,k) => k > s && x.startsWith('}'));
+  $('wcode').innerHTML = wLines.slice(W0-1, W0+9).map((x,k) => `<span class="${W0-1+k>s && W0-1+k<e ?'on':''}">${esc(x)||' '}</span>`).join('');
+  $('olab').textContent = '전체 보기';
+  $('ocode').textContent = '// 위 기계와 아래 지도에 모든 선이 한꺼번에 켜져 있다\n// 한 걸음씩 자세히 보려면 [한 걸음씩 ▶]';
+  $('say').innerHTML = '<b>전체 순서</b><ol class="flow">' + FLOW(c).map(x => `<li>${x}</li>`).join('') + '</ol>';
+  $('dots').textContent = '전체';
+  $('next').textContent = '한 걸음씩 ▶';
+  document.querySelectorAll('[data-c]').forEach(e => e.onclick = () => show(e.dataset.c));
+}
 function draw() {
+  $('full').setAttribute('aria-pressed', FULL);
+  if (FULL) return drawFull(CASES[ci]);
   const [l0, m0, wl, olab, ocode, say] = STEPS[i], c = CASES[ci];
   const l = typeof l0 === 'function' ? l0(c) : l0, m = typeof m0 === 'function' ? m0(c) : m0;
   machine(i, c, pick); map(l, m, pick);
@@ -245,17 +285,18 @@ function show(id) {
   draw();
 }
 CASES.forEach((c,k) => { const b = document.createElement('button'); b.textContent = c.tab; b.setAttribute('aria-pressed', k===0);
-  b.onclick = () => { ci = k; [...$('cases').children].forEach(x => x.setAttribute('aria-pressed', x===b)); run(); }; $('cases').append(b); });
+  b.onclick = () => { ci = k; [...$('cases').children].forEach(x => x.setAttribute('aria-pressed', x===b)); FULL ? draw() : run(); }; $('cases').append(b); });
 // 고르면 처음부터 안내창 걸음(8번째)까지 저절로 넘긴다 — 레버가 꺾이는 것을 바로 보게. 버튼을 누르면 멈춘다
 const CLICK = 8;
 let timer = null;
 const stop = () => { clearInterval(timer); timer = null; };
 function run() {
   stop(); i = 0; draw();
-  timer = setInterval(() => { i++; draw(); if (i >= CLICK) stop(); }, 700);
+  timer = setInterval(() => { i++; draw(); if (i >= CLICK) stop(); }, 1800);
 }
-$('next').onclick = () => { stop(); i = (i+1) % STEPS.length; draw(); };
-$('back').onclick = () => { stop(); i = Math.max(0, i-1); draw(); };
+$('next').onclick = () => { stop(); if (FULL) { FULL = false; i = 0; } else i = (i+1) % STEPS.length; draw(); };
+$('back').onclick = () => { stop(); if (FULL) { FULL = false; i = 0; } else i = Math.max(0, i-1); draw(); };
+$('full').onclick = () => { stop(); FULL = !FULL; if (!FULL) i = 0; draw(); };
 draw();
 })();
 </script>
