@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뚜껑을 열면 — 코드도 부품을 꽂아 만든 보드다</title>
+<style>
+  :root { --bg:#15171c; --fg:#e8e6df; --muted:#a09e95; --line:#3a3d45; --card:#1c1f25; --sea:#101216; --hot:#f0a040; --hi:#57491c; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f7f6f2; --fg:#2a2a28; --muted:#6b6a64; --line:#cfcdc4; --card:#fff; --sea:#e9edf0; --hot:#c25e00; --hi:#ffe9a8; } }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; padding:24px 20px 60px; max-width:960px; background:var(--bg); color:var(--fg); font:17px/1.7 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:20px; margin:32px 0 6px; }
+  p { margin:6px 0; } a { color:inherit; } .sub { color:var(--muted); font-size:14px; }
+  code { font:14px/1.6 Consolas,"D2Coding",monospace; }
+  .motto { text-align:center; font-size:19px; line-height:1.6; border:2px solid var(--hot); border-radius:12px; padding:12px 16px; margin:14px 0 0; background:var(--card); }
+  .motto b { color:var(--hot); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-top:12px; }
+  .fig { overflow-x:auto; border-radius:10px; background:var(--sea); } .fig svg { display:block; width:100%; height:auto; }
+  svg text { font-family:inherit; }
+  .fig-hint { display:none; }
+  .buttons { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  .buttons .cap { font-size:14px; color:var(--muted); margin-right:2px; }
+  button { font:inherit; font-size:15px; padding:6px 13px; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--fg); cursor:pointer; }
+  button[aria-pressed="true"] { border-color:var(--hot); background:var(--hi); font-weight:700; }
+  .dots { color:var(--muted); font-size:14px; }
+  .say { margin:12px 0 0; padding:10px 14px; border-left:4px solid var(--hot); background:var(--bg); border-radius:0 8px 8px 0; min-height:3.4em; }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin-top:8px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; } th { color:var(--muted); font-weight:400; }
+  .check { border:1px dashed var(--hot); border-radius:10px; padding:10px 14px; font-size:15px; margin-top:12px; }
+  .check b:first-child { color:var(--hot); }
+  /* 부품 상자: 고른 부품만 또렷하게 */
+  #parts .part { cursor:pointer; transition:opacity .4s; }
+  #parts.picking .part { opacity:.3; } #parts.picking .part.on { opacity:1; }
+  /* 결합: 지금 걸음에 쓰는 것만 또렷하게, 나머지는 흐리게 */
+  #board .k { transition:opacity .5s; }
+  #board.stepping .k { opacity:.28; } #board.stepping .k.on { opacity:1; }
+  #drop { transition:transform 2s ease-in-out, opacity .5s; }
+  #led { transition:fill .4s; }
+  #zoom .z { transition:opacity .5s; } #zdrop { transition:transform 1.8s ease-in-out, opacity .4s; }
+  .codes { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-top:10px; }
+  .codes pre { margin:0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); font:13.5px/1.7 Consolas,"D2Coding",monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .codes span { display:block; border-radius:4px; padding:0 4px; } .codes span.on { background:var(--hi); font-weight:700; } .codes .cm { color:var(--muted); }
+  @media (max-width:720px) { .codes { grid-template-columns:1fr; } }
+  .nextp { margin:26px 0 0; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .nextp a { padding:10px 18px; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:var(--muted); }
+  .nextp a.go { border:2px solid var(--hot); color:var(--hot); font-weight:700; margin-left:auto; }
+  @media (prefers-reduced-motion:reduce) { #drop, #board .k, #parts .part { transition:none; } }
+  @media (max-width:600px) { body { padding:16px 12px 40px; } .fig svg { min-width:640px; } .fig-hint { display:block; text-align:center; font-size:13px; color:var(--muted); } .motto { font-size:17px; } table { font-size:14px; } }
+</style>
+</head>
+<body>
+<p class="sub"><a href="./">← 앱 구조</a> · <a href="../">개념 그림 모음</a></p>
+<main>
+<h1>뚜껑을 열면 — 코드도 부품을 꽂아 만든 보드다</h1>
+<p class="sub">2026-12-04, 영상 한 장이 카메라에서 모니터까지 가는 길을 같이 공부하다 느낀 것. 잊지 않으려고 그려 둔다. 코드 이름(<code>tcp-api</code> · <code>relay-link</code> · <code>sendAckReq</code>)은 무인선 관제 앱(지도 관제)의 예다.</p>
+<div class="motto">PC 뚜껑을 열면 <b>모양이 다른 부품</b>들이 보드에 꽂혀 <b>선</b>으로 이어져 있다.<br>우리 코드도 똑같다 — 장비 · 지침서 · 배선 · 보관함 · 창구 · 쪽지는 <b>각자 생김새가 다른 부품</b>이고,<br>그 부품을 보드에 꽂아 이으면 프로그램이 된다.</div>
+
+<h2>① 부품 상자 — 종류마다 생김새가 다르다</h2>
+<p>USB-A 와 USB-C 가 생김새만 봐도 다르듯, 코드 부품도 하는 일마다 모양이 다르다. 부품을 눌러 보세요.</p>
+<div class="card">
+  <div class="fig">
+    <svg id="parts" viewBox="0 0 900 420" role="img" aria-labelledby="pt pd">
+      <title id="pt">코드 부품 여섯</title>
+      <desc id="pd">장비는 바깥 단자가 달린 칩, 지침서는 판단 기호가 찍힌 칩, 배선은 점퍼선을 꽂는 브레드보드, 보관함은 불이 켜지는 램 스틱, 창구는 두 보드를 잇는 커넥터, 쪽지는 남의 소켓에 꽂아 둔 플러그와 꼬리표.</desc>
+    </svg>
+  </div>
+  <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+  <div class="buttons" id="partBtns"><span class="cap">부품</span></div>
+  <p class="say" id="partSay"></p>
+</div>
+
+<h2>①-1 소켓과 쪽지 — 장비와 배선판이 만나는 곳</h2>
+<p>장비는 <b>소켓</b>(꽂아 두면 나중에 불러 줌)과 <b>버튼</b>(누르면 지금 함)을 달고 있고, 쪽지를 꽂거나 버튼을 누르는 건 배선판이다. 한 곳을 크게 키워 코드 줄과 같이 보세요.</p>
+<div class="card">
+  <div class="fig">
+    <svg id="zoom" viewBox="0 0 900 320" role="img" aria-labelledby="zt zd">
+      <title id="zt">소켓과 쪽지 확대</title>
+      <desc id="zd">왼쪽 장비 칩 오른쪽에 소켓이 달려 있다. 켤 때 배선판이 쪽지 플러그를 소켓에 꽂고 선을 배선판으로 잇는다. 신호가 오면 장비가 꽂힌 플러그로 데이터를 흘려보내고, 데이터는 선을 타고 배선판으로 가서 꼬리표대로 보관함에 담긴다.</desc>
+    </svg>
+  </div>
+  <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+  <div class="buttons"><span class="cap">한 걸음씩</span><button id="zprev">◀ 이전</button><button id="znext">다음 ▶</button><span class="dots" id="zdots"></span></div>
+  <div class="codes">
+    <pre><span class="cm">// ⚙️ 장비 — relay-link/tcp-api.mech.js</span><span id="z1">export function onTcpStatus(callback) { // ← 소켓</span><span id="z3">  return window.electronAPI.onTcpStatus(callback); // 신호 오면 꽂힌 걸 부름</span>}
+<span id="z5">export function sendTcpCommand(jsonString) { // ← 버튼</span>  return window.electronAPI.sendTcpCommand(jsonString);
+}</pre>
+    <pre><span class="cm">// 🔌 배선판 — relay-link/relay-link.wiring.js</span><span id="z2">onTcpStatus((status) => { // ← 쪽지 꽂기 (켤 때)</span><span id="z4">  tcpStore.setStatus(status); // ← 꼬리표: 울리면 할 일</span>});
+<span id="z6">sendAckReq(); // ← 버튼 누르기 (1초마다 · ship-command 를 거쳐 sendTcpCommand)</span></pre>
+  </div>
+  <p class="say" id="zsay"></p>
+</div>
+
+<h2>② 결합 — 부품을 보드에 꽂으면 프로그램이 된다</h2>
+<p>보드가 둘이다: 바깥과 통화하는 <b>main 보드</b>, 사람에게 보여 주는 <b>화면 보드</b>. 둘은 <b>🚪 창구</b> 커넥터로 꽂혀 있다. 데이터 한 묶음(💧)을 한 걸음씩 따라가 보세요.</p>
+<div class="card">
+  <div class="fig">
+    <svg id="board" viewBox="0 0 900 720" role="img" aria-labelledby="bt bd">
+      <title id="bt">부품이 꽂힌 보드 둘</title>
+      <desc id="bd">바깥 카메라가 랜선으로 main 보드의 전화기 장비에 꽂혀 있다. 전화기 소켓에는 배선이 꽂아 둔 쪽지 플러그가 있고, 그 선이 main 배선 판으로 간다. main 배선 판은 점퍼선으로 지침서 칩과 창구 플러그에 이어진다. 창구 플러그는 화면 보드의 창구 소켓에 꽂히고, 그 소켓의 쪽지가 화면 배선 판으로 간다. 화면 배선 판은 보관함 램에 쓰고, 램의 불을 지켜보다 그리기 장비를 부르고, 그리기 장비가 모니터에 그린다.</desc>
+    </svg>
+  </div>
+  <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+  <div class="buttons"><span class="cap">데이터 한 묶음 따라가기</span>
+    <button id="prev">◀ 이전</button><button id="next">다음 ▶</button><button id="auto" aria-pressed="false">▶ 저절로</button><span class="dots" id="dots"></span>
+  </div>
+  <p class="say" id="say"></p>
+</div>
+<p class="sub">설명을 돕기 위한 단순한 그림이다. 부품 모양 · 자리는 그림용이다.</p>
+
+<h2>③ 헷갈렸던 것</h2>
+<table>
+  <tr><th>질문</th><th>답</th></tr>
+  <tr><td>창구는 바깥 통신인가?</td><td><b>아니다.</b> 바깥(카메라 · 릴레이)과 통화하는 건 <b>⚙️ 전화기 장비</b>(랜 단자가 달린 칩). 🚪 창구는 <b>우리 프로그램 안 두 보드(main ↔ 화면)</b>를 잇는 커넥터다(<code>preload</code>).</td></tr>
+  <tr><td>배선은 선인가, 부품인가?</td><td><b>부품(판)이다.</b> 배선 파일 하나 = 브레드보드 한 장. 판 위의 점퍼선 한 가닥 = 코드 한 줄("지침서한테 물어봐", "장비 불러").</td></tr>
+  <tr><td>쪽지는 배선 안에 있나?</td><td><b>배선이 만들지만, 몸은 남의 소켓에 꽂혀 있다.</b> 켤 때 배선 판이 전화기 · 창구 소켓에 플러그를 꽂아 두고, 꼬리표에 "울리면 배선 판으로"라고 적는다. 그래서 신호가 오면 그 플러그를 타고 배선 판으로 돌아온다.</td></tr>
+  <tr><td>소켓은 어디 있나?</td><td><b>장비(와 창구)에 달려 있다.</b> <code>on…(callback)</code> 처럼 "함수를 꽂아 두면 불러 줄게" 하는 입구가 소켓이다. 장비는 소켓만 내놓고, 플러그(쪽지)를 꽂는 건 배선판이다 (①-1 그림).</td></tr>
+  <tr><td>버튼은?</td><td><b>장비에 달린 또 하나의 입구.</b> 배선판이 <b>눌러서 지금 시키는</b> 곳이다(<code>sendTcpCommand(…)</code> 같은 함수 — 📞 부름). 소켓은 꽂아 두고 기다리는 곳, 버튼은 그때그때 누르는 곳. 💧 방향도 반대다: 소켓은 장비 → 배선판, 버튼은 배선판 → 장비.</td></tr>
+  <tr><td>창구는 배선 안에 있나?</td><td><b>아니다.</b> 창구는 보드 가장자리에 붙은 커넥터(복도)다. 배선 판은 점퍼선으로 창구에 <b>꽂힐</b> 뿐이다.</td></tr>
+  <tr><td>지침서는 메모리 속 글자인가?</td><td>부품으로 보면 <b>판단 칩</b>이다 — 입력이 들어가면 답만 나온다. 기억도, 바깥 단자도 없다.</td></tr>
+</table>
+
+<h2>④ 그래서 코드를 짤 때</h2>
+<ol>
+  <li><b>부품부터 고른다</b> — 이 일은 장비 칩인가, 판단 칩인가, 기억(보관함)인가.</li>
+  <li><b>판단 칩(지침서)은 말로 먼저 적는다</b> — 무엇을 넣으면 무엇이 나오나.</li>
+  <li><b>마지막에 배선 판을 깐다</b> — 점퍼선을 꽂고, 남의 소켓에 쪽지를 꽂아 둔다. 판은 잇기만 하고 판단하지 않는다.</li>
+  <li><b>보드끼리는 창구 커넥터로만</b> — main 보드의 부품을 화면 보드에서 바로 만지지 않는다.</li>
+</ol>
+
+<div class="check"><b>확인할 것</b> — 부품 모양은 이해를 돕는 그림이다. 실제 PC 안에서는 이 부품들이 모두 <b>파일</b>이고, 켜면 메모리에 올라가 CPU 가 읽으며 돈다. 그리고 영상 장처럼 너무 잦은 것은 보관함(램)을 건너뛰고 그리기 장비로 바로 간다(구멍) — 이 그림은 상태 · 사진 같은 보통 데이터의 길이다.</div>
+
+<h2>⑤ 이어서 볼 곳</h2>
+<ul>
+  <li><a href="basics.html">00 기초 — 뚜껑 연 기판으로 보는 코드</a> — 이 부품들을 코드 지도로 줄여 읽는 법</li>
+  <li><a href="boot-overview.html">01 켤 때 — 한눈에</a> — 부품이 꽂힌 보드를 실제 기능 하나로</li>
+</ul>
+<p class="nextp"><a href="./">← 앱 구조</a><a class="go" href="basics.html">00 기초 →</a></p>
+</main>
+
+<script>
+/* 부품 그리기 손 — 부품 상자와 결합 그림이 같은 손을 쓴다 (모양이 같아야 같은 부품으로 보인다). 좌표는 그림용 */
+const PART = (() => {
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.z || 13}" fill="${o.f || 'var(--fg)'}"${o.b ? ' font-weight="700"' : ''}>${esc(s)}</text>`;
+  const legs = (x, y, w, h, n) => { let s = ''; for (let i = 1; i <= n; i++) { const px = x + (w * i) / (n + 1); s += `<line x1="${px}" y1="${y - 6}" x2="${px}" y2="${y}" stroke="#bdbdbd" stroke-width="2"/><line x1="${px}" y1="${y + h}" x2="${px}" y2="${y + h + 6}" stroke="#bdbdbd" stroke-width="2"/>`; } return s; };
+  // ⚙️ 장비: 검은 칩 + 바깥 단자(랜 포트 · 화면 단자)
+  // 소켓: 쪽지(콜백) 플러그를 꽂는 작은 구멍 — 장비 · 창구가 달고 있다
+  const jack = (x, y) => `<rect x="${x}" y="${y}" width="30" height="18" rx="3" fill="#2a2a2a" stroke="#f0c070" stroke-width="1.5"/><rect x="${x + 9}" y="${y + 3}" width="12" height="8" rx="1" fill="#0c0c0c"/>`;
+  // 버튼: 배선판이 눌러서 지금 바로 시키는 곳 (📞 부름) — 장비가 달고 있다
+  const button = (x, cy) => `<rect x="${x}" y="${cy - 11}" width="10" height="22" rx="2" fill="#5a5a5a"/><circle cx="${x + 20}" cy="${cy}" r="10" fill="#d64545" stroke="#7a1f1f" stroke-width="2"/><circle cx="${x + 17}" cy="${cy - 3}" r="3" fill="#ff9a9a"/>`;
+  const mech = (x, y, w, h, port = 'left', withJack = false, withButton = false) => {
+    let s = legs(x, y, w, h, 5) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#1f1f1f"/><circle cx="${x + 9}" cy="${y + 9}" r="2.5" fill="#555"/>`;
+    if (withJack) s += jack(x + w - 40, y - 24);
+    if (withButton) s += button(x + w, y + h / 2);
+    if (port === 'left') s += `<rect x="${x - 34}" y="${y + h / 2 - 20}" width="34" height="40" rx="3" fill="#cfcfcf" stroke="#8d8d8d"/><rect x="${x - 28}" y="${y + h / 2 - 12}" width="22" height="22" rx="2" fill="#3a3a3a"/><rect x="${x - 22}" y="${y + h / 2 + 8}" width="10" height="5" fill="#3a3a3a"/>`;
+    if (port === 'bottom') s += `<rect x="${x + w / 2 - 22}" y="${y + h + 4}" width="44" height="16" rx="3" fill="#cfcfcf" stroke="#8d8d8d"/><rect x="${x + w / 2 - 15}" y="${y + h + 8}" width="30" height="8" rx="1" fill="#3a3a3a"/>`;
+    return s;
+  };
+  // 📘 지침서: 검은 칩 위에 판단 기호 (들어가는 다리 둘 → 나오는 다리 하나)
+  const rule = (x, y, w, h) => {
+    const cx = x + w / 2, cy = y + h / 2;
+    return legs(x, y, w, h, 6) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#1f1f1f"/><circle cx="${x + 10}" cy="${y + 10}" r="3" fill="#444"/>`
+      + `<path d="M${cx - 40} ${cy - 10}H${cx - 22}M${cx - 40} ${cy + 10}H${cx - 22}" stroke="#e8e8e8" stroke-width="2" fill="none"/>`
+      + `<path d="M${cx - 22} ${cy - 18}H${cx - 4}A18 18 0 0 1 ${cx - 4} ${cy + 18}H${cx - 22}Z" fill="none" stroke="#e8e8e8" stroke-width="2"/>`
+      + `<path d="M${cx + 14} ${cy}H${cx + 36}" stroke="#f0a040" stroke-width="2.5"/><circle cx="${cx + 38}" cy="${cy}" r="3" fill="#f0a040"/>`;
+  };
+  // 🔌 배선: 브레드보드 (구멍 줄 넷 + 가운데 홈)
+  const wire = (x, y, w, h) => {
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#f2efe6" stroke="#c8c2b0" stroke-width="1.5"/><line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#d9d3c2" stroke-width="3"/>`;
+    const rows = [y + 16, y + 30, y + h - 30, y + h - 16];
+    for (const ry of rows) for (let hx = x + 14; hx < x + w - 8; hx += 14) s += `<circle cx="${hx}" cy="${ry}" r="2" fill="#8f8a7c"/>`;
+    return s;
+  };
+  // 🗄️ 보관함: 램 스틱 (칩 넷 + 금 단자 + 불)
+  const store = (x, y, w, h, ledId) => {
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#2f6b4a" stroke="#1d4a32" stroke-width="1.5"/>`;
+    const cw = (w - 50) / 4; for (let i = 0; i < 4; i++) s += `<rect x="${x + 10 + i * (cw + 8)}" y="${y + 8}" width="${cw}" height="${h - 30}" rx="2" fill="#1f1f1f"/>`;
+    for (let gx = x + 6; gx < x + w - 6; gx += 10) if (Math.abs(gx - (x + w / 2)) > 8) s += `<rect x="${gx}" y="${y + h - 10}" width="6" height="10" fill="#d4a72c"/>`;
+    s += `<circle ${ledId ? `id="${ledId}"` : ''} cx="${x + w - 12}" cy="${y + 10}" r="5" fill="${ledId ? '#5a4a2a' : '#ff9f27'}"/>`;
+    return s;
+  };
+  // 🚪 창구: 플러그(은색, 파란 혀) 또는 소켓(검은 통)
+  const plug = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#cfcfcf" stroke="#8d8d8d"/><rect x="${x + 8}" y="${y + h / 2 - 6}" width="${w - 16}" height="12" rx="1" fill="#3a6fb3"/>`;
+  const socket = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#4a4a4a" stroke="#2a2a2a"/><rect x="${x + 7}" y="${y + h / 2 - 9}" width="${w - 14}" height="18" rx="2" fill="#1a1a1a"/>`;
+  // 📌 쪽지: 작은 플러그 + 꼬리표 (꼬리표는 플러그 왼쪽)
+  const note = (x, y) => `<rect x="${x}" y="${y}" width="18" height="24" rx="3" fill="#e6e6e6" stroke="#9a9a9a"/><line x1="${x}" y1="${y + 10}" x2="${x - 10}" y2="${y + 10}" stroke="#9a8a5a" stroke-width="1.5"/><rect x="${x - 52}" y="${y - 2}" width="42" height="24" rx="3" fill="#fff3c4" stroke="#c9a84a"/><path d="M${x - 46} ${y + 6}H${x - 16}M${x - 46} ${y + 14}H${x - 24}" stroke="#c9a84a" stroke-width="2"/>`;
+  // 점퍼선 (끝에 꽂는 머리)
+  const jumper = (d, color, ends = []) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/>` + ends.map(([ex, ey]) => `<rect x="${ex - 3}" y="${ey - 4}" width="6" height="8" fill="#444"/>`).join('');
+  return { T, mech, rule, wire, store, plug, socket, note, jumper, jack, button };
+})();
+
+/* ① 부품 상자 */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const { T, mech, rule, wire, store, plug, socket, note, jumper, jack } = PART;
+  const L = (x, y, a, b) => T(x, y, a, { b: 1, z: 15 }) + T(x, y + 20, b, { z: 12.5, f: 'var(--muted)' });
+  const P = [
+    { k: 'mech', name: '⚙️ 장비', draw: () => mech(110, 60, 120, 70, 'left', true, true) + T(184, 50, '소켓', { a: 'end', z: 11.5, b: 1, f: '#f0c070' }) + T(262, 122, '버튼', { a: 'start', z: 11.5, b: 1, f: '#ff8a8a' }) + L(150, 176, '⚙️ 장비', '바깥 단자 + 소켓 + 버튼'),
+      say: '<b>⚙️ 장비</b> — 바깥이나 화면에 닿는 <b>단자가 달린 칩</b>. 전화 걸기 · 파일 읽기 · 그리기처럼 실제로 무언가를 만진다. 판단은 하지 않는다. 위의 노란 테 <b>소켓</b>은 "신호가 오면 여기 꽂힌 걸 불러 줄게" 하는 구멍(<code>onTcpStatus(callback)</code> 같은 <code>on…</code> 함수), 오른쪽 빨간 <b>버튼</b>은 "누르면 지금 바로 할게" 하는 곳(<code>sendTcpCommand(…)</code> 같은 함수)이다. 예: <code>rtsp-client</code>(랜 단자) · 그리기 장비(화면 단자).' },
+    { k: 'rule', name: '📘 지침서', draw: () => rule(380, 58, 140, 74) + L(450, 176, '📘 지침서', '넣으면 답만 나오는 판단 칩'),
+      say: '<b>📘 지침서</b> — 판단 기호가 찍힌 칩. 다리 둘로 들어가서 다리 하나로 <b>답만</b> 나온다. 기억도 없고 바깥 단자도 없다 — 그래서 혼자 떼어 시험하기 쉽다. 예: "키 장인가? → 넣어 / 버려".' },
+    { k: 'wire', name: '🔌 배선', draw: () => wire(660, 44, 200, 104)
+        + jumper('M688 60C688 30 772 30 772 60', '#d64545', [[688, 60], [772, 60]]) + jumper('M702 74C702 104 800 98 800 118', '#2f7fd8', [[702, 74], [800, 118]]) + jumper('M730 132C730 158 828 156 828 132', '#e0a21b', [[730, 132], [828, 132]])
+        + L(760, 176, '🔌 배선', '점퍼선을 꽂아 잇는 판'),
+      say: '<b>🔌 배선</b> — 구멍 뚫린 <b>판(브레드보드)</b>. 배선 파일 하나가 판 한 장이고, 판 위의 <b>점퍼선 한 가닥 = 코드 한 줄</b>("지침서한테 물어봐", "장비 불러"). 판은 잇기만 하고 판단하지 않는다.' },
+    { k: 'store', name: '🗄️ 보관함', draw: () => store(60, 250, 180, 64) + L(150, 350, '🗄️ 보관함', '기억 + 값이 바뀌면 불'),
+      say: '<b>🗄️ 보관함</b> — <b>램 스틱</b>. 지금 값을 들고 있다가 바뀌면 귀퉁이 <b>불이 켜진다</b>. 화면 쪽 배선이 그 불을 지켜보다가 그리기 장비를 부른다. 예: Pinia store.' },
+    { k: 'gate', name: '🚪 창구', draw: () => `<rect x="352" y="236" width="40" height="80" rx="3" fill="#2f6b4a"/><rect x="508" y="236" width="40" height="80" rx="3" fill="#2f6b4a"/>` + plug(390, 260, 60, 32) + socket(452, 254, 58, 44) + L(450, 350, '🚪 창구', '두 보드를 잇는 커넥터'),
+      say: '<b>🚪 창구</b> — <b>보드와 보드를 잇는 커넥터</b>(플러그 + 소켓). 바깥 통신이 아니라 <b>우리 프로그램 안</b> main 보드와 화면 보드 사이의 단자다. 예: <code>preload</code> 의 <code>electronAPI</code>.' },
+    { k: 'note', name: '📌 쪽지', draw: () => `<rect x="712" y="276" width="96" height="40" rx="4" fill="#1f1f1f"/>` + jack(745, 258) + note(751, 236) + `<path d="M760 236V222C760 212 800 210 822 210" fill="none" stroke="#7a5bd6" stroke-width="4"/>` + L(760, 350, '📌 쪽지 (콜백)', '장비 소켓에 꽂아 둔 플러그'),
+      say: '<b>📌 쪽지</b> — <b>남의 소켓에 꽂아 둔 플러그 + 꼬리표</b>. 배선 판이 켤 때 꽂아 두고, 꼬리표에 "울리면 배선 판으로"라고 적는다. 신호가 오면 이 플러그를 타고 배선 판으로 돌아온다(콜백).' },
+  ];
+  let pick = null;
+  function draw() {
+    $('parts').innerHTML = P.map((p) => `<g class="part${pick === p.k ? ' on' : ''}" data-k="${p.k}">${p.draw()}</g>`).join('');
+    $('parts').classList.toggle('picking', !!pick);
+    $('partBtns').innerHTML = '<span class="cap">부품</span>' + P.map((p) => `<button data-k="${p.k}" aria-pressed="${pick === p.k}">${p.name}</button>`).join('');
+    $('partSay').innerHTML = pick ? P.find((p) => p.k === pick).say : '부품 여섯. 생김새가 다 다르다 — 그림을 누르거나 아래 단추를 눌러 하나씩 보세요.';
+  }
+  const choose = (k) => { pick = pick === k ? null : k; draw(); };
+  $('parts').addEventListener('click', (e) => { const g = e.target.closest('.part'); if (g) choose(g.dataset.k); });
+  $('partBtns').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) choose(b.dataset.k); });
+  draw();
+})();
+
+/* ①-1 소켓과 쪽지 확대 */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const { T, wire, jumper } = PART;
+  const legs = () => { let s = ''; for (let i = 1; i <= 7; i++) { const px = 60 + (240 * i) / 8; s += `<line x1="${px}" y1="104" x2="${px}" y2="110" stroke="#bdbdbd" stroke-width="2"/><line x1="${px}" y1="210" x2="${px}" y2="216" stroke="#bdbdbd" stroke-width="2"/>`; } return s; };
+  let h = '';
+  // ⚙️ 장비 칩 (크게) + 오른쪽 소켓
+  h += `<g class="z" data-z="chip">${legs()}<rect x="60" y="110" width="240" height="100" rx="6" fill="#1f1f1f"/><circle cx="74" cy="124" r="3" fill="#555"/>`
+    + T(180, 156, '⚙️ 장비 칩', { b: 1, z: 15, f: '#e8e6df' }) + T(180, 178, 'tcp-api', { z: 12.5, f: '#bdbab1' }) + `</g>`;
+  h += `<g class="z" data-z="jack"><rect x="300" y="138" width="40" height="40" rx="4" fill="#2a2a2a" stroke="#f0c070" stroke-width="2.5"/><rect x="310" y="148" width="20" height="20" rx="2" fill="#0c0c0c"/>`
+    + T(320, 200, '소켓', { b: 1, z: 13, f: '#f0c070' }) + T(320, 217, 'onTcpStatus', { z: 11.5, f: 'var(--muted)' }) + `</g>`;
+  // 🔌 배선판
+  h += `<g class="z" data-z="board">${wire(600, 90, 250, 120)}` + T(725, 238, '🔌 배선판', { b: 1, z: 15 }) + T(725, 256, 'relay-link.wiring', { z: 11.5, f: 'var(--muted)' }) + `</g>`;
+  // 📌 쪽지: 플러그 + 선 + 꼬리표 (켤 때 꽂힘)
+  h += `<g class="z" data-z="plug"><path d="M372 158C470 158 520 106 612 106" fill="none" stroke="#7a5bd6" stroke-width="4"/><rect x="608" y="102" width="8" height="10" fill="#444"/>`
+    + `<rect x="330" y="146" width="44" height="24" rx="4" fill="#e6e6e6" stroke="#9a9a9a"/><rect x="322" y="151" width="12" height="14" rx="1" fill="#bdbdbd"/>`
+    + `<line x1="360" y1="170" x2="360" y2="200" stroke="#9a8a5a" stroke-width="1.5"/><rect x="380" y="186" width="160" height="46" rx="5" fill="#fff3c4" stroke="#c9a84a"/>`
+    + T(460, 205, '📌 꼬리표: 울리면', { z: 12, b: 1, f: '#6b5410' }) + T(460, 223, '→ 보관함에 담아', { z: 12, f: '#6b5410' }) + `<line x1="360" y1="200" x2="380" y2="200" stroke="#9a8a5a" stroke-width="1.5"/></g>`;
+  // ⚙️ 장비 칩 아래 버튼 + 배선판에서 누르는 점퍼 (📞 부름 — 지금 바로)
+  h += `<g class="z" data-z="btn"><rect x="256" y="216" width="28" height="10" rx="2" fill="#5a5a5a"/><circle cx="270" cy="240" r="13" fill="#d64545" stroke="#7a1f1f" stroke-width="2"/><circle cx="266" cy="236" r="4" fill="#ff9a9a"/>`
+    + T(244, 244, '버튼', { a: 'end', b: 1, z: 13, f: '#ff8a8a' }) + T(244, 262, 'sendTcpCommand', { a: 'end', z: 11.5, f: 'var(--muted)' })
+    + jumper('M614 196C580 300 340 300 286 244', '#f08a24', [[614, 196]]) + T(450, 300, '📞 누름 — 지금 보내', { z: 12, b: 1, f: '#f08a24' }) + `</g>`;
+  // 배선판 → 보관함 쪽으로 나가는 점퍼
+  h += `<g class="z" data-z="out">${jumper('M836 120C870 120 880 60 880 40', '#e0a21b', [[836, 120]])}` + T(872, 30, '→ 🗄️ 보관함', { a: 'end', z: 12.5, b: 1, f: '#e0a21b' }) + `</g>`;
+  h += `<g id="zdrop" style="opacity:0"><path d="M0 -12C5 -4 9 0 9 4A9 9 0 0 1 -9 4C-9 0 -5 -4 0 -12Z" fill="#4aa3ff" stroke="#0b4a8a" stroke-width="2"/></g>`;
+  $('zoom').innerHTML = h;
+
+  const S = [
+    { on: ['chip', 'jack'], hide: ['plug', 'out'], code: 'z1', at: null, // 버튼(btn)은 흐리게 보인다
+      say: '<b>① 소켓</b> — ⚙️ 장비 칩 옆에 <b>소켓</b>이 달려 있다. 코드로는 <code>onTcpStatus(callback)</code> — "여기 함수를 꽂아 두면, 신호가 올 때 불러 줄게". 아직 <b>비어 있다</b>. 장비는 누가 꽂을지 모른다.' },
+    { on: ['jack', 'plug', 'board'], hide: ['out'], code: 'z2', at: null,
+      say: '<b>② 켤 때 — 배선판이 쪽지를 꽂음</b> — 🔌 배선판이 📌 <b>쪽지 플러그</b>를 소켓에 꽂고, 선을 자기 구멍에 잇는다. 코드로는 <code>onTcpStatus((status) =&gt; { … })</code> — <b>괄호 안 함수가 플러그</b>, 그 안의 내용이 <b>꼬리표</b>다.' },
+    { on: ['chip', 'jack', 'plug'], hide: ['out'], code: 'z3', at: [340, 158],
+      say: '<b>③ 신호가 옴</b> — 연결 상태가 바뀌면 장비가 <b>꽂혀 있는 플러그로</b> 💧를 흘려보낸다(<code>callback(status)</code>). 장비는 플러그 너머에 무엇이 있는지 모르고, 꽂힌 걸 부를 뿐이다.' },
+    { on: ['plug', 'board', 'out'], hide: [], code: 'z4', at: [612, 106],
+      say: '<b>④ 꼬리표대로</b> — 💧가 선을 타고 배선판으로 와서, 꼬리표에 적힌 일을 한다: <code>tcpStore.setStatus(status)</code> → 🗄️ 보관함에 담기. 이게 콜백이 "불린다"는 뜻이다.' },
+    { on: ['board', 'btn', 'chip'], hide: [], code: ['z5', 'z6'], at: [270, 240],
+      say: '<b>⑤ 반대 방향 — 버튼</b> — 이번엔 배선판이 먼저 움직인다. <b>주황 점퍼선</b>으로 장비의 <b>빨간 버튼</b>을 눌러 "지금 보내"(<code>sendAckReq()</code> → <code>sendTcpCommand(…)</code>). 💧가 배선판에서 장비로 간다. <b>소켓 📌 = 꽂아 두고 기다림, 버튼 📞 = 눌러서 지금 시킴</b>.' },
+  ];
+  let step = 0;
+  function show() {
+    const s = S[step];
+    document.querySelectorAll('#zoom .z').forEach((g) => { const k = g.dataset.z; g.style.opacity = s.hide.includes(k) ? 0 : s.on.includes(k) ? 1 : 0.35; });
+    const d = $('zdrop'); if (s.at) { d.style.opacity = 1; d.style.transform = `translate(${s.at[0]}px, ${s.at[1] - 4}px)`; } else d.style.opacity = 0;
+    ['z1', 'z2', 'z3', 'z4', 'z5', 'z6'].forEach((id) => $(id).classList.toggle('on', [].concat(s.code).includes(id)));
+    $('zsay').innerHTML = s.say;
+    $('zdots').textContent = S.map((_, i) => (i === step ? '●' : '○')).join(' ');
+  }
+  $('zprev').onclick = () => { step = (step + S.length - 1) % S.length; show(); };
+  $('znext').onclick = () => { step = (step + 1) % S.length; show(); };
+  $('zdrop').style.transform = 'translate(180px, 160px)';
+  show();
+})();
+
+/* ② 결합 */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const { T, mech, rule, wire, store, plug, socket, note, jumper, jack } = PART;
+  const LB = (x, y, a, b) => T(x, y, a, { b: 1, z: 13.5, f: '#eaf3ec' }) + (b ? T(x, y + 17, b, { z: 11.5, f: '#b9d4c2' }) : '');
+  const K = (k, s) => `<g class="k" data-k="${k}">${s}</g>`;
+  let h = '';
+  // 보드 둘 (초록 기판)
+  h += `<rect x="150" y="20" width="730" height="280" rx="14" fill="#1f5a3c" stroke="#2f7a55" stroke-width="2"/>` + T(168, 288, '🏢 main 보드 — 바깥과 통화', { a: 'start', b: 1, z: 14, f: '#eaf3ec' }); // 제목은 아래 — 위쪽은 쪽지 플러그 자리
+  h += `<rect x="150" y="340" width="730" height="270" rx="14" fill="#1f5a3c" stroke="#2f7a55" stroke-width="2"/>` + T(168, 364, '🖥 화면 보드 — 사람에게 보여 줌', { a: 'start', b: 1, z: 14, f: '#eaf3ec' });
+  // 바깥 카메라 + 랜선
+  h += K('cam', `<rect x="20" y="96" width="96" height="62" rx="8" fill="#2b2b2b" stroke="#777"/><circle cx="68" cy="127" r="18" fill="#111" stroke="#888" stroke-width="3"/><circle cx="68" cy="127" r="7" fill="#3a6fb3"/>` + T(68, 182, '📷 카메라', { b: 1, z: 13 }) + T(68, 199, '바깥', { z: 11.5, f: 'var(--muted)' }));
+  h += K('lan', `<path d="M116 127H158" stroke="#2f7fd8" stroke-width="7" stroke-linecap="round"/>` + T(136, 104, '랜선', { z: 11, f: 'var(--muted)' }) /* 💧가 랜선 위(y 127)에 설 때 가리지 않게 */);
+  // main 보드 부품
+  h += K('phone', mech(196, 92, 120, 70, 'left', true, true) + LB(256, 192, '⚙️ 전화기', '장비 · 바깥과 통화'));
+  h += K('jBtn', jumper('M414 158C384 158 372 127 342 127', '#f08a24', [[414, 158]])); // main 배선판 → 전화기 버튼 (📞 1초마다 AckReq)
+  h += K('wireM', wire(400, 70, 230, 118) + LB(445, 212, '🔌 배선 판 (main)', '점퍼선 = 코드 한 줄'));
+  h += K('rule', rule(706, 90, 150, 74) + LB(781, 192, '📘 지침서', '판단만 (넣어? 버려?)'));
+  // 쪽지 (전화기 소켓) + 배선 판으로 가는 선
+  h += K('noteM', note(282, 46) + jumper('M291 46C291 26 428 24 428 82', '#7a5bd6', [[428, 82]])); // 전화기 소켓(276~306)에 꽂힌 플러그
+  // main 배선 → 지침서 (파란 점퍼), main 배선 → 창구 (빨간 점퍼)
+  h += K('jRule', jumper('M610 100C660 100 660 127 700 127', '#2f7fd8', [[610, 100]]));
+  h += K('jGate', jumper('M512 172C512 232 520 232 520 262', '#d64545', [[512, 172]]));
+  // 창구: main 쪽 플러그 · 화면 쪽 소켓 (두 보드 사이에서 맞물림)
+  h += K('gate', plug(488, 262, 64, 40) + socket(482, 330, 76, 40) + jack(606, 360) + T(574, 318, '🚪 창구 — 꽂힘', { a: 'start', b: 1, z: 13, f: 'var(--fg)' }));
+  // 화면 보드 부품
+  h += K('noteS', note(612, 338) + jumper('M621 338C690 334 660 400 614 422', '#7a5bd6', [[614, 422]])); // 창구 소켓(606~636)에 꽂힌 플러그
+  h += K('wireS', wire(400, 410, 230, 118) + LB(445, 552, '🔌 배선 판 (화면)', ''));
+  h += K('store', store(180, 430, 180, 62, 'led') + LB(270, 520, '🗄️ 보관함', '값 + 바뀌면 불'));
+  h += K('jStore', jumper('M414 450C390 450 388 466 364 466', '#e0a21b', [[414, 450]]));
+  h += K('watch', `<path d="M346 432C372 404 398 404 428 424" fill="none" stroke="#f0a040" stroke-width="2.5" stroke-dasharray="5 4"/>` + T(388, 400, '지켜봄', { z: 11.5, b: 1, f: '#f0c070' }));
+  h += K('draw', mech(706, 430, 150, 66, 'bottom') + LB(712, 548, '⚙️ 그리기 장비', '화면에 그림') /* 모니터 선(x 781) 왼쪽 */);
+  h += K('jDraw', jumper('M616 470H700', '#3fa36a', [[616, 470]]));
+  // 모니터 (보드 밖)
+  h += K('mon', `<path d="M781 516V632" stroke="#555" stroke-width="5"/><rect x="716" y="632" width="130" height="62" rx="5" fill="#2b2b2b" stroke="#777"/><rect x="724" y="640" width="114" height="46" rx="2" fill="#16324f"/><line x1="781" y1="694" x2="781" y2="706" stroke="#777" stroke-width="4"/><line x1="760" y1="708" x2="802" y2="708" stroke="#777" stroke-width="4"/>` + T(700, 668, '🖥 모니터', { a: 'end', b: 1, z: 13 }));
+  // 💧 데이터 한 묶음
+  h += `<g id="drop" style="opacity:0"><path d="M0 -14C6 -5 10 0 10 5A10 10 0 0 1 -10 5C-10 0 -6 -5 0 -14Z" fill="#4aa3ff" stroke="#0b4a8a" stroke-width="2"/></g>`;
+  $('board').innerHTML = h;
+
+  const S = [
+    { on: ['wireM', 'noteM', 'wireS', 'noteS'], at: null, led: 0,
+      say: '<b>① 켤 때</b> — 배선 판 둘이 <b>📌 쪽지 플러그를 남의 소켓에 꽂아 둔다</b>: main 배선은 전화기 소켓에, 화면 배선은 창구 소켓에. 꼬리표에는 "울리면 나(배선 판)한테로". 이게 콜백 등록이다.' },
+    { on: ['cam', 'lan', 'phone'], at: [176, 127], led: 0,
+      say: '<b>② 바깥 → 전화기</b> — 💧 데이터가 카메라에서 랜선을 타고 <b>⚙️ 전화기 장비</b>의 랜 단자로 들어온다. 바깥과 통화하는 건 이 장비다 (창구가 아니다).' },
+    { on: ['phone', 'noteM', 'wireM'], at: [428, 86], led: 0,
+      say: '<b>③ 쪽지가 울림</b> — 전화기 소켓에 꽂혀 있던 <b>📌 쪽지 플러그</b>를 타고 💧 가 <b>main 배선 판</b>으로 돌아온다. 배선이 미리 꽂아 둔 덕분이다.' },
+    { on: ['wireM', 'jRule', 'rule'], at: [700, 127], led: 0,
+      say: '<b>④ 지침서에 물음</b> — 배선 판의 <b>파란 점퍼선</b>(코드 한 줄: "지침서한테 물어봐")을 따라 📘 지침서 칩에 넣으면 답만 나온다: "<b>넣어!</b>". 판단은 이 칩에서만.' },
+    { on: ['wireM', 'jGate', 'gate'], at: [520, 316], led: 0,
+      say: '<b>⑤ 창구로 넘김</b> — 배선 판의 <b>빨간 점퍼선</b>("화면 보드에 알려")이 🚪 창구 플러그에 꽂혀 있다. 💧 가 커넥터를 지나 <b>화면 보드</b>로 건너간다.' },
+    { on: ['gate', 'noteS', 'wireS', 'jStore', 'store'], at: [272, 462], led: 1,
+      say: '<b>⑥ 화면 쪽 쪽지 → 보관함</b> — 창구 소켓에 꽂혀 있던 <b>📌 쪽지</b>를 타고 화면 배선 판으로, 그리고 <b>노란 점퍼선</b>("보관함에 담아")으로 🗄️ 램에 쓴다. 값이 바뀌니 <b>불이 켜진다</b>.' },
+    { on: ['store', 'watch', 'wireS', 'jDraw', 'draw', 'mon'], at: [781, 662], led: 1,
+      say: '<b>⑦ 불 → 그리기 → 모니터</b> — 화면 배선이 램의 불을 <b>지켜보다가</b>, <b>초록 점퍼선</b>으로 ⚙️ 그리기 장비를 부른다. 그리기 장비가 화면 단자로 🖥 모니터에 그린다.' },
+    { on: ['wireM', 'jBtn', 'phone', 'lan', 'cam'], at: [136, 127], led: 1,
+      say: '<b>⑧ 반대 방향 — 버튼</b> — main 배선판이 1초마다 <b>주황 점퍼선</b>으로 ⚙️ 전화기의 <b>빨간 버튼</b>을 누른다(<code>sendAckReq()</code> → <code>sendTcpCommand</code>). "살아 있니?"가 랜선을 타고 바깥으로 나간다. <b>소켓은 기다리는 곳, 버튼은 시키는 곳</b>.' },
+    { on: null, at: null, led: 1,
+      say: '<b>한눈에</b> — <b>부품</b>(장비 칩 · 판단 칩 · 배선 판 · 램 · 커넥터 · 쪽지 플러그)이 <b>보드 둘</b>에 꽂혀 있고, 점퍼선 · 커넥터 · 쪽지로 이어져 있다. 코드를 짠다는 건 <b>이 보드를 조립하는 것</b>이다.' },
+  ];
+  let step = 0, timer = null;
+  function show() {
+    const s = S[step];
+    $('board').classList.toggle('stepping', !!s.on);
+    document.querySelectorAll('#board .k').forEach((g) => g.classList.toggle('on', !!s.on && s.on.includes(g.dataset.k)));
+    const d = $('drop');
+    if (s.at) { d.style.opacity = 1; d.style.transform = `translate(${s.at[0]}px, ${s.at[1]}px)`; } else d.style.opacity = 0;
+    $('led').setAttribute('fill', s.led ? '#ff9f27' : '#5a4a2a');
+    $('say').innerHTML = s.say;
+    $('dots').textContent = S.map((_, i) => (i === step ? '●' : '○')).join(' ');
+  }
+  const go = (n) => { step = (step + n + S.length) % S.length; show(); };
+  const stopAuto = () => { clearInterval(timer); timer = null; $('auto').setAttribute('aria-pressed', 'false'); $('auto').textContent = '▶ 저절로'; };
+  $('prev').onclick = () => { stopAuto(); go(-1); };
+  $('next').onclick = () => { stopAuto(); go(1); };
+  $('auto').onclick = () => {
+    if (timer) return stopAuto();
+    $('auto').setAttribute('aria-pressed', 'true'); $('auto').textContent = '❚❚ 멈춤';
+    timer = setInterval(() => go(1), 3200); // 💧 는 2초에 걸쳐 굴러가고, 읽을 틈을 더 둔다
+  };
+  $('drop').style.transform = 'translate(68px, 127px)';
+  show();
+})();
+</script>
+</body>
+</html>
