@@ -77,7 +77,7 @@
     <div class="buttons" id="stepBtns"><span class="cap">흐름</span><button id="play">▶ 처음부터</button></div>
     <p class="say" id="sayA"></p>
   </div>
-  <p class="note">설명을 돕기 위한 단순한 그림이다. WebView 회사 안의 부서 이름은 크롬 엔진의 일반 구조를 쉽게 부른 것이다.</p>
+  <p class="note">설명을 돕기 위한 단순한 그림이다. WebView 회사 안의 부서 이름은 크롬 엔진의 일반 구조를 쉽게 부른 것이다. 실제로는 화면 건물(우리 JS)도 WebView 안에서 돌아가는데, 누가 무엇을 가졌는지 보이려고 따로 떼어 그렸다.</p>
 
   <h2>0. 이 페이지에서 쓰는 말</h2>
   <div class="words">
@@ -148,7 +148,7 @@
     APK에서 직접 본 것: <code>MainActivity</code> · <code>WebView</code> · <code>loadUrl("file:///android_asset/www/index.html")</code> · 자바스크립트/저장소 스위치, <code>ui.js</code>가 부르는 <code>Core.predict · launch · step · scores</code>, <code>Rink.drawIce</code>, <code>Vfx.drawAim</code>, <code>Fireworks.create</code>, <code>localStorage.setItem</code>(보관함 이름 <code>brulee-progress-v1</code>), 센서 <code>pointerdown · pointermove · pointerup · click · keydown</code>.
     <code>addJavascriptInterface</code>는 찾지 못해 "우리 쪽 창구 없음"으로 적었어요.
     WebView 회사 안의 부서(글 읽기 · 입력 · JS 실행 · 그리기 · 소리 · 보관)는 크롬 엔진의 일반 구조를 쉽게 부른 것이고, 이 앱에서 확인한 것은 아니에요.
-    "1초 60번"은 보통 화면 기준이고, 120Hz 폰에서는 더 자주 불러요.
+    "1초 60번"은 보통 화면 기준이고, 120Hz 폰에서는 더 자주 불러요. 캔버스 그림은 보통 GPU로 그리지만 기기 · 상황에 따라 CPU로 그리기도 해요.
     부서 나누기는 함수 이름을 보고 정한 것이고, 보관함에 정확히 무엇을 담는지는 확인하지 않았어요.</div>
 
   <h2>7. 원래 자료와 연결하면</h2>
@@ -220,7 +220,7 @@
     // 창구 (복도 장비)
     s += '<rect x="392" y="140" width="52" height="216" rx="8" fill="var(--gate)" stroke="' + (S.gate ? 'var(--flow)' : 'var(--obj-line)') + '" stroke-width="' + (S.gate ? 2.5 : 1) + '"/>';
     s += txt(418, 132, '🪟 창구', 12, ctr + ' font-weight="700" fill="var(--text)"');
-    s += txt(418, 380, '웹 표준 메뉴', 11, ctr + ' fill="var(--muted)"') + txt(565, 380, 'APK 상자(9MB)에는 우리 회사만', 11, ctr + ' fill="var(--muted)"');
+    s += txt(418, 380, '웹 표준 메뉴', 11, ctr + ' fill="var(--muted)"') + txt(565, 380, 'APK 상자(9MB)에 엔진은 없음', 11, ctr + ' fill="var(--muted)"');
     // 칸
     Object.entries(NA).forEach(([k, c]) => {
       const y = ROW[c.r], lit = on.has(k);
@@ -298,7 +298,7 @@
       wire: ['ui.js가', '결과 창 띄움'], wireF: ['ui'],
       rule: ['점수 세기', '목표 · 이겼나'], ruleF: ['core'],
       gear: ['점수 글자', '축포'], gearF: ['vfx', 'fire'],
-      say: '스톤이 멈추면 <b>지침서</b> core.js가 점수와 승패를 정해요(scores · targetScore · result). <b>그리기 장비</b> vfx.js가 점수 글자를 띄우고, 이기면 fireworks.js가 결과 창 앞에 축포를 쏴요.' },
+      say: '스톤이 멈추면 <b>지침서</b> core.js가 점수와 승패를 정해요(scores · targetScore · ranking). <b>그리기 장비</b> vfx.js가 점수 글자를 띄우고, 이기면 fireworks.js가 결과 창 앞에 축포를 쏴요.' },
     { id: 'save', name: '💾 진행 저장',
       wire: ['저장소 스위치', '(MainActivity)'], wireF: ['mainact'],
       rule: ['없음', ''], ruleF: [],
