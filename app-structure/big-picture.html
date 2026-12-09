@@ -44,6 +44,10 @@
   .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .cards3 div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
   .cards3 b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .defs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .defs div { background: var(--card); border: 2px solid var(--gate); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+  .defs b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .one { font-size: 16px; border-left: 4px solid var(--ok); padding: 6px 12px; background: var(--card); border-radius: 0 8px 8px 0; }
   a { color: var(--link); }
   code { font-size: 14px; overflow-wrap: anywhere; }
   .fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -51,7 +55,7 @@
   @media (max-width: 600px) {
     .fig svg { min-width: 560px; }
     .fig-hint { display: block; font-size: 13px; color: var(--muted); text-align: center; margin: 4px 0 0; }
-    .cards3 { grid-template-columns: 1fr; }
+    .cards3, .defs { grid-template-columns: 1fr; }
     table { font-size: 14px; } th, td { padding: 6px; }
   }
 </style>
@@ -60,7 +64,7 @@
 <main>
   <p class="note"><a href="index.html">← 앱 구조 목록</a> · 예시로 자세히 보기: <a href="webview-app.html">겨울 컬링 (WebView) ⓪~⑤ 흐름</a></p>
   <h1>크게 크게 배우기 — 벽과 창구로 보는 모든 프로그램</h1>
-  <p class="lead">어떤 프로그램이든 뼈대는 같아요. <b>우리 회사</b>와 <b>진짜 기계</b> 사이에 <b>다른 회사</b>가 있고, 그 사이사이에 <b>벽</b>이, 벽마다 <b>🚪 창구</b>가 하나씩 나 있어요.
+  <p class="lead">어떤 프로그램이든 뼈대는 같아요. <b>우리 회사</b>와 <b>진짜 기계</b> 사이에 <b>다른 회사</b>가 있고, 그 사이사이에 <b>벽</b>이, 벽마다 <b>🚪 창구</b>(벽에 뚫린 복도 + 그 안의 넘겨주기 장비)가 하나씩 나 있어요.
     <b>▶ 처음부터</b>를 누르거나 ①부터 하나씩 눌러 그림을 쌓아 보세요.</p>
 
   <div class="card">
@@ -85,15 +89,41 @@
 
   <p class="big">프로그램 = 우리 회사(판단 + 순서) ┃🚪┃ 다른 회사 ┃🚪┃ … ┃🚪┃ 진짜 기계</p>
 
-  <h2>1. 벽을 일부러 세우는 이유</h2>
+  <h2>1. 창구를 확대해 보면</h2>
+  <p>창구는 <b>세 가지가 한 세트</b>예요. 아래 버튼을 하나씩 눌러 보세요.</p>
+  <div class="defs">
+    <div><b>🚪 복도</b>벽에 뚫린 <b>자리</b>. 어느 한 회사 땅이 아니라 둘이 같이 쓰는 곳.</div>
+    <div><b>⚙️ 소켓</b>복도에 놓인 <b>장비</b>. 받아서 넘겨주기만 하고 판단(if)은 없어요.</div>
+    <div><b>📋 메뉴판</b>창구가 받아 주는 <b>목록</b>(= API). 메뉴에 없는 건 못 넘어가요.</div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="fig">
+    <svg id="figZ" width="100%" viewBox="0 0 680 300" role="img" aria-labelledby="tZ dZ">
+      <title id="tZ">창구 확대: 벽에 뚫린 복도와 그 안의 소켓 장비</title>
+      <desc id="dZ">왼쪽은 우리 회사, 오른쪽은 다른 회사, 가운데는 두꺼운 벽이다. 벽에 노란 복도가 뚫려 있고 그 안에 소켓 장비가 놓여 있다. 아래에는 메뉴판이 있다. 부탁은 우리 쪽에서 소켓을 지나 그쪽으로, 알림은 그쪽에서 소켓에 꽂아 둔 쪽지를 지나 우리 쪽으로 온다. 소켓에 판단을 넣으면 벽에 금이 간다.</desc>
+      <defs>
+        <marker id="arrowZ" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <g id="zscene"></g>
+    </svg>
+    </div>
+    <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+    <div class="buttons" id="zBtns"><span class="cap">창구 확대</span></div>
+    <p class="say" id="zsay"></p>
+  </div>
+  <p class="one">한 줄로: <b>창구 = 벽에 뚫린 복도(자리) + 그 안의 소켓(넘겨주기 장비) + 메뉴판(받아 주는 목록).</b> 판단은 창구가 아니라 양쪽 끝(우리 📘 지침서, 그쪽 룰)에서 해요.</p>
+
+  <h2>2. 벽을 일부러 세우는 이유</h2>
   <div class="cards3">
     <div><b>🙈 몰라도 돼요</b>우리는 WebView · OS 속을 몰라도 되고, 그쪽도 우리 게임 규칙을 몰라도 돼요.</div>
     <div><b>🔧 따로 바꿔요</b>WebView가 업데이트돼도 창구 메뉴만 같으면 게임은 그대로. 우리가 규칙을 고쳐도 그쪽은 상관없어요.</div>
     <div><b>🛡️ 지켜 줘요</b>웹 코드가 폰 파일 · 카메라를 마음대로 못 만지는 게 벽 덕분이에요. 창구가 없으면 아예 못 나가요.</div>
   </div>
-  <p>그래서 <b>창구(복도 장비)에는 판단이 없어요.</b> 받은 걸 넘겨주기만 해요. 창구에 판단이 들어가면 양쪽을 다 알아야 해서 벽이 무너져요.</p>
+  <p>그래서 1절에서 본 것처럼 <b>창구의 소켓에는 판단이 없어요.</b> 판단이 들어가면 양쪽 사정을 다 알아야 해서 벽이 무너져요.</p>
 
-  <h2>2. 창구 이름 사전</h2>
+  <h2>3. 창구 이름 사전</h2>
   <p>창구는 이름이 다 달라서 다른 개념처럼 들려요. 회사 그림으로 보면 전부 <b>벽에 난 약속된 구멍</b>이에요.</p>
   <table>
     <tr><th>들리는 이름</th><th>회사 그림으로</th></tr>
@@ -105,7 +135,7 @@
     <tr><td>드라이버 · 플러그인</td><td>OS가 <b>새 기계를 다룰 수 있게</b> 끼우는 맨 아래 회사</td></tr>
   </table>
 
-  <h2>3. 새 코드를 볼 때 — 세 질문부터</h2>
+  <h2>4. 새 코드를 볼 때 — 세 질문부터</h2>
   <div class="cards3">
     <div><b>① 누가 진짜 일하나?</b>진짜 기계와 다른 회사의 이름</div>
     <div><b>② 벽은 어디, 창구 이름은?</b>부탁 방향(버튼)과 알림 방향(쪽지)</div>
@@ -114,7 +144,7 @@
   <p>세 칸이 채워지면 그 프로그램은 반쯤 읽은 거예요. 문법 · 함수는 그다음, <b>필요한 방 하나만</b> 안쪽으로 들어가서 그 방에서 쓰는 만큼만 보면 돼요.
     겨울 컬링에 이 순서를 그대로 적용한 게 <a href="webview-app.html">예시 페이지</a>예요.</p>
 
-  <h2>4. 그래도 남는 어려움</h2>
+  <h2>5. 그래도 남는 어려움</h2>
   <p>뼈대는 단순해도 <b>지침서 안쪽</b>은 어려울 수 있어요(겨울 컬링 <code>core.js</code>의 충돌 · 깨짐 계산만 4만 6천 자).
     배치도는 어려움을 없애 주지 않지만, <b>어려움이 있는 방을 좁혀</b> 줘요.</p>
 
@@ -218,7 +248,7 @@
       '① 우리가 직접 만드는 건 <b>🏢 우리 회사</b>뿐이에요. 🔌 배선(순서 · 잇기), 📘 지침서(판단), ⚙️ 장비(부탁할 일 정리) — 이게 전부예요.',
       '② 그런데 실제로 그리고 · 받고 · 담는 건 <b>📱 진짜 기계</b>(' + p.mach.join(' · ') + ')예요. 우리 코드는 이걸 <b>직접 못 만져요</b> — 사이에 <b>벽</b>이 있어요.',
       '③ 기계를 다루는 건 <b>🏭 다른 회사</b>(' + p.vendorName + ')예요. 이 회사와 우리 사이에도 벽이 있어서 <b>서로 안을 몰라요</b>. 몰라도 되게 일부러 세운 벽이에요.',
-      '④ 벽마다 <b>약속된 구멍</b>이 하나씩 나 있어요 = <b>🚪 창구</b>(복도 장비). 정해진 메뉴(' + p.gate + ')로만 오가고, 창구는 <b>넘겨주기만</b> 해요 — 판단은 양쪽 끝에서.',
+      '④ 벽마다 <b>약속된 구멍</b>이 하나씩 나 있어요 = <b>🚪 창구</b>(복도 장비). 정해진 메뉴(' + p.gate + ')로만 오가고, 창구는 <b>넘겨주기만</b> 해요 — 판단은 양쪽 끝에서. 창구 안이 어떻게 생겼는지는 아래 <b>1. 창구를 확대해 보면</b>에서.',
       '⑤ 창구로는 두 방향이 오가요. <b>부탁</b>은 🔘 버튼(지금 시킴), <b>알림</b>은 🔌 소켓에 꽂아 둔 쪽지(나중에 불러 줌). ' + p.ex,
       '⑥ 사실 다른 회사도 또 다른 회사에 부탁해요 — ' + esc(p.vendorName) + ' → ' + p.os + ' → 드라이버 → 기계. 회사마다 <b>바로 옆 회사의 창구에만</b> 부탁해서, 우리는 OS나 드라이버를 몰라도 돼요. 기계가 달라도 같은 코드가 도는 이유예요.',
       '⑦ 그런데 코드를 열면 <code>' + esc(p.code) + '</code> 같은 <b>한 줄</b>만 보여요. 이게 창구에 부탁하는 거라는 것도, 그 뒤에 벽과 회사 몇 겹과 기계가 있다는 것도 코드엔 안 적혀 있어요. 그래서 "그냥 함수"처럼 외우게 됐고, 그래서 어려웠던 거예요.'
@@ -243,6 +273,72 @@
     timer = setInterval(() => { if (step >= STEPS.length - 1) return stop(); step++; draw(); }, 3000);
   });
   draw();
+
+  /* ───── 창구 확대 ───── */
+  const ZM = [
+    { id: 'place', name: '🚪 복도 (자리)', say: '<b>🚪 복도</b>는 벽에 뚫린 <b>자리</b>예요. 왼쪽 우리 회사 땅도, 오른쪽 다른 회사 땅도 아니에요. 둘이 "여기서 만나자"고 약속한 <b>공용 통로</b>예요. 벽의 나머지는 꽉 막혀 있어요.' },
+    { id: 'gear', name: '⚙️ 소켓 (장비)', say: '복도 안에 <b>⚙️ 소켓 장비</b>가 하나 놓여 있어요. 구멍이 양쪽에 하나씩 — 우리 쪽에서 받고, 그쪽으로 내보내요. 안에는 <b>판단(if)이 없어요.</b> 받은 걸 그대로 넘겨주기만 해요. 어느 한 회사 장비가 아니라 복도에 놓인 <b>복도 장비</b>예요.' },
+    { id: 'menu', name: '📋 메뉴판', say: '창구가 받아 주는 건 <b>📋 메뉴판</b>(= API)에 적힌 것뿐이에요. 겨울 컬링이면 그리기 · 소리 · 담기 · 터치 알림은 ✔, 진동 · 파일은 ✖ — 메뉴에 없으니 못 넘어가요. 메뉴판은 <b>다른 회사가</b> 정해서 걸어 둬요.' },
+    { id: 'ask', name: '🔘 부탁이 지나갈 때', say: '우리 <b>🔌 배선</b>이 메뉴판에 있는 걸 골라 "스톤 그려"를 <b>🔘 버튼처럼 지금</b> 넣으면, 소켓이 그대로 그쪽 부서로 넘겨요. 우리는 그쪽이 어떻게 그리는지 몰라요 — 메뉴 이름만 알면 돼요.' },
+    { id: 'notify', name: '🔌 알림이 지나갈 때', say: '켤 때 우리가 소켓 그쪽 구멍에 <b>📌 쪽지</b>(콜백)를 꽂아 둬요. <b>나중에</b> 그쪽에서 터치가 생기면 그 쪽지를 타고 "터치 왔어"가 우리 쪽으로 와요. 그래서 알림은 우리가 기다리지 않아도 알아서 와요.' },
+    { id: 'bad', name: '❌ 소켓에 판단을 넣으면', say: '만약 소켓 안에 "점수가 50 넘으면 …" 같은 <b>판단</b>을 넣으면, 소켓이 우리 게임 규칙도 그쪽 사정도 <b>다 알아야</b> 해요. 그러면 양쪽이 소켓에 묶여서 한쪽을 바꾸면 다른 쪽이 깨져요 = <b>벽에 금이 가요.</b> 그래서 판단은 창구가 아니라 <b>📘 지침서</b>(우리)나 그쪽 룰에 둬요.' }
+  ];
+  let zcur = 'ask';
+  function drawZ() {
+    const m = zcur, on = (k) => (m === k ? 1 : 0.4);
+    let s = '';
+    // 양쪽 회사
+    s += '<rect x="10" y="40" width="250" height="210" rx="12" fill="var(--ours)" stroke="var(--obj-line)"/>' + txt(135, 64, '🏢 우리 회사', 14, ctr + ' font-weight="700" fill="var(--text)"');
+    s += '<rect x="420" y="40" width="250" height="210" rx="12" fill="var(--vendor)" stroke="var(--obj-line)"/>' + txt(545, 64, '🏭 다른 회사', 14, ctr + ' font-weight="700" fill="var(--text)"');
+    s += '<rect x="40" y="128" width="180" height="36" rx="8" fill="var(--card)" stroke="var(--wire)" stroke-width="2"/>' + txt(130, 151, '🔌 배선 (ui.js)', 12.5, ctr + ' fill="var(--text)"');
+    s += '<rect x="40" y="184" width="180" height="36" rx="8" fill="var(--card)" stroke="var(--rule)" stroke-width="2"/>' + txt(130, 207, '📘 지침서 — 판단은 여기', 12.5, ctr + ' fill="var(--text)"');
+    s += '<rect x="460" y="128" width="180" height="36" rx="8" fill="var(--card)" stroke="var(--obj-line)"/>' + txt(550, 151, '그쪽 부서 (그리기 · 입력)', 12.5, ctr + ' fill="var(--text)"');
+    s += '<rect x="460" y="184" width="180" height="36" rx="8" fill="var(--card)" stroke="var(--obj-line)"/>' + txt(550, 207, '그쪽 룰 — 판단은 여기', 12.5, ctr + ' fill="var(--text)"');
+    // 벽 (복도 구멍 위 · 아래)
+    s += '<rect x="262" y="24" width="156" height="78" fill="var(--wall)"/><rect x="262" y="196" width="156" height="66" fill="var(--wall)"/>';
+    s += txt(340, 46, '벽', 13, ctr + ' font-weight="700" fill="var(--bg)"');
+    if (m === 'bad') s += '<path d="M290 30 l10 18 l-8 14 l12 20 M392 200 l-10 16 l9 14 l-12 22 M330 24 l6 22 M360 262 l-6 -24" fill="none" stroke="var(--flow)" stroke-width="2.5"/>';
+    // 복도 (자리)
+    s += '<g opacity="' + (m === 'place' ? 1 : m === 'gear' || m === 'menu' ? 0.7 : 1) + '"><rect x="262" y="102" width="156" height="94" fill="var(--gate)" stroke="' + (m === 'place' ? 'var(--flow)' : 'none') + '" stroke-width="3"/>' +
+      txt(340, 118, '🚪 복도', 12, ctr + ' font-weight="700" fill="#3a3000"') + '</g>';
+    // 소켓 (장비)
+    const sockStroke = m === 'gear' ? 'var(--flow)' : m === 'bad' ? 'var(--flow)' : 'var(--gear)';
+    s += '<g opacity="' + (m === 'place' || m === 'menu' ? 0.55 : 1) + '"><rect x="298" y="126" width="84" height="56" rx="8" fill="var(--card)" stroke="' + sockStroke + '" stroke-width="' + (m === 'gear' || m === 'bad' ? 3 : 2) + '"/>' +
+      '<circle cx="298" cy="154" r="6" fill="var(--card)" stroke="var(--obj-line)" stroke-width="2"/><circle cx="382" cy="154" r="6" fill="var(--card)" stroke="var(--obj-line)" stroke-width="2"/>' +
+      (m === 'bad' ? txt(340, 150, 'if (점수 > 50)', 11.5, ctr + ' fill="var(--flow)" font-weight="700" font-family="Consolas, monospace"') + txt(340, 170, '… 판단?!', 11.5, ctr + ' fill="var(--flow)" font-weight="700"')
+                   : txt(340, 150, '⚙️ 소켓', 12.5, ctr + ' font-weight="700" fill="var(--text)"') + txt(340, 170, '넘겨주기만', 11, ctr + ' fill="var(--muted)"')) + '</g>';
+    // 메뉴판 (벽 아래쪽에 걸려 있음)
+    s += '<g opacity="' + (m === 'menu' ? 1 : 0.55) + '"><rect x="276" y="206" width="128" height="44" rx="6" fill="var(--card)" stroke="' + (m === 'menu' ? 'var(--flow)' : 'var(--obj-line)') + '" stroke-width="' + (m === 'menu' ? 3 : 1) + '"/>' +
+      txt(340, 224, '📋 메뉴판 (API)', 12, ctr + ' font-weight="700" fill="var(--text)"') + txt(340, 241, '그쪽이 정해 걸어 둠', 10.5, ctr + ' fill="var(--muted)"') + '</g>';
+    if (m === 'menu') s += txt(340, 282, '✔ 그리기   ✔ 소리   ✔ 담기   ✔ 터치 알림   ✖ 진동 · 파일', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    if (m === 'ask') {
+      s += '<path d="M220 146 H290" fill="none" stroke="var(--flow)" stroke-width="3" marker-end="url(#arrowZ)"/><path d="M390 146 H456" fill="none" stroke="var(--flow)" stroke-width="3" marker-end="url(#arrowZ)"/>';
+      s += '<rect x="44" y="88" width="172" height="28" rx="6" fill="var(--card)" stroke="var(--flow)"/>' + txt(130, 107, '✉ "스톤 그려" — 지금', 12.5, ctr + ' fill="var(--flow)" font-weight="700"');
+      s += txt(340, 282, '🔘 부탁: 우리 → 소켓 → 그쪽', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    }
+    if (m === 'notify') {
+      s += '<rect x="384" y="164" width="30" height="20" rx="4" fill="#fff3b0" stroke="var(--back)" stroke-width="2"/>' + txt(399, 178, '📌', 11, ctr);
+      s += '<path d="M458 160 H418" fill="none" stroke="var(--back)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrowZ)"/><path d="M292 160 H224" fill="none" stroke="var(--back)" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrowZ)"/>';
+      s += '<rect x="464" y="88" width="172" height="28" rx="6" fill="var(--card)" stroke="var(--back)"/>' + txt(550, 107, '✉ "터치 왔어" — 나중에', 12.5, ctr + ' fill="var(--back)" font-weight="700"');
+      s += txt(340, 282, '🔌 알림: 그쪽 → 꽂아 둔 📌 쪽지 → 우리', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    }
+    if (m === 'bad') {
+      s += '<path d="M298 176 C 260 200, 240 200, 222 200" fill="none" stroke="var(--flow)" stroke-width="2" stroke-dasharray="4 3"/><path d="M382 176 C 420 200, 440 200, 458 200" fill="none" stroke="var(--flow)" stroke-width="2" stroke-dasharray="4 3"/>';
+      s += txt(340, 282, '❌ 소켓이 양쪽 사정을 다 알게 됨 → 벽에 금', 13, ctr + ' font-weight="700" fill="var(--flow)"');
+    }
+    if (m === 'place') s += txt(340, 282, '🚪 둘이 만나기로 약속한 공용 통로 — 어느 한쪽 땅이 아님', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    if (m === 'gear') s += txt(340, 282, '⚙️ 복도에 놓인 장비 — 받는 구멍 하나, 내보내는 구멍 하나', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    $('zscene').innerHTML = '<g data-z="' + m + '">' + s + '</g>';
+    ZM.forEach((x) => $('z-' + x.id).setAttribute('aria-pressed', x.id === m));
+    $('zsay').innerHTML = ZM.find((x) => x.id === m).say;
+  }
+  ZM.forEach((z) => {
+    const b = document.createElement('button');
+    b.id = 'z-' + z.id; b.textContent = z.name;
+    b.addEventListener('click', () => { zcur = z.id; drawZ(); });
+    $('zBtns').appendChild(b);
+  });
+  drawZ();
 </script>
 </body>
 </html>
