@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>겨울 컬링 — 세 자리와 창구, 그리고 부서 방</title>
+<title>겨울 컬링으로 보기 — 벽과 창구, 그리고 부서 방</title>
 <style>
   :root {
     --bg: #fafaf8; --card: #ffffff; --text: #1f1f1d; --muted: #6b6a65; --line: #d8d6ce;
-    --link: #185FA5; --en: #185FA5; --accent: #D85A30; --accent2: #BA7517; --ok: #1D9E75;
-    --obj: #dfe8f3; --obj-hi: #f4f8fc; --obj-line: #5f5e5a; --floor: #f1efe8; --chip-on: #fbe9e2;
-    --wire: #D85A30; --rule: #2f6fb8; --gear: #1D9E75; --flow: #c0392b;
-    --main: #f3e3cf; --www: #e6f1ea; --phone: #ececec; --vendor: #e6e8f6; --gate: #fff3c4; --room: #fff8ec;
+    --link: #185FA5; --accent: #D85A30; --accent2: #BA7517; --ok: #1D9E75;
+    --obj-line: #5f5e5a; --chip-on: #fbe9e2; --wall: #4a4842;
+    --wire: #D85A30; --rule: #2f6fb8; --gear: #1D9E75; --flow: #c0392b; --back: #2f6fb8;
+    --ours: #e6f1ea; --mach: #ececec; --vendor: #e6e8f6; --gate: #ffd84d;
+    --main: #f3e3cf; --www: #e6f1ea; --room: #fff8ec;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1c1c1a; --card: #262624; --text: #ecebe6; --muted: #a8a69e; --line: #44443f;
-      --link: #85B7EB; --en: #9cc6f0; --obj-line: #b4b2a9; --floor: #302f2b; --chip-on: #4a2c22;
-      --wire: #f08a62; --rule: #7fb0ea; --gear: #4fcaa0; --flow: #ff7a66;
-      --main: #4a3c2c; --www: #26392e; --phone: #333331; --vendor: #2f3350; --gate: #4a4120; --room: #3a3226; }
+      --link: #85B7EB; --obj-line: #b4b2a9; --chip-on: #4a2c22; --wall: #c9c6bc;
+      --wire: #f08a62; --rule: #7fb0ea; --gear: #4fcaa0; --flow: #ff7a66; --back: #7fb0ea;
+      --ours: #26392e; --mach: #333331; --vendor: #2f3350; --gate: #b8921a;
+      --main: #4a3c2c; --www: #26392e; --room: #3a3226; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
@@ -31,16 +33,16 @@
   button:hover { border-color: var(--muted); }
   button[aria-pressed="true"] { border-color: var(--accent); background: var(--chip-on); font-weight: 600; }
   #play { border-color: var(--ok); color: var(--ok); font-weight: 600; }
-  .say { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; }
-  .words { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 15px; }
-  .words b { white-space: nowrap; }
-  .w { color: var(--wire); } .r { color: var(--rule); } .q { color: var(--gear); }
-  ul.list, ol.list { padding-left: 1.3em; } .list li { margin: 4px 0; }
+  .say { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; min-height: 4.2em; }
+  .defs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .defs div { background: var(--card); border: 2px solid var(--gate); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+  .defs div.none { border-style: dashed; border-color: var(--muted); }
+  .defs b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .one { font-size: 16px; border-left: 4px solid var(--ok); padding: 6px 12px; background: var(--card); border-radius: 0 8px 8px 0; margin-top: 24px; }
   svg text { font-family: inherit; }
   .note { font-size: 14px; color: var(--muted); }
-  .check { border: 1px dashed var(--accent2); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+  .check { border: 1px dashed var(--accent2); border-radius: 8px; padding: 10px 12px; font-size: 15px; margin-top: 24px; }
   .check b:first-child { color: var(--accent2); }
-  .one { font-weight: 600; border-left: 3px solid var(--ok); padding: 4px 10px; }
   a { color: var(--link); }
   code { font-size: 14px; overflow-wrap: anywhere; }
   .fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -48,23 +50,22 @@
   @media (max-width: 600px) {
     .fig svg { min-width: 560px; }
     .fig-hint { display: block; font-size: 13px; color: var(--muted); text-align: center; margin: 4px 0 0; }
-    .words { font-size: 14px; grid-template-columns: 1fr; gap: 0; }
-    .words span { margin-bottom: 8px; }
+    .defs { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <main>
-  <p class="note"><a href="index.html">← 앱 구조 목록</a> · 큰 그림 먼저: <a href="big-picture.html">02 크게 크게 배우기</a></p>
-  <h1>겨울 컬링 — 세 자리와 창구, 그리고 부서 방</h1>
-  <p class="lead">우리 게임은 <b>판단과 그림 순서만</b> 가지고 있어요. 진짜 기계(GPU · 터치 · 저장 공간)를 움직이는 건 <b>다른 회사인 WebView</b>이고,
-    둘은 <b>🚪 창구로만</b> 만나요. 아래 ⓪~⑤를 눌러 한 번 던질 때의 흐름을 따라가 보세요.</p>
+  <p class="note"><a href="index.html">← 앱 구조 목록</a> · 먼저 보기: <a href="big-picture.html">크게 크게 배우기 — 벽과 창구</a></p>
+  <h1>겨울 컬링으로 보기 — 벽과 창구, 그리고 부서 방</h1>
+  <p class="lead"><a href="big-picture.html">크게 크게 배우기</a>에서 본 뼈대(우리 회사 ┃🚪┃ 다른 회사 ┃🚪┃ 진짜 기계)를 <b>겨울 컬링 APK</b>에 그대로 대어 봐요.
+    여기 나오는 이름은 APK를 열어 <b>직접 확인한 것</b>이에요. ①부터 눌러 그림을 쌓아 보세요.</p>
 
   <div class="card">
     <div class="fig">
-    <svg id="figA" width="100%" viewBox="0 0 680 400" role="img" aria-labelledby="tA dA">
-      <title id="tA">폰 회사, WebView 회사, 우리 회사와 그 사이의 창구</title>
-      <desc id="dA">왼쪽은 진짜 기계가 있는 폰 회사, 가운데는 그 기계를 웹 말로 빌려주는 WebView 회사, 오른쪽은 우리 회사(main 건물과 화면 건물)다. WebView 회사와 화면 건물 사이에 창구가 있다. 단계를 고르면 그 단계에서 오가는 요청이 화살표로 보인다.</desc>
+    <svg id="figA" width="100%" viewBox="0 0 680 340" role="img" aria-labelledby="tA dA">
+      <title id="tA">폰, WebView, 우리 회사(main 건물과 화면 건물)와 그 사이의 벽과 창구</title>
+      <desc id="dA">왼쪽은 폰의 진짜 기계, 가운데는 다른 회사 WebView, 오른쪽은 우리 회사다. 우리 회사 안에는 main 건물과 화면 건물이 있고 둘 사이에는 문 없는 벽이 있다. main 건물은 버튼 창구로, 화면 건물은 웹 표준 메뉴 창구로 WebView와 만난다. 단계를 고르면 켜기, 알림, 판단, 부탁, 반복, 담기가 화살표로 보인다.</desc>
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -74,45 +75,27 @@
     </svg>
     </div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
-    <div class="buttons" id="stepBtns"><span class="cap">흐름</span><button id="play">▶ 처음부터</button></div>
+    <div class="buttons" id="stepBtns"><span class="cap">단계</span><button id="play">▶ 처음부터</button></div>
     <p class="say" id="sayA"></p>
   </div>
-  <p class="note">설명을 돕기 위한 단순한 그림이다. WebView 회사 안의 부서 이름은 크롬 엔진의 일반 구조를 쉽게 부른 것이다. 실제로는 화면 건물(우리 JS)도 WebView 안에서 돌아가는데, 누가 무엇을 가졌는지 보이려고 따로 떼어 그렸다.</p>
+  <p class="note">설명을 돕기 위한 단순한 그림이다. WebView 회사 안의 부서 이름은 크롬 엔진의 일반 구조를 쉽게 부른 것이다. 실제로는 우리 JS도 WebView 안에서 돌아가는데, 누가 무엇을 가졌는지 보이려고 따로 떼어 그렸다.</p>
 
-  <h2>0. 이 페이지에서 쓰는 말</h2>
-  <div class="words">
-    <b>🏭 다른 회사</b><span>우리가 만들지도, 고치지도 못하는 곳. 안에 자기 부서 · 장비 · 배선 · 룰이 있지만 우리는 몰라도 돼요.</span>
-    <b>🏠 부서 방</b><span><b>기능</b> 하나. "스톤 던지기", "진행 저장"처럼 게임이 하는 일 하나예요.</span>
-    <b class="w">🔌 배선</b><span>켤 때 소켓에 쪽지를 꽂아 두고, 장비끼리 <b>잇는</b> 것.</span>
-    <b class="r">📘 지침서</b><span><b>판단 규칙</b>. "이만큼 끌면 어디까지 가나"처럼 그림 없이 답만 내요.</span>
-    <b class="q">⚙️ 장비</b><span>실제로 <b>일하는 도구</b>. 그리기 · 울리기 · 담기.</span>
-    <b>🚪 창구</b><span><b>복도에 놓인 장비</b>. 받은 걸 넘겨주기만 하고, 판단(룰)은 없어요.</span>
-    <b>🔘 버튼</b><span>장비에 달린 조작부 — 누르면 <b>지금</b> 해요(<code>loadUrl</code>, 스위치 켜기). 따로 있는 장비가 아니에요.</span>
-    <b>🔌 소켓 · 쪽지</b><span>장비에 달린 소켓에 쪽지(콜백)를 꽂아 두면, 일이 생겼을 때 <b>나중에</b> 그쪽이 불러 줘요. 터치 알림이 이 모양이에요(<code>addEventListener</code>).</span>
+  <h2>1. 이 게임의 창구 셋</h2>
+  <p>벽마다 창구가 있는지, 있다면 메뉴판에 무엇이 있는지 APK에서 찾은 그대로예요.</p>
+  <div class="defs">
+    <div><b>🚪 웹 표준 메뉴</b><small>화면 건물 ↔ WebView</small><br>그리기 <code>canvas</code> · 쪽지 꽂기 <code>addEventListener</code> · 화면 시계 <code>requestAnimationFrame</code> · 소리 <code>AudioContext</code> · 담기 <code>localStorage</code></div>
+    <div><b>🔘 버튼</b><small>main 건물 → WebView</small><br>첫 장 열기 <code>loadUrl</code> · 자바스크립트 스위치 · 저장소 스위치. 누르면 <b>지금</b> 해요.</div>
+    <div class="none"><b>🧱 우리 쪽 창구 — 없음</b><small>화면 건물 ↔ main 건물</small><br><code>addJavascriptInterface</code>가 없어요. 벽만 있어서 화면 건물은 진동 · 파일 같은 걸 main 건물에 부탁할 수 없어요.</div>
   </div>
+  <p>그래서 이 게임은 <b>웹 표준 메뉴만으로</b> 돌아가요. 같은 화면 건물을 PC 크롬에 그대로 열어도 거의 똑같이 도는 이유예요.</p>
 
-  <h2>1. 자리 세 곳</h2>
-  <ul class="list">
-    <li><b>📱 폰 회사</b> — 진짜 기계. GPU, 스피커, 터치 화면, 저장 공간.</li>
-    <li><b>🏭 WebView 회사</b> — 그 기계를 <b>웹 말로 빌려 쓰게 해 주는 다른 회사</b>. 폰에 이미 깔린 크롬 엔진이고, 플레이스토어로 업데이트돼요.</li>
-    <li><b>🏢 우리 회사</b> — 우리가 만든 것. APK 상자(9MB)에는 이것만 들어 있어요.</li>
-  </ul>
-
-  <h2>2. 사이를 잇는 창구</h2>
-  <ul class="list">
-    <li><b>🚪 WebView 창구</b> — 웹 표준 메뉴(캔버스 · 소리 · 터치 알림 · 보관함). 화면 건물은 <b>여기에만</b> 부탁해요.</li>
-    <li><b>🔘 버튼</b> — main 건물이 WebView 장비를 다루는 버튼 · 스위치(<code>loadUrl</code>, 자바스크립트 켜기, 저장소 켜기).</li>
-    <li><b>🚪 우리 쪽 창구</b>(<code>addJavascriptInterface</code>) — 화면 건물이 진동 · 파일처럼 메뉴에 없는 걸 main 건물에 부탁하는 길. <b>이 게임에는 없어요.</b></li>
-  </ul>
-  <p>창구는 모두 넘겨주기만 해요. 판단은 양쪽 끝에서 해요 — 우리 쪽은 <code>core.js</code>, 그쪽은 WebView 안의 룰.</p>
-
-  <h2>3. 우리 회사 안 — 부서 방과 파일 창고</h2>
+  <h2>2. 우리 회사 안 — 부서 방과 파일 창고</h2>
   <p>main 건물은 배선만 있는 작은 건물이에요. 화면 건물에는 부서 방이 6개 있는데, <b>파일은 부서별이 아니라 종류별 창고</b>에 놓여 있어요. 부서를 골라 보세요.</p>
   <div class="card">
     <div class="fig">
     <svg id="figB" width="100%" viewBox="0 0 680 420" role="img" aria-labelledby="tB dB">
       <title id="tB">부서 방 하나와, 그 방이 쓰는 파일들</title>
-      <desc id="dB">위에는 고른 부서 방이 있고 배선, 지침서, 장비 세 칸으로 나뉜다. 아래에는 폰이 빌려주는 것, main 건물, 화면 건물이 있고 화면 건물의 파일은 배선 창고, 지침서 창고, 장비 창고로 종류별로 놓여 있다. 고른 부서의 세 칸에서 쓰는 파일로 선이 이어진다.</desc>
+      <desc id="dB">위에는 고른 부서 방이 있고 배선, 지침서, 장비 세 칸으로 나뉜다. 아래에는 WebView가 빌려주는 것, main 건물, 화면 건물이 있고 화면 건물의 파일은 배선 창고, 지침서 창고, 장비 창고로 종류별로 놓여 있다. 고른 부서의 세 칸에서 쓰는 파일로 선이 이어진다.</desc>
       <g id="sceneB"></g>
     </svg>
     </div>
@@ -120,122 +103,100 @@
     <div class="buttons" id="deptBtns"><span class="cap">부서 고르기</span></div>
     <p class="say" id="sayB"></p>
   </div>
-  <p class="note">파일에 "부서" 표시가 있는 것은 아니고, 게임이 하는 일을 기준으로 나눠 본 것이다.</p>
   <p>그래서 파일 하나가 여러 부서에서 일해요. 좋은 점은 지침서 <code>core.js</code>가 그림과 떨어져 있어 화면 없이도 판을 시험할 수 있다는 것,
     불편한 점은 "던지기를 고치려면 어디?" 하면 창고 여러 곳을 돌아야 한다는 거예요.</p>
 
-  <h2>4. 한 번 던질 때의 흐름</h2>
-  <ol class="list" start="0">
-    <li><b>켜기</b> — main 건물이 <b>버튼</b>으로 WebView를 붙이고 <code>index.html</code>을 열어요. WebView 글 읽기 부서가 화면 건물을 세워요.</li>
-    <li><b>알림</b> — 손가락 터치 → WebView 입력 부서 → 🚪 창구 → <code>ui.js</code>가 꽂아 둔 쪽지("pointerdown 왔어").</li>
-    <li><b>판단</b> — <code>ui.js</code>가 지침서 <code>core.js</code>에 "이만큼 끌면 어디로?"를 물어요(<code>predict</code> · <code>launch</code> · <code>step</code>).</li>
-    <li><b>부탁</b> — <code>render/</code> 장비가 "캔버스에 그려" → 🚪 창구 → WebView 그리기 부서 → GPU.</li>
-    <li><b>반복</b> — WebView 화면 시계가 "지금 그려" → 🚪 창구 → <code>ui.js</code> 펌프 → ②③을 다시.</li>
-    <li><b>담기</b> — <code>ui.js</code>가 "진행 담아" → 🚪 창구 → WebView 보관 부서 → 저장 공간.</li>
-  </ol>
+  <h2>3. 일렉트론이었다면</h2>
+  <p>WebView 회사를 사 와서 <b>main 건물 안에 들여놓은</b> 모양이에요(크롬을 앱에 싣고 다녀서 보통 100MB 넘음, 이 APK는 9MB).
+    그리고 화면 건물 ↔ main 건물 사이 벽에 <b>preload 창구</b>가 뚫려 있어요. 부서 방 · 배선 · 지침서 · 장비 모양은 똑같아요.</p>
 
-  <h2>5. 일렉트론과 다른 점</h2>
-  <p>일렉트론은 <b>WebView 회사를 통째로 사서 main 건물 안에 들여놓은</b> 모양이에요. 크롬 엔진을 앱 상자에 싣고 다녀서 보통 100MB가 넘어요(이 APK는 9MB).
-    우리 쪽 창구는 일렉트론의 <code>preload</code> 자리예요. 부서 방 · 배선 · 지침서 · 장비 모양은 똑같아요.</p>
-
-  <h2>6. 몸으로 해 보기</h2>
-  <p><b>식당 주문</b> — 손님(화면 건물)은 메뉴판(창구)에 있는 것만 주문할 수 있어요. 주방(WebView 회사)이 어떻게 요리하는지는 몰라도 돼요.
-    메뉴에 없는 걸 원하면 사장님(main 건물)에게 따로 부탁하는 문(우리 쪽 창구)이 있어야 하는데, 이 식당에는 그 문이 없어요.</p>
-  <p><b>직접 열어 보기</b> — APK 복사본의 이름을 <code>.zip</code>으로 바꿔 열면 <code>assets/www/js/</code>에 그림 속 파일이 그대로 있어요. 파일 맨 윗줄 주석에 각자 하는 일이 적혀 있어요.</p>
-
-  <p class="one">한 줄로: 우리 회사는 판단(core.js)과 그림 순서(render)만 가지고 있고, 진짜 기계는 다른 회사인 WebView가 움직이며, 둘은 창구로만 만난다.</p>
+  <p class="one">한 줄로: 겨울 컬링은 판단(<code>core.js</code>)과 그림 순서(<code>render/</code>)만 가지고 있고, 진짜 기계는 WebView 너머에 있으며, 둘은 <b>웹 표준 메뉴 창구 하나</b>로만 만난다.</p>
 
   <div class="check"><b>확인할 것</b> —
-    APK에서 직접 본 것: <code>MainActivity</code> · <code>WebView</code> · <code>loadUrl("file:///android_asset/www/index.html")</code> · 자바스크립트/저장소 스위치, <code>ui.js</code>가 부르는 <code>Core.predict · launch · step · scores</code>, <code>Rink.drawIce</code>, <code>Vfx.drawAim</code>, <code>Fireworks.create</code>, <code>localStorage.setItem</code>(보관함 이름 <code>brulee-progress-v1</code>), 쪽지를 꽂는 소켓 <code>pointerdown · pointermove · pointerup · click · keydown</code>.
-    <code>addJavascriptInterface</code>는 찾지 못해 "우리 쪽 창구 없음"으로 적었어요.
-    WebView 회사 안의 부서(글 읽기 · 입력 · JS 실행 · 그리기 · 소리 · 보관)는 크롬 엔진의 일반 구조를 쉽게 부른 것이고, 이 앱에서 확인한 것은 아니에요.
-    "1초 60번"은 보통 화면 기준이고, 120Hz 폰에서는 더 자주 불러요. 캔버스 그림은 보통 GPU로 그리지만 기기 · 상황에 따라 CPU로 그리기도 해요.
+    APK에서 직접 본 것: <code>MainActivity</code> · <code>WebView</code> · <code>loadUrl("file:///android_asset/www/index.html")</code> · 자바스크립트/저장소 스위치, <code>ui.js</code>가 부르는 <code>Core.predict · launch · step · scores · ranking</code>, <code>Rink.drawIce</code>, <code>Vfx.drawAim</code>, <code>Fireworks.create</code>, <code>localStorage.setItem</code>(보관함 이름 <code>brulee-progress-v1</code>), 쪽지를 꽂는 소켓 <code>pointerdown · pointermove · pointerup · click · keydown</code>, <code>requestAnimationFrame</code>, <code>AudioContext</code>.
+    <code>addJavascriptInterface</code>는 찾지 못해 "우리 쪽 창구 없음"으로 그렸어요.
+    WebView 회사 안의 부서(글 읽기 · 입력 · 그리기 · 보관)와 폰 쪽 창구는 크롬 엔진 · 안드로이드의 일반 구조를 쉽게 부른 것이에요.
+    "1초 60번"은 보통 화면 기준(120Hz 폰은 더 자주), 캔버스는 보통 GPU로 그리지만 기기에 따라 CPU로 그리기도 해요.
     부서 나누기는 함수 이름을 보고 정한 것이고, 보관함에 정확히 무엇을 담는지는 확인하지 않았어요.</div>
-
-  <h2>7. 원래 자료와 연결하면</h2>
-  <p><code>winter-curling-debug/winter-curling-debug.apk</code>(v20261202)를 열어 본 내용이에요.
-    main 건물은 <code>classes.dex</code> 안의 <code>MainActivity</code>, 화면 건물은 <code>assets/www/</code>(index.html · js/ · css/ · assets/ 그림)예요.</p>
+  <p class="note">자료: <code>winter-curling-debug/winter-curling-debug.apk</code> (v20261202). main 건물 = <code>classes.dex</code>의 <code>MainActivity</code>, 화면 건물 = <code>assets/www/</code>.</p>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const txt = (x, y, t, size, opt) => '<text x="' + x + '" y="' + y + '" font-size="' + (size || 12) + '"' + (opt || '') + '>' + esc(t) + '</text>';
   const ctr = ' text-anchor="middle"';
-  const badge = (x, y, n) => '<circle cx="' + x + '" cy="' + y + '" r="9" fill="var(--flow)"/>' + txt(x, y + 4, n, 11, ctr + ' fill="#fff" font-weight="700"');
 
-  /* ───── 그림 A: 세 자리와 창구, 흐름 ⓪~⑤ (좌표는 모두 그림용) ───── */
-  const ROW = [64, 146, 190, 234, 278, 322];               // 줄마다 칸 윗변
+  /* ───── 그림 A: 벽과 창구, 단계 ①~⑧ (좌표는 모두 그림용) ───── */
+  const RY = { top: 74, input: 170, draw: 210, keep: 250 };      // 줄마다 칸 윗변
   const NA = {
-    touch: { x: 18, r: 1, w: 100, t: '👆 터치 화면' },
-    gpu:   { x: 18, r: 3, w: 100, t: '🎮 GPU' },
-    spk:   { x: 18, r: 4, w: 100, t: '🔊 스피커' },
-    disk:  { x: 18, r: 5, w: 100, t: '💽 저장 공간' },
-    read:  { x: 180, r: 0, w: 186, t: '글 읽기 부서 (HTML · CSS)' },
-    input: { x: 180, r: 1, w: 186, t: '입력 부서' },
-    js:    { x: 180, r: 2, w: 186, t: 'JS 실행 부서' },
-    draw:  { x: 180, r: 3, w: 186, t: '그리기 부서 · 화면 시계' },
-    sound: { x: 180, r: 4, w: 186, t: '소리 부서' },
-    keep:  { x: 180, r: 5, w: 186, t: '보관 부서' },
-    main:  { x: 470, r: 0, w: 190, t: 'MainActivity (배선만)' },
-    ui:    { x: 470, r: 1, w: 190, t: '🔌 ui.js 쪽지 · 펌프', c: 'var(--wire)' },
-    core:  { x: 470, r: 2, w: 190, t: '📘 core.js 판단', c: 'var(--rule)' },
-    render:{ x: 470, r: 3, w: 190, t: '⚙️ render/ 그리기 순서', c: 'var(--gear)' },
-    usnd:  { x: 470, r: 4, w: 190, t: '⚙️ 소리 (ui.js 안)', c: 'var(--gear)' },
-    ukeep: { x: 470, r: 5, w: 190, t: '⚙️ 보관 요청 (ui.js)', c: 'var(--gear)' }
+    touch: { x: 20, y: RY.input, w: 120, t: '👆 터치 화면' },
+    gpu:   { x: 20, y: RY.draw, w: 120, t: '🎮 GPU' },
+    disk:  { x: 20, y: RY.keep, w: 120, t: '💽 저장 공간' },
+    read:  { x: 184, y: RY.top, w: 160, t: '글 읽기 부서' },
+    input: { x: 184, y: RY.input, w: 160, t: '입력 부서' },
+    draw:  { x: 184, y: RY.draw, w: 160, t: '그리기 부서 · 화면 시계' },
+    keep:  { x: 184, y: RY.keep, w: 160, t: '보관 부서' },
+    main:  { x: 398, y: RY.top, w: 252, t: 'MainActivity (배선만)', c: 'var(--wire)' },
+    ui:    { x: 398, y: RY.input, w: 114, t: '🔌 ui.js 쪽지·펌프', c: 'var(--wire)' },
+    core:  { x: 546, y: RY.input, w: 104, t: '📘 core.js', c: 'var(--rule)' },
+    render:{ x: 398, y: RY.draw, w: 252, t: '⚙️ render/ 그릴 것 정리', c: 'var(--gear)' },
+    ukeep: { x: 398, y: RY.keep, w: 252, t: '⚙️ 보관 요청 (ui.js)', c: 'var(--gear)' }
   };
-  const mid = (k) => ROW[NA[k].r] + 14;
+  const mid = (k) => NA[k].y + 14;
   const STEPS = [
-    { n: '⓪', name: '⓪ 켜기', on: ['main', 'read'], www: true,
-      arrows: [['M470 ' + mid('main') + ' H368', 412, mid('main') - 8, '🔘 버튼'], ['M366 88 C 410 100, 440 112, 470 124', null]],
-      say: '⓪ 아이콘을 누르면 <b>main 건물</b>이 🔘 <b>버튼</b>으로 WebView를 화면에 붙이고 스위치(자바스크립트 · 저장소)를 올린 뒤 <code>index.html</code>을 열어요. WebView <b>글 읽기 부서</b>가 그걸 읽어 <b>화면 건물</b>을 세워요.' },
-    { n: '①', name: '① 알림', on: ['touch', 'input', 'ui'], gate: true,
-      arrows: [['M118 ' + mid('touch') + ' H178'], ['M366 ' + mid('input') + ' H468']],
-      say: '① 손가락이 닿으면 폰의 <b>터치 화면</b> → WebView <b>입력 부서</b> → 🚪 <b>창구</b> → 우리 <b>ui.js가 꽂아 둔 쪽지</b>로 "pointerdown 왔어"가 와요. 그 쪽지는 켤 때 ui.js 배선이 창구 소켓에 꽂아 둔 거예요(<code>addEventListener</code>).' },
-    { n: '②', name: '② 판단', on: ['ui', 'core'],
-      arrows: [['M660 ' + mid('ui') + ' C 680 ' + mid('ui') + ', 680 ' + mid('core') + ', 662 ' + mid('core')]],
-      say: '② <b>ui.js</b>가 <b>지침서 core.js</b>에 "이만큼 끌면 어디로 가?"를 물어요. 조준선은 <code>predict</code>, 놓으면 <code>launch</code>, 한 칸씩 움직이기는 <code>step</code>. 이 단계는 <b>우리 회사 안에서만</b> 일어나요 — 창구를 안 거쳐요.' },
-    { n: '③', name: '③ 부탁', on: ['render', 'draw', 'gpu'], gate: true,
-      arrows: [['M470 ' + mid('render') + ' H368'], ['M180 ' + mid('draw') + ' H120']],
-      say: '③ 우리 <b>render/ 장비</b>가 "캔버스에 빙판 · 스톤 그려"라고 하면 🚪 <b>창구</b> → WebView <b>그리기 부서</b>가 GPU 말로 바꿔 → 폰 <b>GPU</b>가 실제로 그려요. 우리는 GPU를 직접 만지지 않아요.' },
-    { n: '④', name: '④ 반복', on: ['draw', 'ui'], gate: true,
-      arrows: [['M366 ' + (mid('draw') - 6) + ' H418 V' + (mid('ui') + 6) + ' H468']],
-      say: '④ WebView <b>화면 시계</b>가 화면을 새로 그릴 때마다(보통 1초 60번) 🚪 <b>창구</b>로 "지금 그려"를 보내요. 그걸 받는 게 우리 <b>ui.js 펌프</b>(<code>requestAnimationFrame</code>)이고, 받을 때마다 ②판단 → ③부탁을 다시 해요.' },
-    { n: '⑤', name: '⑤ 담기', on: ['ukeep', 'keep', 'disk'], gate: true,
-      arrows: [['M470 ' + mid('ukeep') + ' H368'], ['M180 ' + mid('keep') + ' H120']],
-      say: '⑤ 판이 끝나면 <b>ui.js</b>가 "진행 담아"(<code>localStorage.setItem</code>) → 🚪 <b>창구</b> → WebView <b>보관 부서</b> → 폰 <b>저장 공간</b>에 담겨요. ⓪에서 main 건물이 올린 "저장소 스위치"가 꺼져 있으면 이 길이 막혀요.' }
+    { name: '① 자리 셋', on: null,
+      say: '① 자리는 셋이에요. 왼쪽 <b>📱 폰</b>(진짜 기계), 가운데 <b>🏭 WebView</b>(다른 회사, 폰에 깔린 크롬 엔진), 오른쪽 <b>🏢 우리 회사</b>. 우리 회사 안에는 건물이 둘 — 켜기만 하는 <b>main 건물</b>(MainActivity)과 게임 전부가 있는 <b>화면 건물</b>(assets/www).' },
+    { name: '② 벽과 창구', on: null,
+      say: '② 사이사이에 <b>벽</b>이 있고, 벽마다 <b>🚪 창구</b>가 있어요. 화면 건물 ↔ WebView는 <b>🚪 웹 표준 메뉴</b>, main 건물 → WebView는 <b>🔘 버튼</b>. 그런데 화면 건물 ↔ main 건물 사이 벽에는 <b>문이 없어요</b>(우리 쪽 창구 없음).' },
+    { name: '③ 켜기', on: ['main', 'read'], www: true,
+      say: '③ 아이콘을 누르면 <b>main 건물</b>이 <b>🔘 버튼</b>을 눌러요 — WebView를 화면에 붙이고, 스위치(자바스크립트 · 저장소)를 올리고, "첫 장 열기"(<code>loadUrl</code>). WebView <b>글 읽기 부서</b>가 <code>index.html</code>을 읽어 <b>화면 건물</b>을 세워요. main 건물의 일은 여기서 끝이에요.' },
+    { name: '④ 알림', on: ['touch', 'input', 'ui'],
+      say: '④ 손가락이 닿으면 <b>터치 화면</b> → WebView <b>입력 부서</b> → <b>🚪 창구</b> → 우리 <b>ui.js가 꽂아 둔 📌 쪽지</b>로 "pointerdown 왔어"가 와요. 쪽지는 켤 때 ui.js 배선이 창구 소켓에 꽂아 둔 거예요(<code>addEventListener</code>).' },
+    { name: '⑤ 판단', on: ['ui', 'core'],
+      say: '⑤ <b>ui.js</b>가 <b>📘 core.js</b>에 "이만큼 끌면 어디로 가?"를 물어요(조준선 <code>predict</code>, 놓으면 <code>launch</code>, 한 칸씩 <code>step</code>). 이 단계는 <b>우리 회사 안에서만</b> — 창구를 안 거쳐요.' },
+    { name: '⑥ 부탁', on: ['render', 'draw', 'gpu'],
+      say: '⑥ <b>render/</b>가 "빙판 · 스톤 그려"를 <b>🔘 지금</b> 부탁해요 → <b>🚪 창구</b> → WebView <b>그리기 부서</b>가 GPU 말로 바꿔 → 폰 <b>GPU</b>가 그려요. 우리는 GPU를 직접 만지지 않아요.' },
+    { name: '⑦ 반복', on: ['draw', 'ui'],
+      say: '⑦ WebView <b>화면 시계</b>가 화면을 새로 그릴 때마다(보통 1초 60번) <b>🚪 창구</b>로 "지금 그려"를 보내요. 받는 쪽은 <b>ui.js 펌프</b>(<code>requestAnimationFrame</code>로 꽂아 둔 쪽지) — 받을 때마다 ⑤ 판단 → ⑥ 부탁을 다시 해요.' },
+    { name: '⑧ 담기', on: ['ukeep', 'keep', 'disk'],
+      say: '⑧ 판이 끝나면 <b>ui.js</b>가 "진행 담아"(<code>localStorage.setItem</code>) → <b>🚪 창구</b> → WebView <b>보관 부서</b> → 폰 <b>저장 공간</b>. ③에서 main 건물이 올린 "저장소 스위치"가 꺼져 있으면 이 길이 막혀요.' }
   ];
-  let step = 1, timer = null;
+  let step = 3, timer = null;
 
   function drawA() {
-    const S = STEPS[step], on = new Set(S.on);
+    const S = STEPS[step], on = S.on ? new Set(S.on) : null, walls = step >= 1;
     let s = '';
     // 세 자리
-    s += '<rect x="8" y="30" width="120" height="332" rx="12" fill="var(--phone)" stroke="var(--obj-line)"/>';
-    s += txt(68, 50, '📱 폰 회사', 13, ctr + ' font-weight="700" fill="var(--text)"') + txt(68, 68, '진짜 기계', 11, ctr + ' fill="var(--muted)"');
-    s += '<rect x="168" y="30" width="210" height="332" rx="12" fill="var(--vendor)" stroke="var(--obj-line)"/>';
-    s += txt(273, 50, '🏭 WebView 회사 (다른 회사)', 13, ctr + ' font-weight="700" fill="var(--text)"');
-    s += '<rect x="458" y="30" width="214" height="78" rx="12" fill="var(--main)" stroke="var(--obj-line)"/>';
-    s += txt(565, 50, '🏢 main 건물', 13, ctr + ' font-weight="700" fill="var(--text)"');
-    s += '<rect x="458" y="116" width="214" height="246" rx="12" fill="var(--www)" stroke="' + (S.www ? 'var(--flow)' : 'var(--obj-line)') + '" stroke-width="' + (S.www ? 2.5 : 1) + '"/>';
-    s += txt(565, 136, '🏢 화면 건물 (assets/www)', 13, ctr + ' font-weight="700" fill="var(--text)"');
-    // 창구 (복도 장비)
-    s += '<rect x="392" y="140" width="52" height="216" rx="8" fill="var(--gate)" stroke="' + (S.gate ? 'var(--flow)' : 'var(--obj-line)') + '" stroke-width="' + (S.gate ? 2.5 : 1) + '"/>';
-    s += txt(418, 132, '🚪 창구', 12, ctr + ' font-weight="700" fill="var(--text)"');
-    s += txt(418, 380, '웹 표준 메뉴', 11, ctr + ' fill="var(--muted)"') + txt(565, 380, 'APK 상자(9MB)에 엔진은 없음', 11, ctr + ' fill="var(--muted)"');
+    s += '<rect x="10" y="30" width="140" height="262" rx="12" fill="var(--mach)" stroke="var(--obj-line)"/>' + txt(80, 54, '📱 폰 (진짜 기계)', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    s += '<rect x="174" y="30" width="180" height="262" rx="12" fill="var(--vendor)" stroke="var(--obj-line)"/>' + txt(264, 54, '🏭 WebView (다른 회사)', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    s += '<rect x="378" y="22" width="292" height="278" rx="14" fill="none" stroke="var(--obj-line)" stroke-dasharray="6 4"/>' + txt(524, 16, '🏢 우리 회사 (APK 9MB)', 12, ctr + ' font-weight="700" fill="var(--muted)"');
+    s += '<rect x="388" y="34" width="272" height="78" rx="10" fill="var(--main)" stroke="var(--obj-line)"/>' + txt(524, 56, '🏢 main 건물', 13, ctr + ' font-weight="700" fill="var(--text)"');
+    s += '<rect x="388" y="140" width="272" height="150" rx="10" fill="var(--www)" stroke="' + (S.www ? 'var(--flow)' : 'var(--obj-line)') + '" stroke-width="' + (S.www ? 2.5 : 1) + '"/>' + txt(524, 160, '🏢 화면 건물 (assets/www)', 13, ctr + ' font-weight="700" fill="var(--text)"');
     // 칸
     Object.entries(NA).forEach(([k, c]) => {
-      const y = ROW[c.r], lit = on.has(k);
-      s += '<g data-node="' + k + '" opacity="' + (lit ? 1 : 0.4) + '"><rect x="' + c.x + '" y="' + y + '" width="' + c.w + '" height="28" rx="6" fill="var(--card)" stroke="' + (lit ? 'var(--flow)' : (c.c || 'var(--obj-line)')) + '" stroke-width="' + (lit ? 2.5 : 1) + '"/>' +
-        txt(c.x + c.w / 2, y + 18, c.t, 11.5, ctr + ' fill="var(--text)"' + (lit ? ' font-weight="700"' : '')) + '</g>';
+      const lit = on && on.has(k), dim = on && !lit;
+      s += '<g data-node="' + k + '" opacity="' + (dim ? 0.4 : 1) + '"><rect x="' + c.x + '" y="' + c.y + '" width="' + c.w + '" height="28" rx="6" fill="var(--card)" stroke="' + (lit ? 'var(--flow)' : (c.c || 'var(--obj-line)')) + '" stroke-width="' + (lit ? 2.5 : c.c ? 1.5 : 1) + '"/>' +
+        txt(c.x + c.w / 2, c.y + 18, c.t, 11.5, ctr + ' fill="var(--text)"' + (lit ? ' font-weight="700"' : '')) + '</g>';
     });
+    if (walls) {
+      // 바깥 벽 둘 + 우리 회사 안의 문 없는 벽
+      s += '<line x1="162" y1="24" x2="162" y2="298" stroke="var(--wall)" stroke-width="7" stroke-linecap="round"/>';
+      s += '<line x1="366" y1="24" x2="366" y2="298" stroke="var(--wall)" stroke-width="7" stroke-linecap="round"/>';
+      s += '<line x1="388" y1="126" x2="660" y2="126" stroke="var(--wall)" stroke-width="7" stroke-linecap="round"/>';
+      s += '<rect x="436" y="117" width="176" height="18" rx="4" fill="var(--card)" stroke="var(--muted)"/>' + txt(524, 130, '🧱 문 없음 — 우리 쪽 창구 없음', 11, ctr + ' fill="var(--text)"');
+      // 창구: 폰 ↔ WebView, WebView ↔ 화면 건물, WebView ← main 건물(버튼)
+      const door = (x, y1, y2, label) => '<rect x="' + (x - 10) + '" y="' + y1 + '" width="20" height="' + (y2 - y1) + '" rx="4" fill="var(--gate)" stroke="var(--obj-line)"/>' + txt(x, y1 - 5, label, 12, ctr);
+      s += door(162, 170, 280, '🚪') + door(366, 170, 280, '🚪') + door(366, 72, 104, '🔘');
+      s += txt(366, 318, '🚪 웹 표준 메뉴', 12, ctr + ' font-weight="700" fill="var(--text)"') + txt(162, 318, '🚪 안드로이드', 11, ctr + ' fill="var(--muted)"');
+    }
     // 화살표
-    S.arrows.forEach((a, i) => {
-      s += '<path d="' + a[0] + '" fill="none" stroke="var(--flow)" stroke-width="2.5"' + (a[1] === null ? ' stroke-dasharray="5 4"' : '') + ' marker-end="url(#arrow)"/>';
-      if (a[3]) s += '<rect x="' + (a[1] - 30) + '" y="' + (a[2] - 13) + '" width="60" height="17" rx="4" fill="var(--card)"/>' + txt(a[1], a[2], a[3], 11, ctr + ' fill="var(--flow)" font-weight="700"');
-    });
-    const first = S.arrows[0][0].match(/M(\d+) (\d+)/);
-    const bx = +first[1], by = +first[2];
-    s += badge(bx >= 460 && bx <= 470 ? 456 : bx >= 660 ? 670 : bx + 13, by - 14, S.n);
+    const A = (d, col, dash) => '<path d="' + d + '" fill="none" stroke="' + (col || 'var(--flow)') + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="6 4"' : '') + ' marker-end="url(#arrow)"/>';
+    if (step === 2) s += A('M398 ' + mid('main') + ' H346');
+    if (step === 3) s += A('M140 ' + mid('touch') + ' H182', 'var(--back)', 1) + A('M344 ' + mid('input') + ' H396', 'var(--back)', 1);
+    if (step === 4) s += A('M512 ' + mid('ui') + ' H544');
+    if (step === 5) s += A('M398 ' + mid('render') + ' H346') + A('M184 ' + mid('draw') + ' H142');
+    if (step === 6) s += A('M344 ' + (mid('draw') - 4) + ' H366 V' + (mid('ui') + 4) + ' H396', 'var(--back)', 1);
+    if (step === 7) s += A('M398 ' + mid('ukeep') + ' H346') + A('M184 ' + mid('keep') + ' H142');
 
     $('sceneA').innerHTML = '<g data-step="' + step + '">' + s + '</g>';
     STEPS.forEach((x, i) => $('st' + i).setAttribute('aria-pressed', i === step));
@@ -250,7 +211,7 @@
   });
   $('play').addEventListener('click', () => {
     stopA(); step = 0; drawA();
-    timer = setInterval(() => { if (step >= STEPS.length - 1) return stopA(); step++; drawA(); }, 2200);
+    timer = setInterval(() => { if (step >= STEPS.length - 1) return stopA(); step++; drawA(); }, 3000);
   });
   drawA();
 
@@ -294,7 +255,7 @@
       wire: ['손가락 쪽지', '매 화면 펌프'], wireF: ['ui'],
       rule: ['던지기 · 미끄러지기', '부딪히기 · 깨지기'], ruleF: ['core'],
       gear: ['빙판 · 효과 · 캐릭터', '움직임 · 그림자'], gearF: ['rink', 'vfx', 'art', 'anim', 'sprites'],
-      say: '위 그림의 ①~④가 이 부서예요. <b>배선</b> ui.js가 손가락을 받고, <b>지침서</b> core.js가 어디로 갈지 정하고, <b>그리기 장비</b> 다섯이 빙판 · 금 · 튀는 효과 · 캐릭터를 그려 창구에 넘겨요.' },
+      say: '위 그림의 ④ 알림 ~ ⑦ 반복이 이 부서예요. <b>배선</b> ui.js가 손가락을 받고, <b>지침서</b> core.js가 어디로 갈지 정하고, <b>그리기 장비</b> 다섯이 빙판 · 금 · 튀는 효과 · 캐릭터를 그려 창구에 넘겨요.' },
     { id: 'score', name: '🏆 점수 · 승패',
       wire: ['ui.js가', '결과 창 띄움'], wireF: ['ui'],
       rule: ['점수 세기', '목표 · 이겼나'], ruleF: ['core'],
@@ -304,7 +265,7 @@
       wire: ['저장소 스위치', '(MainActivity)'], wireF: ['mainact'],
       rule: ['없음', ''], ruleF: [],
       gear: ['보관함에', '담기 · 꺼내기'], gearF: ['store', 'ui'],
-      say: '위 그림의 ⑤가 이 부서예요. main 건물이 켤 때 올려 둔 "저장소 스위치" 덕분에, ui.js가 WebView가 빌려준 <b>보관함</b>(<code>brulee-progress-v1</code>)에 진행을 담고 꺼내요.' }
+      say: '위 그림의 ⑧ 담기가 이 부서예요. main 건물이 켤 때 올려 둔 "저장소 스위치" 덕분에, ui.js가 WebView가 빌려준 <b>보관함</b>(<code>brulee-progress-v1</code>)에 진행을 담고 꺼내요.' }
   ];
   let cur = 'throw';
   const COL = { wire: 'var(--wire)', rule: 'var(--rule)', gear: 'var(--gear)' };
@@ -364,6 +325,7 @@
     $('deptBtns').appendChild(b);
   });
   drawB();
+
 </script>
 </body>
 </html>
