@@ -53,14 +53,28 @@
     .fig-hint { display: block; font-size: 13px; color: var(--muted); text-align: center; margin: 4px 0 0; }
     .cards2 { grid-template-columns: 1fr; }
   }
+
+  .trail { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; margin: 0 0 14px; }
+  .trail a, .trail span.cur { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; background: var(--card); color: var(--text); }
+  .trail span.cur { border: 2px solid var(--accent); background: var(--chip-on); font-weight: 600; }
+  .trail i { color: var(--muted); font-style: normal; }
+  .rel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 18px; }
+  .rel div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 14px; }
+  .rel small { display: block; color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 600px) { .rel { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
 <main>
-  <p class="note"><a href="index.html">← 앱 구조 목록</a> · 앞: <a href="big-picture.html">크게 크게 배우기</a> · <a href="webview-app.html">겨울 컬링으로 보기</a></p>
+  <nav class="trail" aria-label="세 장 순서"><a href="index.html">← 앱 구조 목록</a><i>│</i><a href="big-picture.html">① 뼈대 — 벽과 창구</a><i>→</i><a href="webview-app.html">② 실행할 때 — 겨울 컬링</a><i>→</i><span class="cur" aria-current="page">③ 낼 때 — 스토어</span></nav>
   <h1>스토어에 올리기까지 — 도장 찍은 상자를 스토어 창구로</h1>
-  <p class="lead">지금 겨울 컬링은 <b>내 폰에만</b> 들어가 있어요. 남의 폰까지 가려면 사이에 <b>스토어 회사</b>가 하나 더 끼고, 그 회사 <b>🚪 창구</b>로만 넘길 수 있어요.
+  <p class="lead"><a href="webview-app.html">② 실행할 때</a>와 <b>같은 한 줄</b>인데, 가운데 회사가 <b>구글 · 애플</b>로 바뀌고 관계가 달라져요. 지금 겨울 컬링은 <b>내 폰에만</b> 들어가 있어요. 남의 폰까지 가려면 사이에 <b>스토어 회사</b>가 하나 더 끼고, 그 회사 <b>🚪 창구</b>로만 넘길 수 있어요.
     벽 · 창구 그림 그대로, ①부터 눌러 보세요. 위에서 구글 / 애플을 바꿔 볼 수 있어요.</p>
+
+  <div class="rel" aria-label="이 장의 관계">
+    <div><small>가운데 회사</small><b>구글 · 애플</b></div><div><small>창구로 지나가는 것</small><b>📦 상자 + 📄 서류</b></div>
+    <div><small>언제</small><b>버전 낼 때 한 번</b></div><div><small>판단은</small><b>그쪽 🔍 심사 룰</b></div>
+  </div>
 
   <div class="card">
     <div class="fig">
