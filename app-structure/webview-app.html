@@ -58,7 +58,7 @@
   <p class="note"><a href="index.html">← 앱 구조 목록</a> · 큰 그림 먼저: <a href="big-picture.html">02 크게 크게 배우기</a></p>
   <h1>겨울 컬링 — 세 자리와 창구, 그리고 부서 방</h1>
   <p class="lead">우리 게임은 <b>판단과 그림 순서만</b> 가지고 있어요. 진짜 기계(GPU · 터치 · 저장 공간)를 움직이는 건 <b>다른 회사인 WebView</b>이고,
-    둘은 <b>🪟 창구로만</b> 만나요. 아래 ⓪~⑤를 눌러 한 번 던질 때의 흐름을 따라가 보세요.</p>
+    둘은 <b>🚪 창구로만</b> 만나요. 아래 ⓪~⑤를 눌러 한 번 던질 때의 흐름을 따라가 보세요.</p>
 
   <div class="card">
     <div class="fig">
@@ -82,12 +82,13 @@
   <h2>0. 이 페이지에서 쓰는 말</h2>
   <div class="words">
     <b>🏭 다른 회사</b><span>우리가 만들지도, 고치지도 못하는 곳. 안에 자기 부서 · 장비 · 배선 · 룰이 있지만 우리는 몰라도 돼요.</span>
-    <b>🚪 부서 방</b><span><b>기능</b> 하나. "스톤 던지기", "진행 저장"처럼 게임이 하는 일 하나예요.</span>
-    <b class="w">🔌 배선</b><span>켤 때 센서를 등록하고, 장비끼리 <b>잇는</b> 것.</span>
+    <b>🏠 부서 방</b><span><b>기능</b> 하나. "스톤 던지기", "진행 저장"처럼 게임이 하는 일 하나예요.</span>
+    <b class="w">🔌 배선</b><span>켤 때 소켓에 쪽지를 꽂아 두고, 장비끼리 <b>잇는</b> 것.</span>
     <b class="r">📘 지침서</b><span><b>판단 규칙</b>. "이만큼 끌면 어디까지 가나"처럼 그림 없이 답만 내요.</span>
     <b class="q">⚙️ 장비</b><span>실제로 <b>일하는 도구</b>. 그리기 · 울리기 · 담기.</span>
-    <b>🪟 창구</b><span><b>복도에 놓인 장비</b>. 받은 걸 넘겨주기만 하고, 판단(룰)은 없어요.</span>
-    <b>🔘 버튼판</b><span>장비에 달린 버튼 · 스위치. 따로 있는 장비가 아니에요.</span>
+    <b>🚪 창구</b><span><b>복도에 놓인 장비</b>. 받은 걸 넘겨주기만 하고, 판단(룰)은 없어요.</span>
+    <b>🔘 버튼</b><span>장비에 달린 조작부 — 누르면 <b>지금</b> 해요(<code>loadUrl</code>, 스위치 켜기). 따로 있는 장비가 아니에요.</span>
+    <b>🔌 소켓 · 쪽지</b><span>장비에 달린 소켓에 쪽지(콜백)를 꽂아 두면, 일이 생겼을 때 <b>나중에</b> 그쪽이 불러 줘요. 터치 알림이 이 모양이에요(<code>addEventListener</code>).</span>
   </div>
 
   <h2>1. 자리 세 곳</h2>
@@ -99,9 +100,9 @@
 
   <h2>2. 사이를 잇는 창구</h2>
   <ul class="list">
-    <li><b>🪟 WebView 창구</b> — 웹 표준 메뉴(캔버스 · 소리 · 터치 알림 · 보관함). 화면 건물은 <b>여기에만</b> 부탁해요.</li>
-    <li><b>🔘 버튼판</b> — main 건물이 WebView 장비를 다루는 버튼 · 스위치(<code>loadUrl</code>, 자바스크립트 켜기, 저장소 켜기).</li>
-    <li><b>🪟 우리 쪽 창구</b>(<code>addJavascriptInterface</code>) — 화면 건물이 진동 · 파일처럼 메뉴에 없는 걸 main 건물에 부탁하는 길. <b>이 게임에는 없어요.</b></li>
+    <li><b>🚪 WebView 창구</b> — 웹 표준 메뉴(캔버스 · 소리 · 터치 알림 · 보관함). 화면 건물은 <b>여기에만</b> 부탁해요.</li>
+    <li><b>🔘 버튼</b> — main 건물이 WebView 장비를 다루는 버튼 · 스위치(<code>loadUrl</code>, 자바스크립트 켜기, 저장소 켜기).</li>
+    <li><b>🚪 우리 쪽 창구</b>(<code>addJavascriptInterface</code>) — 화면 건물이 진동 · 파일처럼 메뉴에 없는 걸 main 건물에 부탁하는 길. <b>이 게임에는 없어요.</b></li>
   </ul>
   <p>창구는 모두 넘겨주기만 해요. 판단은 양쪽 끝에서 해요 — 우리 쪽은 <code>core.js</code>, 그쪽은 WebView 안의 룰.</p>
 
@@ -125,12 +126,12 @@
 
   <h2>4. 한 번 던질 때의 흐름</h2>
   <ol class="list" start="0">
-    <li><b>켜기</b> — main 건물이 <b>버튼판</b>으로 WebView를 붙이고 <code>index.html</code>을 열어요. WebView 글 읽기 부서가 화면 건물을 세워요.</li>
-    <li><b>알림</b> — 손가락 터치 → WebView 입력 부서 → 🪟 창구 → <code>ui.js</code> 센서("pointerdown 왔어").</li>
+    <li><b>켜기</b> — main 건물이 <b>버튼</b>으로 WebView를 붙이고 <code>index.html</code>을 열어요. WebView 글 읽기 부서가 화면 건물을 세워요.</li>
+    <li><b>알림</b> — 손가락 터치 → WebView 입력 부서 → 🚪 창구 → <code>ui.js</code>가 꽂아 둔 쪽지("pointerdown 왔어").</li>
     <li><b>판단</b> — <code>ui.js</code>가 지침서 <code>core.js</code>에 "이만큼 끌면 어디로?"를 물어요(<code>predict</code> · <code>launch</code> · <code>step</code>).</li>
-    <li><b>부탁</b> — <code>render/</code> 장비가 "캔버스에 그려" → 🪟 창구 → WebView 그리기 부서 → GPU.</li>
-    <li><b>반복</b> — WebView 화면 시계가 "지금 그려" → 🪟 창구 → <code>ui.js</code> 펌프 → ②③을 다시.</li>
-    <li><b>담기</b> — <code>ui.js</code>가 "진행 담아" → 🪟 창구 → WebView 보관 부서 → 저장 공간.</li>
+    <li><b>부탁</b> — <code>render/</code> 장비가 "캔버스에 그려" → 🚪 창구 → WebView 그리기 부서 → GPU.</li>
+    <li><b>반복</b> — WebView 화면 시계가 "지금 그려" → 🚪 창구 → <code>ui.js</code> 펌프 → ②③을 다시.</li>
+    <li><b>담기</b> — <code>ui.js</code>가 "진행 담아" → 🚪 창구 → WebView 보관 부서 → 저장 공간.</li>
   </ol>
 
   <h2>5. 일렉트론과 다른 점</h2>
@@ -145,7 +146,7 @@
   <p class="one">한 줄로: 우리 회사는 판단(core.js)과 그림 순서(render)만 가지고 있고, 진짜 기계는 다른 회사인 WebView가 움직이며, 둘은 창구로만 만난다.</p>
 
   <div class="check"><b>확인할 것</b> —
-    APK에서 직접 본 것: <code>MainActivity</code> · <code>WebView</code> · <code>loadUrl("file:///android_asset/www/index.html")</code> · 자바스크립트/저장소 스위치, <code>ui.js</code>가 부르는 <code>Core.predict · launch · step · scores</code>, <code>Rink.drawIce</code>, <code>Vfx.drawAim</code>, <code>Fireworks.create</code>, <code>localStorage.setItem</code>(보관함 이름 <code>brulee-progress-v1</code>), 센서 <code>pointerdown · pointermove · pointerup · click · keydown</code>.
+    APK에서 직접 본 것: <code>MainActivity</code> · <code>WebView</code> · <code>loadUrl("file:///android_asset/www/index.html")</code> · 자바스크립트/저장소 스위치, <code>ui.js</code>가 부르는 <code>Core.predict · launch · step · scores</code>, <code>Rink.drawIce</code>, <code>Vfx.drawAim</code>, <code>Fireworks.create</code>, <code>localStorage.setItem</code>(보관함 이름 <code>brulee-progress-v1</code>), 쪽지를 꽂는 소켓 <code>pointerdown · pointermove · pointerup · click · keydown</code>.
     <code>addJavascriptInterface</code>는 찾지 못해 "우리 쪽 창구 없음"으로 적었어요.
     WebView 회사 안의 부서(글 읽기 · 입력 · JS 실행 · 그리기 · 소리 · 보관)는 크롬 엔진의 일반 구조를 쉽게 부른 것이고, 이 앱에서 확인한 것은 아니에요.
     "1초 60번"은 보통 화면 기준이고, 120Hz 폰에서는 더 자주 불러요. 캔버스 그림은 보통 GPU로 그리지만 기기 · 상황에 따라 CPU로 그리기도 해요.
@@ -176,7 +177,7 @@
     sound: { x: 180, r: 4, w: 186, t: '소리 부서' },
     keep:  { x: 180, r: 5, w: 186, t: '보관 부서' },
     main:  { x: 470, r: 0, w: 190, t: 'MainActivity (배선만)' },
-    ui:    { x: 470, r: 1, w: 190, t: '🔌 ui.js 센서 · 펌프', c: 'var(--wire)' },
+    ui:    { x: 470, r: 1, w: 190, t: '🔌 ui.js 쪽지 · 펌프', c: 'var(--wire)' },
     core:  { x: 470, r: 2, w: 190, t: '📘 core.js 판단', c: 'var(--rule)' },
     render:{ x: 470, r: 3, w: 190, t: '⚙️ render/ 그리기 순서', c: 'var(--gear)' },
     usnd:  { x: 470, r: 4, w: 190, t: '⚙️ 소리 (ui.js 안)', c: 'var(--gear)' },
@@ -185,23 +186,23 @@
   const mid = (k) => ROW[NA[k].r] + 14;
   const STEPS = [
     { n: '⓪', name: '⓪ 켜기', on: ['main', 'read'], www: true,
-      arrows: [['M470 ' + mid('main') + ' H368', 412, mid('main') - 8, '🔘 버튼판'], ['M366 88 C 410 100, 440 112, 470 124', null]],
-      say: '⓪ 아이콘을 누르면 <b>main 건물</b>이 🔘 <b>버튼판</b>으로 WebView를 화면에 붙이고 스위치(자바스크립트 · 저장소)를 올린 뒤 <code>index.html</code>을 열어요. WebView <b>글 읽기 부서</b>가 그걸 읽어 <b>화면 건물</b>을 세워요.' },
+      arrows: [['M470 ' + mid('main') + ' H368', 412, mid('main') - 8, '🔘 버튼'], ['M366 88 C 410 100, 440 112, 470 124', null]],
+      say: '⓪ 아이콘을 누르면 <b>main 건물</b>이 🔘 <b>버튼</b>으로 WebView를 화면에 붙이고 스위치(자바스크립트 · 저장소)를 올린 뒤 <code>index.html</code>을 열어요. WebView <b>글 읽기 부서</b>가 그걸 읽어 <b>화면 건물</b>을 세워요.' },
     { n: '①', name: '① 알림', on: ['touch', 'input', 'ui'], gate: true,
       arrows: [['M118 ' + mid('touch') + ' H178'], ['M366 ' + mid('input') + ' H468']],
-      say: '① 손가락이 닿으면 폰의 <b>터치 화면</b> → WebView <b>입력 부서</b> → 🪟 <b>창구</b> → 우리 <b>ui.js 센서</b>로 "pointerdown 왔어"가 와요. 센서는 켤 때 ui.js 배선이 창구에 등록해 둔 거예요.' },
+      say: '① 손가락이 닿으면 폰의 <b>터치 화면</b> → WebView <b>입력 부서</b> → 🚪 <b>창구</b> → 우리 <b>ui.js가 꽂아 둔 쪽지</b>로 "pointerdown 왔어"가 와요. 그 쪽지는 켤 때 ui.js 배선이 창구 소켓에 꽂아 둔 거예요(<code>addEventListener</code>).' },
     { n: '②', name: '② 판단', on: ['ui', 'core'],
       arrows: [['M660 ' + mid('ui') + ' C 680 ' + mid('ui') + ', 680 ' + mid('core') + ', 662 ' + mid('core')]],
       say: '② <b>ui.js</b>가 <b>지침서 core.js</b>에 "이만큼 끌면 어디로 가?"를 물어요. 조준선은 <code>predict</code>, 놓으면 <code>launch</code>, 한 칸씩 움직이기는 <code>step</code>. 이 단계는 <b>우리 회사 안에서만</b> 일어나요 — 창구를 안 거쳐요.' },
     { n: '③', name: '③ 부탁', on: ['render', 'draw', 'gpu'], gate: true,
       arrows: [['M470 ' + mid('render') + ' H368'], ['M180 ' + mid('draw') + ' H120']],
-      say: '③ 우리 <b>render/ 장비</b>가 "캔버스에 빙판 · 스톤 그려"라고 하면 🪟 <b>창구</b> → WebView <b>그리기 부서</b>가 GPU 말로 바꿔 → 폰 <b>GPU</b>가 실제로 그려요. 우리는 GPU를 직접 만지지 않아요.' },
+      say: '③ 우리 <b>render/ 장비</b>가 "캔버스에 빙판 · 스톤 그려"라고 하면 🚪 <b>창구</b> → WebView <b>그리기 부서</b>가 GPU 말로 바꿔 → 폰 <b>GPU</b>가 실제로 그려요. 우리는 GPU를 직접 만지지 않아요.' },
     { n: '④', name: '④ 반복', on: ['draw', 'ui'], gate: true,
       arrows: [['M366 ' + (mid('draw') - 6) + ' H418 V' + (mid('ui') + 6) + ' H468']],
-      say: '④ WebView <b>화면 시계</b>가 화면을 새로 그릴 때마다(보통 1초 60번) 🪟 <b>창구</b>로 "지금 그려"를 보내요. 그걸 받는 게 우리 <b>ui.js 펌프</b>(<code>requestAnimationFrame</code>)이고, 받을 때마다 ②판단 → ③부탁을 다시 해요.' },
+      say: '④ WebView <b>화면 시계</b>가 화면을 새로 그릴 때마다(보통 1초 60번) 🚪 <b>창구</b>로 "지금 그려"를 보내요. 그걸 받는 게 우리 <b>ui.js 펌프</b>(<code>requestAnimationFrame</code>)이고, 받을 때마다 ②판단 → ③부탁을 다시 해요.' },
     { n: '⑤', name: '⑤ 담기', on: ['ukeep', 'keep', 'disk'], gate: true,
       arrows: [['M470 ' + mid('ukeep') + ' H368'], ['M180 ' + mid('keep') + ' H120']],
-      say: '⑤ 판이 끝나면 <b>ui.js</b>가 "진행 담아"(<code>localStorage.setItem</code>) → 🪟 <b>창구</b> → WebView <b>보관 부서</b> → 폰 <b>저장 공간</b>에 담겨요. ⓪에서 main 건물이 올린 "저장소 스위치"가 꺼져 있으면 이 길이 막혀요.' }
+      say: '⑤ 판이 끝나면 <b>ui.js</b>가 "진행 담아"(<code>localStorage.setItem</code>) → 🚪 <b>창구</b> → WebView <b>보관 부서</b> → 폰 <b>저장 공간</b>에 담겨요. ⓪에서 main 건물이 올린 "저장소 스위치"가 꺼져 있으면 이 길이 막혀요.' }
   ];
   let step = 1, timer = null;
 
@@ -219,7 +220,7 @@
     s += txt(565, 136, '🏢 화면 건물 (assets/www)', 13, ctr + ' font-weight="700" fill="var(--text)"');
     // 창구 (복도 장비)
     s += '<rect x="392" y="140" width="52" height="216" rx="8" fill="var(--gate)" stroke="' + (S.gate ? 'var(--flow)' : 'var(--obj-line)') + '" stroke-width="' + (S.gate ? 2.5 : 1) + '"/>';
-    s += txt(418, 132, '🪟 창구', 12, ctr + ' font-weight="700" fill="var(--text)"');
+    s += txt(418, 132, '🚪 창구', 12, ctr + ' font-weight="700" fill="var(--text)"');
     s += txt(418, 380, '웹 표준 메뉴', 11, ctr + ' fill="var(--muted)"') + txt(565, 380, 'APK 상자(9MB)에 엔진은 없음', 11, ctr + ' fill="var(--muted)"');
     // 칸
     Object.entries(NA).forEach(([k, c]) => {
@@ -283,14 +284,14 @@
       wire: ['ui.js가', 'PLAY 버튼 등록'], wireF: ['ui'],
       rule: ['없음', ''], ruleF: [],
       gear: ['춤 그리기 · 색표', '소리(ui.js 안)'], gearF: ['intro', 'theme', 'ui'],
-      say: '<b>배선</b> ui.js가 PLAY 버튼에 센서를 달아요. 그 전까지는 <b>그리기 장비</b> intro.js가 캐릭터 춤을, theme.js가 색을 맡고, <b>울리기 장비</b>(소리)는 ui.js 안에 있어요. 판단할 게 없어서 지침서는 안 써요.' },
+      say: '<b>배선</b> ui.js가 PLAY 버튼 소켓에 쪽지를 꽂아요. 그 전까지는 <b>그리기 장비</b> intro.js가 캐릭터 춤을, theme.js가 색을 맡고, <b>울리기 장비</b>(소리)는 ui.js 안에 있어요. 판단할 게 없어서 지침서는 안 써요.' },
     { id: 'stage', name: '🗺️ 판 준비',
       wire: ['ui.js가', '☰ 판 목록 버튼'], wireF: ['ui'],
       rule: ['설계도 · 0판 뽑기', '경기장 길이 · 맞추기'], ruleF: ['levels', 'random', 'arena', 'core'],
       gear: ['빙판 다시 깔기', ''], gearF: ['rink'],
       say: '판을 고르면 <b>지침서</b>가 줄줄이 답해요. levels.js(100판 설계도) → random-stage.js(0판이면 새로 뽑기) → arena.js(화면에 맞는 경기장 길이) → core.js(설계도를 그 길이에 맞추기). 그다음 <b>그리기 장비</b> rink.js가 빙판을 새로 깔아요.' },
     { id: 'throw', name: '🥌 스톤 던지기',
-      wire: ['손가락 센서', '매 화면 펌프'], wireF: ['ui'],
+      wire: ['손가락 쪽지', '매 화면 펌프'], wireF: ['ui'],
       rule: ['던지기 · 미끄러지기', '부딪히기 · 깨지기'], ruleF: ['core'],
       gear: ['빙판 · 효과 · 캐릭터', '움직임 · 그림자'], gearF: ['rink', 'vfx', 'art', 'anim', 'sprites'],
       say: '위 그림의 ①~④가 이 부서예요. <b>배선</b> ui.js가 손가락을 받고, <b>지침서</b> core.js가 어디로 갈지 정하고, <b>그리기 장비</b> 다섯이 빙판 · 금 · 튀는 효과 · 캐릭터를 그려 창구에 넘겨요.' },
@@ -314,7 +315,7 @@
     [['wire', d.wireF], ['rule', d.ruleF], ['gear', d.gearF]].forEach(([k, fs]) => fs.forEach((f) => { (used[f] = used[f] || []).push(k); }));
     let s = '';
     s += '<rect x="96" y="8" width="488" height="112" rx="12" fill="var(--room)" stroke="var(--obj-line)" stroke-width="1.5"/>';
-    s += txt(340, 30, '🚪 ' + d.name.slice(d.name.indexOf(' ') + 1) + ' 부서', 15, ctr + ' font-weight="700" fill="var(--text)"');
+    s += txt(340, 30, '🏠 ' + d.name.slice(d.name.indexOf(' ') + 1) + ' 부서', 15, ctr + ' font-weight="700" fill="var(--text)"');
     const SLOT = [['wire', '🔌 배선', d.wire, d.wireF], ['rule', '📘 지침서', d.rule, d.ruleF], ['gear', '⚙️ 장비', d.gear, d.gearF]];
     SLOT.forEach(([k, head, lines, fs], i) => {
       const x = 108 + i * 156, empty = !fs.length;

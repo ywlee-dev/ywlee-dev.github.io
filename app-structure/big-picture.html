@@ -60,7 +60,7 @@
 <main>
   <p class="note"><a href="index.html">← 앱 구조 목록</a> · 예시로 자세히 보기: <a href="webview-app.html">01 세 자리와 창구 (겨울 컬링)</a></p>
   <h1>크게 크게 배우기 — 모든 프로그램은 세 자리와 창구</h1>
-  <p class="lead">프로그램마다 말은 달라도 뼈대는 같아요. <b>진짜 기계</b>, 그걸 움직이는 <b>다른 회사</b>, 그리고 <b>우리 회사</b>. 셋은 <b>🪟 창구</b>로만 만나요.
+  <p class="lead">프로그램마다 말은 달라도 뼈대는 같아요. <b>진짜 기계</b>, 그걸 움직이는 <b>다른 회사</b>, 그리고 <b>우리 회사</b>. 셋은 <b>🚪 창구</b>로만 만나요.
     아래에서 프로그램을 바꿔 보고, <b>"코드에서 보면"</b>을 눌러 그동안 왜 어려웠는지도 보세요.</p>
 
   <div class="card">
@@ -86,7 +86,7 @@
   </div>
   <p class="note">설명을 돕기 위한 단순한 그림이다. 각 프로그램의 이름은 흔한 구조를 예로 든 것이다.</p>
 
-  <p class="big">프로그램 = 우리 회사(판단 + 순서) + 다른 회사(진짜 일) + 🪟 창구(둘이 만나는 곳)</p>
+  <p class="big">프로그램 = 우리 회사(판단 + 순서) + 다른 회사(진짜 일) + 🚪 창구(둘이 만나는 곳)</p>
 
   <h2>1. 세 자리</h2>
   <div class="cards3">
@@ -94,7 +94,7 @@
     <div><b>🏭 다른 회사</b>기계를 대신 움직여 주는 엔진. 브라우저, OS, 게임 엔진, 서버, DB. 우리가 만들지도 고치지도 않아요.</div>
     <div><b>🏢 우리 회사</b>우리가 쓰는 코드. <span class="w">🔌 배선</span>(순서 · 잇기), <span class="r">📘 지침서</span>(판단), <span class="q">⚙️ 장비</span>(부탁할 일 정리)가 전부예요.</div>
   </div>
-  <p>그리고 사이에 <b>🪟 창구</b>. 받은 걸 넘겨주기만 하는 복도 장비예요. 우리는 창구에 <b>부탁</b>하고, 창구에서 <b>알림</b>을 받아요.</p>
+  <p>그리고 사이에 <b>🚪 창구</b>. 받은 걸 넘겨주기만 하는 복도 장비예요. 우리는 창구에 <b>부탁</b>하고, 창구에서 <b>알림</b>을 받아요.</p>
 
   <h2>2. 그동안 왜 어려웠나</h2>
   <ol class="list">
@@ -109,7 +109,7 @@
     <tr><td>API</td><td>다른 회사가 내건 <b>창구 메뉴판</b></td></tr>
     <tr><td>SDK · 라이브러리</td><td>창구 메뉴판 + 쓰기 쉽게 만든 <b>장비 꾸러미</b></td></tr>
     <tr><td>브리지 · IPC · preload</td><td><b>건물과 건물 사이</b> 창구 (main ↔ 화면)</td></tr>
-    <tr><td>이벤트 · 콜백 · 리스너</td><td>창구에 걸어 둔 <b>센서</b> — 일이 생기면 그쪽이 알려 줌</td></tr>
+    <tr><td>이벤트 · 콜백 · 리스너</td><td>창구 <b>소켓에 꽂아 둔 쪽지</b> — 일이 생기면 그쪽이 불러 줌</td></tr>
     <tr><td>HTTP · 소켓</td><td><b>다른 건물에 있는 회사</b>(서버)로 가는 전화선 창구</td></tr>
     <tr><td>플러그인 · 드라이버</td><td>다른 회사가 <b>새 기계를 다룰 수 있게</b> 끼우는 부품</td></tr>
   </table>
@@ -195,7 +195,7 @@
     s += txt(80, 226, p.where, 12, ctr + ' fill="var(--muted)"' + (hide ? ' opacity="0.25"' : ''));
     // 창구
     s += '<rect x="364" y="60" width="62" height="200" rx="10" fill="var(--gate)" stroke="' + (hide ? 'var(--obj-line)' : 'var(--flow)') + '" stroke-width="' + (hide ? 1 : 2.5) + '"' + (hide ? ' stroke-dasharray="5 4"' : '') + '/>';
-    s += txt(395, 44, '🪟 창구', 14, ctr + ' font-weight="700" fill="var(--text)"');
+    s += txt(395, 44, '🚪 창구', 14, ctr + ' font-weight="700" fill="var(--text)"');
     // 우리 회사
     s += '<rect x="440" y="20" width="232" height="250" rx="12" fill="var(--www)" stroke="var(--obj-line)" stroke-width="1.5"/>';
     s += txt(556, 44, '🏢 우리 회사', 14, ctr + ' font-weight="700" fill="var(--text)"');
@@ -209,7 +209,7 @@
       s += '<path d="M450 216 H130" fill="none" stroke="var(--flow)" stroke-width="2.5" marker-end="url(#arrow)"/>';
       s += '<rect x="250" y="203" width="80" height="18" rx="4" fill="var(--card)"/>' + txt(290, 216, '부탁', 12, ctr + ' fill="var(--flow)" font-weight="700"');
       s += '<path d="M130 246 H450" fill="none" stroke="var(--rule)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>';
-      s += '<rect x="250" y="233" width="80" height="18" rx="4" fill="var(--card)"/>' + txt(290, 246, '알림 (센서)', 12, ctr + ' fill="var(--rule)" font-weight="700"');
+      s += '<rect x="250" y="233" width="80" height="18" rx="4" fill="var(--card)"/>' + txt(290, 246, '알림 (쪽지)', 12, ctr + ' fill="var(--rule)" font-weight="700"');
       s += txt(340, 300, '창구 이름: ' + p.gate, 15, ctr + ' font-weight="700" fill="var(--text)"');
       s += txt(340, 324, '자리는 그대로, 이름만 바뀜', 12, ctr + ' fill="var(--muted)"');
     } else {
