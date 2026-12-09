@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>크게 크게 배우기 — 모든 프로그램은 세 자리와 창구</title>
+<title>크게 크게 배우기 — 벽과 창구로 보는 모든 프로그램</title>
 <style>
   :root {
     --bg: #fafaf8; --card: #ffffff; --text: #1f1f1d; --muted: #6b6a65; --line: #d8d6ce;
-    --link: #185FA5; --en: #185FA5; --accent: #D85A30; --accent2: #BA7517; --ok: #1D9E75;
-    --obj-line: #5f5e5a; --floor: #f1efe8; --chip-on: #fbe9e2;
-    --wire: #D85A30; --rule: #2f6fb8; --gear: #1D9E75; --flow: #c0392b;
-    --www: #e6f1ea; --phone: #ececec; --vendor: #e6e8f6; --gate: #fff3c4; --hide: #d9d8d3;
+    --link: #185FA5; --accent: #D85A30; --accent2: #BA7517; --ok: #1D9E75;
+    --obj-line: #5f5e5a; --chip-on: #fbe9e2; --wall: #4a4842;
+    --wire: #D85A30; --rule: #2f6fb8; --gear: #1D9E75; --flow: #c0392b; --back: #2f6fb8;
+    --ours: #e6f1ea; --mach: #ececec; --vendor: #e6e8f6; --deep: #eeeaf6; --gate: #ffd84d; --hide: #dcdbd6;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #1c1c1a; --card: #262624; --text: #ecebe6; --muted: #a8a69e; --line: #44443f;
-      --link: #85B7EB; --en: #9cc6f0; --obj-line: #b4b2a9; --floor: #302f2b; --chip-on: #4a2c22;
-      --wire: #f08a62; --rule: #7fb0ea; --gear: #4fcaa0; --flow: #ff7a66;
-      --www: #26392e; --phone: #333331; --vendor: #2f3350; --gate: #4a4120; --hide: #3a3a37; }
+      --link: #85B7EB; --obj-line: #b4b2a9; --chip-on: #4a2c22; --wall: #c9c6bc;
+      --wire: #f08a62; --rule: #7fb0ea; --gear: #4fcaa0; --flow: #ff7a66; --back: #7fb0ea;
+      --ours: #26392e; --mach: #333331; --vendor: #2f3350; --deep: #3a3346; --gate: #b8921a; --hide: #3a3a37; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
@@ -30,20 +30,20 @@
   button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; }
   button:hover { border-color: var(--muted); }
   button[aria-pressed="true"] { border-color: var(--accent); background: var(--chip-on); font-weight: 600; }
-  .say { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; }
-  .big { font-size: 18px; font-weight: 600; text-align: center; border: 2px solid var(--ok); border-radius: 12px; padding: 12px 16px; background: var(--card); margin: 8px 0 0; }
+  #play { border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .say { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; min-height: 4.2em; }
+  .big { font-size: 18px; font-weight: 600; text-align: center; border: 2px solid var(--ok); border-radius: 12px; padding: 12px 16px; background: var(--card); margin: 20px 0 0; }
   .list { padding-left: 1.3em; } .list li { margin: 6px 0; }
   table { border-collapse: collapse; width: 100%; font-size: 15px; }
   th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
   th { color: var(--muted); font-weight: 500; }
-  .w { color: var(--wire); } .r { color: var(--rule); } .q { color: var(--gear); }
   svg text { font-family: inherit; }
   .note { font-size: 14px; color: var(--muted); }
-  .check { border: 1px dashed var(--accent2); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+  .check { border: 1px dashed var(--accent2); border-radius: 8px; padding: 10px 12px; font-size: 15px; margin-top: 24px; }
   .check b:first-child { color: var(--accent2); }
   .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .cards3 div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
-  .cards3 b { display: block; font-size: 16px; }
+  .cards3 b { display: block; font-size: 16px; margin-bottom: 2px; }
   a { color: var(--link); }
   code { font-size: 14px; overflow-wrap: anywhere; }
   .fig { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -58,16 +58,16 @@
 </head>
 <body>
 <main>
-  <p class="note"><a href="index.html">← 앱 구조 목록</a> · 예시로 자세히 보기: <a href="webview-app.html">01 세 자리와 창구 (겨울 컬링)</a></p>
-  <h1>크게 크게 배우기 — 모든 프로그램은 세 자리와 창구</h1>
-  <p class="lead">프로그램마다 말은 달라도 뼈대는 같아요. <b>진짜 기계</b>, 그걸 움직이는 <b>다른 회사</b>, 그리고 <b>우리 회사</b>. 셋은 <b>🚪 창구</b>로만 만나요.
-    아래에서 프로그램을 바꿔 보고, <b>"코드에서 보면"</b>을 눌러 그동안 왜 어려웠는지도 보세요.</p>
+  <p class="note"><a href="index.html">← 앱 구조 목록</a> · 예시로 자세히 보기: <a href="webview-app.html">겨울 컬링 (WebView) ⓪~⑤ 흐름</a></p>
+  <h1>크게 크게 배우기 — 벽과 창구로 보는 모든 프로그램</h1>
+  <p class="lead">어떤 프로그램이든 뼈대는 같아요. <b>우리 회사</b>와 <b>진짜 기계</b> 사이에 <b>다른 회사</b>가 있고, 그 사이사이에 <b>벽</b>이, 벽마다 <b>🚪 창구</b>가 하나씩 나 있어요.
+    <b>▶ 처음부터</b>를 누르거나 ①부터 하나씩 눌러 그림을 쌓아 보세요.</p>
 
   <div class="card">
     <div class="fig">
     <svg id="fig" width="100%" viewBox="0 0 680 360" role="img" aria-labelledby="t1 d1">
-      <title id="t1">진짜 기계, 다른 회사, 창구, 우리 회사</title>
-      <desc id="d1">왼쪽부터 진짜 기계, 다른 회사, 창구, 우리 회사가 놓여 있다. 프로그램을 바꾸면 각 자리의 이름만 바뀌고 자리는 그대로다. 코드에서 보면을 고르면 우리 회사의 한 줄만 보이고 나머지는 가려진다.</desc>
+      <title id="t1">우리 회사, 다른 회사, 진짜 기계와 그 사이의 벽과 창구</title>
+      <desc id="d1">오른쪽에 우리 회사, 왼쪽에 진짜 기계, 가운데에 다른 회사가 있다. 사이마다 벽이 있고 벽에는 창구가 하나씩 나 있다. 부탁은 창구를 지나 왼쪽으로 내려가고, 알림은 오른쪽으로 올라온다. 단계를 고르면 그림이 하나씩 쌓인다.</desc>
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -77,69 +77,51 @@
     </svg>
     </div>
     <p class="fig-hint">← 그림을 옆으로 밀어 보기 →</p>
+    <div class="buttons" id="stepBtns"><span class="cap">단계</span><button id="play">▶ 처음부터</button></div>
     <div class="buttons" id="progBtns"><span class="cap">프로그램</span></div>
-    <div class="buttons"><span class="cap">보는 법</span>
-      <button id="vMap" aria-pressed="true">🗺️ 배치도로 보면</button>
-      <button id="vCode" aria-pressed="false">🙈 코드에서 보면</button>
-    </div>
     <p class="say" id="say"></p>
   </div>
-  <p class="note">설명을 돕기 위한 단순한 그림이다. 각 프로그램의 이름은 흔한 구조를 예로 든 것이다.</p>
+  <p class="note">설명을 돕기 위한 단순한 그림이다. 회사 이름은 흔한 구조를 예로 든 것이다.</p>
 
-  <p class="big">프로그램 = 우리 회사(판단 + 순서) + 다른 회사(진짜 일) + 🚪 창구(둘이 만나는 곳)</p>
+  <p class="big">프로그램 = 우리 회사(판단 + 순서) ┃🚪┃ 다른 회사 ┃🚪┃ … ┃🚪┃ 진짜 기계</p>
 
-  <h2>1. 세 자리</h2>
+  <h2>1. 벽을 일부러 세우는 이유</h2>
   <div class="cards3">
-    <div><b>📱 진짜 기계</b>GPU, 화면, 터치, 디스크, 네트워크, 바깥 장비. 결국 일은 여기서 일어나요.</div>
-    <div><b>🏭 다른 회사</b>기계를 대신 움직여 주는 엔진. 브라우저, OS, 게임 엔진, 서버, DB. 우리가 만들지도 고치지도 않아요.</div>
-    <div><b>🏢 우리 회사</b>우리가 쓰는 코드. <span class="w">🔌 배선</span>(순서 · 잇기), <span class="r">📘 지침서</span>(판단), <span class="q">⚙️ 장비</span>(부탁할 일 정리)가 전부예요.</div>
+    <div><b>🙈 몰라도 돼요</b>우리는 WebView · OS 속을 몰라도 되고, 그쪽도 우리 게임 규칙을 몰라도 돼요.</div>
+    <div><b>🔧 따로 바꿔요</b>WebView가 업데이트돼도 창구 메뉴만 같으면 게임은 그대로. 우리가 규칙을 고쳐도 그쪽은 상관없어요.</div>
+    <div><b>🛡️ 지켜 줘요</b>웹 코드가 폰 파일 · 카메라를 마음대로 못 만지는 게 벽 덕분이에요. 창구가 없으면 아예 못 나가요.</div>
   </div>
-  <p>그리고 사이에 <b>🚪 창구</b>. 받은 걸 넘겨주기만 하는 복도 장비예요. 우리는 창구에 <b>부탁</b>하고, 창구에서 <b>알림</b>을 받아요.</p>
+  <p>그래서 <b>창구(복도 장비)에는 판단이 없어요.</b> 받은 걸 넘겨주기만 해요. 창구에 판단이 들어가면 양쪽을 다 알아야 해서 벽이 무너져요.</p>
 
-  <h2>2. 그동안 왜 어려웠나</h2>
-  <ol class="list">
-    <li><b>창구 이름이 다 달라요.</b> API, SDK, 브리지, IPC, 인터페이스, 플러그인, 이벤트 … 다른 개념처럼 들리지만 회사 그림으로는 모두 "창구"예요. (아래 3절)</li>
-    <li><b>안쪽부터 배웠어요.</b> 문법 · 함수 · 프레임워크 사용법은 <b>부서 방 안의 장비 사용법</b>이에요. 건물 배치도 없이 장비 설명서부터 외운 셈이에요.</li>
-    <li><b>코드에는 창구 너머가 안 보여요.</b> 위 그림에서 "🙈 코드에서 보면"을 누르면 보이는 게 딱 그거예요. <code>fetch(…)</code>도 <code>addEventListener(…)</code>도 그냥 함수 한 줄처럼 보여서, 그 뒤에 다른 회사와 진짜 기계가 있다는 걸 아무도 말해 주지 않아요.</li>
-  </ol>
-
-  <h2>3. 창구 이름 사전</h2>
+  <h2>2. 창구 이름 사전</h2>
+  <p>창구는 이름이 다 달라서 다른 개념처럼 들려요. 회사 그림으로 보면 전부 <b>벽에 난 약속된 구멍</b>이에요.</p>
   <table>
     <tr><th>들리는 이름</th><th>회사 그림으로</th></tr>
-    <tr><td>API</td><td>다른 회사가 내건 <b>창구 메뉴판</b></td></tr>
-    <tr><td>SDK · 라이브러리</td><td>창구 메뉴판 + 쓰기 쉽게 만든 <b>장비 꾸러미</b></td></tr>
-    <tr><td>브리지 · IPC · preload</td><td><b>건물과 건물 사이</b> 창구 (main ↔ 화면)</td></tr>
-    <tr><td>이벤트 · 콜백 · 리스너</td><td>창구 <b>소켓에 꽂아 둔 쪽지</b> — 일이 생기면 그쪽이 불러 줌</td></tr>
-    <tr><td>HTTP · 소켓</td><td><b>다른 건물에 있는 회사</b>(서버)로 가는 전화선 창구</td></tr>
-    <tr><td>플러그인 · 드라이버</td><td>다른 회사가 <b>새 기계를 다룰 수 있게</b> 끼우는 부품</td></tr>
+    <tr><td>API</td><td>다른 회사가 창구에 내건 <b>메뉴판</b></td></tr>
+    <tr><td>SDK · 라이브러리</td><td>메뉴판 + 쓰기 쉽게 만든 <b>장비 꾸러미</b></td></tr>
+    <tr><td>브리지 · IPC · preload</td><td>우리 회사 <b>건물과 건물 사이</b> 창구 (main ↔ 화면)</td></tr>
+    <tr><td>이벤트 · 콜백 · 리스너</td><td>창구 <b>소켓에 꽂아 둔 쪽지</b> — 일이 생기면 그쪽이 나중에 불러 줌</td></tr>
+    <tr><td>HTTP · 소켓 통신</td><td><b>멀리 있는 회사</b>(서버)로 가는 전화선 창구</td></tr>
+    <tr><td>드라이버 · 플러그인</td><td>OS가 <b>새 기계를 다룰 수 있게</b> 끼우는 맨 아래 회사</td></tr>
   </table>
 
-  <h2>4. 크게 크게 배우는 순서</h2>
-  <ol class="list">
-    <li><b>진짜 기계와 다른 회사부터 찾는다.</b> "이 프로그램은 누구한테 일을 시키지?" — 브라우저? OS? 서버? 게임 엔진?</li>
-    <li><b>창구를 찾는다.</b> 이름이 뭐든 "우리 → 그쪽"(부탁)과 "그쪽 → 우리"(알림) 두 방향을 찾아요.</li>
-    <li><b>우리 회사를 부서 방으로 나눈다.</b> 기능 하나 = 방 하나. 방마다 배선 · 지침서 · 장비.</li>
-    <li><b>그다음에, 필요한 방 하나만 안쪽으로 들어간다.</b> 문법 · 함수는 이때 그 방에서 쓰는 만큼만.</li>
-  </ol>
-  <p>겨울 컬링에 이 순서를 그대로 적용한 게 <a href="webview-app.html">01 세 자리와 창구</a>예요. ① 폰 · WebView → ② 웹 표준 메뉴 → ③ 부서 6개 → ④ 필요하면 <code>core.js</code> 안으로.</p>
-
-  <h2>5. 그래도 남는 어려움</h2>
-  <p>뼈대는 단순해도 <b>지침서 안쪽</b>은 어려울 수 있어요. 겨울 컬링의 <code>core.js</code>(튕기기 · 충돌 · 깨짐)만 4만 6천 자예요.
-    다만 그 어려움이 <b>어느 방 안의 일인지</b> 알고 들어가면 길을 잃지 않아요. 배치도는 어려움을 없애 주지 않고, <b>어려움이 있는 곳을 좁혀</b> 줘요.</p>
-
-  <h2>6. 몸으로 해 보기 — 세 질문 카드</h2>
-  <p>새 프로그램이나 새 코드를 볼 때, 종이에 칸 세 개를 그리고 이것부터 채워 보세요.</p>
+  <h2>3. 새 코드를 볼 때 — 세 질문부터</h2>
   <div class="cards3">
-    <div><b>① 누가 진짜 일을 하나?</b>진짜 기계와 다른 회사의 이름</div>
-    <div><b>② 어디서 만나나?</b>창구 이름 — 부탁 방향, 알림 방향</div>
-    <div><b>③ 우리는 뭘 가졌나?</b>부서 방 이름, 방마다 배선 · 지침서 · 장비</div>
+    <div><b>① 누가 진짜 일하나?</b>진짜 기계와 다른 회사의 이름</div>
+    <div><b>② 벽은 어디, 창구 이름은?</b>부탁 방향(버튼)과 알림 방향(쪽지)</div>
+    <div><b>③ 우리는 뭘 가졌나?</b>부서 방마다 🔌 배선 · 📘 지침서 · ⚙️ 장비</div>
   </div>
-  <p>세 칸이 채워지면 그 프로그램은 이미 반쯤 읽은 거예요.</p>
+  <p>세 칸이 채워지면 그 프로그램은 반쯤 읽은 거예요. 문법 · 함수는 그다음, <b>필요한 방 하나만</b> 안쪽으로 들어가서 그 방에서 쓰는 만큼만 보면 돼요.
+    겨울 컬링에 이 순서를 그대로 적용한 게 <a href="webview-app.html">예시 페이지</a>예요.</p>
+
+  <h2>4. 그래도 남는 어려움</h2>
+  <p>뼈대는 단순해도 <b>지침서 안쪽</b>은 어려울 수 있어요(겨울 컬링 <code>core.js</code>의 충돌 · 깨짐 계산만 4만 6천 자).
+    배치도는 어려움을 없애 주지 않지만, <b>어려움이 있는 방을 좁혀</b> 줘요.</p>
 
   <div class="check"><b>확인할 것</b> —
-    겨울 컬링 칸은 APK에서 확인한 내용(<a href="webview-app.html">01</a>)이에요.
-    무인선 관제 앱 · 보통 웹사이트 · Unity 게임 칸은 그런 프로그램의 흔한 구조를 예로 든 것이고, 코드에서 확인한 것은 아니에요. 무인선 앱의 실제 창구 이름은 그 앱의 코드 지도로 맞춰 봐야 해요.
-    "코드에서 보면"의 코드 한 줄도 흔한 모양을 보여 주는 예시예요.</div>
+    겨울 컬링 칸은 APK에서 확인한 내용이에요(<a href="webview-app.html">예시 페이지</a>).
+    무인선 관제 앱 · 보통 웹사이트 · Unity 게임 칸과 ⑥의 OS · 드라이버 층은 그런 프로그램의 흔한 구조를 예로 든 것이고, 코드에서 확인한 것은 아니에요. 무인선 앱의 실제 창구 이름은 그 앱의 코드 지도로 맞춰 봐야 해요.
+    ⑦의 코드 한 줄도 흔한 모양을 보여 주는 예시예요.</div>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -147,98 +129,119 @@
   const txt = (x, y, t, size, opt) => '<text x="' + x + '" y="' + y + '" font-size="' + (size || 12) + '"' + (opt || '') + '>' + esc(t) + '</text>';
   const ctr = ' text-anchor="middle"';
 
-  // 프로그램마다 자리는 같고 이름만 바뀐다 (무인선 · 웹 · Unity 칸은 흔한 구조의 예시)
+  // 프로그램마다 자리는 같고 이름만 바뀐다 (겨울 컬링 말고는 흔한 구조의 예시)
   const PROGS = [
-    { id: 'curl', name: '🥌 겨울 컬링', where: '📱 폰',
-      machine: ['GPU', '터치 화면', '저장 공간'],
-      vendor: ['WebView', '(폰에 깔린 크롬 엔진)', ''],
-      gate: '웹 표준 메뉴 (Web API)',
-      ours: ['🔌 index.html · ui.js', '📘 core.js', '⚙️ render/ (그릴 것 정리)'],
-      code: "ctx.drawImage(stone, x, y)",
-      say: '<b>다른 회사</b>는 WebView, <b>창구</b>는 웹 표준 메뉴예요. 우리 회사는 판단(<code>core.js</code>)과 순서(<code>ui.js</code>, <code>render/</code>)만 가지고 있어요. 자세한 건 <a href="webview-app.html">01</a>에서.' },
-    { id: 'usv', name: '🚢 무인선 관제 앱', where: '💻 PC + 바다',
-      machine: ['PC 화면 · GPU', '네트워크', '무인선 장비'],
-      vendor: ['크롬 (화면 그리기)', 'Node (파일 · 네트워크)', '바깥 서버 · 장비'],
-      gate: 'preload · IPC · 소켓',
-      ours: ['🔌 main.js · App.vue', '📘 .rules (판정)', '⚙️ 담기 · 울리기 · 그리기'],
-      code: "ipcRenderer.invoke('…')",
-      say: '<b>다른 회사</b>가 셋이에요 — 크롬, Node, 그리고 바다 위 장비. 그래서 <b>창구</b>도 여러 개예요(preload, 소켓). 그래도 우리 회사가 가진 건 똑같이 배선 · 지침서 · 장비예요.' },
-    { id: 'web', name: '🌐 보통 웹사이트', where: '🖥️ 내 PC + 서버',
-      machine: ['내 화면', '네트워크', '서버 디스크'],
-      vendor: ['브라우저', '서버 컴퓨터', '데이터베이스'],
-      gate: 'HTTP API · fetch · SQL',
-      ours: ['🔌 화면 배선', '📘 판단 규칙', '⚙️ 화면 그릴 것 정리'],
-      code: "fetch('/api/orders')",
-      say: '<b>다른 회사</b>가 두 건물에 나뉘어 있어요 — 내 PC의 브라우저, 멀리 있는 서버 · DB. 그 사이 <b>창구</b>가 HTTP API예요. 모양은 겨울 컬링과 같아요.' },
-    { id: 'unity', name: '🎮 Unity 폰 게임', where: '📱 폰',
-      machine: ['GPU', '터치 · 스피커', '저장 공간'],
-      vendor: ['Unity 엔진', '(물리 · 그리기 · 소리)', '안드로이드 / iOS'],
-      gate: '엔진 API · SDK',
-      ours: ['🔌 씬에 스크립트 붙이기', '📘 게임 규칙 스크립트', '⚙️ 그리기는 엔진이 대부분'],
-      code: "rb.AddForce(dir * power)",
-      say: '<b>다른 회사</b>(Unity 엔진)가 물리 · 그리기까지 많이 맡아 줘요. 그래서 우리 회사의 장비 칸이 작아지고, 지침서(게임 규칙)가 중심이 돼요. 그래도 세 자리는 그대로예요.' }
+    { id: 'curl', name: '🥌 겨울 컬링', vendorName: 'WebView', os: '안드로이드',
+      mach: ['GPU', '터치 화면', '저장 공간'], vend: ['WebView', '(크롬 엔진)'],
+      ours: ['🔌 ui.js', '📘 core.js', '⚙️ render/'], gate: '웹 표준 메뉴', code: 'ctx.drawImage(stone, x, y)',
+      ex: '손가락이 닿으면 <b>알림</b>이 ui.js로 오고 → core.js가 판단하고 → render/가 "스톤 그려"를 <b>부탁</b>해서 GPU가 그려요.' },
+    { id: 'usv', name: '🚢 무인선 관제 앱', vendorName: '크롬 · Node', os: 'Windows',
+      mach: ['PC 화면', '네트워크', '무인선 장비'], vend: ['크롬', 'Node', '바깥 서버'],
+      ours: ['🔌 main.js · App.vue', '📘 .rules (판정)', '⚙️ 담기 · 그리기'], gate: 'preload · 소켓', code: "ipcRenderer.invoke('…')",
+      ex: '배 위치가 소켓으로 들어오면 <b>알림</b> → 지침서가 판정 → 화면에 그려 달라고 <b>부탁</b>해요. 다른 회사가 여럿이라 창구도 여럿이에요.' },
+    { id: 'web', name: '🌐 보통 웹사이트', vendorName: '브라우저 · 서버', os: 'OS',
+      mach: ['내 화면', '네트워크', '서버 디스크'], vend: ['브라우저', '서버', 'DB'],
+      ours: ['🔌 화면 배선', '📘 판단 규칙', '⚙️ 그릴 것 정리'], gate: 'HTTP API', code: "fetch('/api/orders')",
+      ex: '버튼 클릭이 <b>알림</b>으로 오면 → fetch로 서버에 주문을 <b>부탁</b>하고 → 답이 오면 다시 <b>알림</b>으로 받아요.' },
+    { id: 'unity', name: '🎮 Unity 폰 게임', vendorName: 'Unity 엔진', os: '안드로이드',
+      mach: ['GPU', '터치 · 스피커', '저장 공간'], vend: ['Unity 엔진', '(물리 · 그리기)'],
+      ours: ['🔌 씬 · 스크립트', '📘 게임 규칙', '⚙️ (그리기는 엔진)'], gate: '엔진 API', code: 'rb.AddForce(dir * power)',
+      ex: '터치 <b>알림</b> → 게임 규칙이 판단 → <code>AddForce</code>로 엔진에 <b>부탁</b>. 엔진이 물리 · 그리기를 많이 맡아서 우리 장비 칸이 작아요.' }
   ];
-  let cur = 'curl', view = 'map';
+  const STEPS = ['① 우리 회사', '② 진짜 기계', '③ 다른 회사', '④ 벽과 창구', '⑤ 부탁 · 알림', '⑥ 회사 몇 겹', '⑦ 코드에서 보면'];
+  let cur = 'curl', step = 4, timer = null;
 
-  function draw() {
-    const p = PROGS.find((x) => x.id === cur), hide = view === 'code';
-    let s = '';
-    const col = (x, w, fill, title, lines, op) => {
-      let g = '<rect x="' + x + '" y="20" width="' + w + '" height="250" rx="12" fill="' + (hide ? 'var(--hide)' : fill) + '" stroke="var(--obj-line)"/>';
-      g += txt(x + w / 2, 44, title, 14, ctr + ' font-weight="700" fill="var(--text)"');
-      lines.forEach((l, i) => { if (l) g += '<rect x="' + (x + 12) + '" y="' + (64 + i * 46) + '" width="' + (w - 24) + '" height="32" rx="7" fill="var(--card)" stroke="var(--obj-line)"/>' + txt(x + w / 2, 85 + i * 46, l, 12, ctr + ' fill="var(--text)"'); });
-      return '<g opacity="' + op + '">' + g + '</g>';
+  // 단계마다 놓이는 칸 (오른쪽 끝은 늘 우리 회사, 좌표는 그림용)
+  function boxesFor(p) {
+    const others = step < 1 ? [] : step < 2 ? ['mach'] : step < 5 ? ['mach', 'vend'] : ['mach', 'drv', 'os', 'vend'];
+    const n = others.length, w = n ? (456 - 24 * (n - 1)) / n : 0;
+    const B = others.map((k, i) => ({ k, x: 10 + i * (w + 24), w }));
+    B.push({ k: 'ours', x: 490, w: 180 });
+    const LOOK = {
+      mach: ['📱 진짜 기계', 'var(--mach)', p.mach],
+      drv:  ['🔧 드라이버', 'var(--deep)', ['칩 신호로']],
+      os:   ['🏭 OS', 'var(--deep)', [p.os]],
+      vend: ['🏭 다른 회사', 'var(--vendor)', p.vend],
+      ours: ['🏢 우리 회사', 'var(--ours)', p.ours]
     };
-    // 진짜 기계 · 다른 회사
-    s += col(10, 140, 'var(--phone)', '📱 진짜 기계', p.machine, hide ? 0.25 : 1);
-    s += col(166, 184, 'var(--vendor)', '🏭 다른 회사', p.vendor, hide ? 0.25 : 1);
-    s += txt(80, 226, p.where, 12, ctr + ' fill="var(--muted)"' + (hide ? ' opacity="0.25"' : ''));
-    // 창구
-    s += '<rect x="364" y="60" width="62" height="200" rx="10" fill="var(--gate)" stroke="' + (hide ? 'var(--obj-line)' : 'var(--flow)') + '" stroke-width="' + (hide ? 1 : 2.5) + '"' + (hide ? ' stroke-dasharray="5 4"' : '') + '/>';
-    s += txt(395, 44, '🚪 창구', 14, ctr + ' font-weight="700" fill="var(--text)"');
-    // 우리 회사
-    s += '<rect x="440" y="20" width="232" height="250" rx="12" fill="var(--www)" stroke="var(--obj-line)" stroke-width="1.5"/>';
-    s += txt(556, 44, '🏢 우리 회사', 14, ctr + ' font-weight="700" fill="var(--text)"');
-    const COL = ['var(--wire)', 'var(--rule)', 'var(--gear)'];
-    p.ours.forEach((l, i) => {
-      s += '<rect x="452" y="' + (64 + i * 46) + '" width="208" height="32" rx="7" fill="var(--card)" stroke="' + COL[i] + '" stroke-width="2"/>' + txt(556, 85 + i * 46, l, 12, ctr + ' fill="var(--text)"');
-    });
-
-    if (!hide) {
-      // 부탁 (우리 → 기계) · 알림 (기계 → 우리)
-      s += '<path d="M450 216 H130" fill="none" stroke="var(--flow)" stroke-width="2.5" marker-end="url(#arrow)"/>';
-      s += '<rect x="250" y="203" width="80" height="18" rx="4" fill="var(--card)"/>' + txt(290, 216, '부탁', 12, ctr + ' fill="var(--flow)" font-weight="700"');
-      s += '<path d="M130 246 H450" fill="none" stroke="var(--rule)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>';
-      s += '<rect x="250" y="233" width="80" height="18" rx="4" fill="var(--card)"/>' + txt(290, 246, '알림 (쪽지)', 12, ctr + ' fill="var(--rule)" font-weight="700"');
-      s += txt(340, 300, '창구 이름: ' + p.gate, 15, ctr + ' font-weight="700" fill="var(--text)"');
-      s += txt(340, 324, '자리는 그대로, 이름만 바뀜', 12, ctr + ' fill="var(--muted)"');
-    } else {
-      // 코드에서 보이는 건 우리 회사의 한 줄뿐
-      s += '<rect x="452" y="208" width="208" height="46" rx="7" fill="var(--card)" stroke="var(--flow)" stroke-width="2.5"/>';
-      s += txt(556, 236, p.code, 12.5, ctr + ' fill="var(--flow)" font-weight="700" font-family="Consolas, monospace"');
-      s += '<rect x="156" y="131" width="204" height="28" rx="7" fill="var(--card)" stroke="var(--muted)"/>' + txt(258, 150, '🙈 여기부터는 코드에 안 보임', 13, ctr + ' font-weight="700" fill="var(--text)"');
-      s += txt(395, 170, '?', 28, ctr + ' font-weight="700" fill="var(--muted)"');
-      s += txt(340, 300, '코드에는 "그냥 함수 한 줄"로만 보여요', 15, ctr + ' font-weight="700" fill="var(--text)"');
-      s += txt(340, 324, '그 뒤의 창구 · 다른 회사 · 기계는 숨겨져 있음', 12, ctr + ' fill="var(--muted)"');
-    }
-
-    $('scene').innerHTML = '<g data-prog="' + cur + '" data-view="' + view + '">' + s + '</g>';
-    PROGS.forEach((x) => $('p-' + x.id).setAttribute('aria-pressed', x.id === cur));
-    $('vMap').setAttribute('aria-pressed', !hide);
-    $('vCode').setAttribute('aria-pressed', hide);
-    $('say').innerHTML = hide
-      ? '코드를 열면 <code>' + esc(p.code) + '</code> 같은 한 줄만 보여요. 이게 <b>창구에 부탁하는 것</b>이고, 그 뒤에 <b>다른 회사</b>와 <b>진짜 기계</b>가 일한다는 건 코드에 적혀 있지 않아요. 그래서 "그냥 함수"처럼 외우게 되고, 그래서 어려웠던 거예요. "🗺️ 배치도로 보면"을 눌러 가려진 걸 열어 보세요.'
-      : p.say;
+    return B.map((b) => Object.assign(b, { title: LOOK[b.k][0], fill: LOOK[b.k][1], items: LOOK[b.k][2] }));
   }
 
+  function draw() {
+    const p = PROGS.find((x) => x.id === cur), hide = step === 6, B = boxesFor(p);
+    let s = '';
+    // 칸
+    B.forEach((b) => {
+      const dim = hide && b.k !== 'ours';
+      let g = '<rect x="' + b.x + '" y="30" width="' + b.w + '" height="236" rx="12" fill="' + (dim ? 'var(--hide)' : b.fill) + '" stroke="var(--obj-line)"' + (b.k === 'ours' ? ' stroke-width="2"' : '') + '/>';
+      g += txt(b.x + b.w / 2, 54, b.title, 13, ctr + ' font-weight="700" fill="var(--text)"');
+      b.items.forEach((it, i) => {
+        const c = b.k === 'ours' ? ['var(--wire)', 'var(--rule)', 'var(--gear)'][i] : 'var(--obj-line)';
+        g += '<rect x="' + (b.x + 8) + '" y="' + (66 + i * 30) + '" width="' + (b.w - 16) + '" height="24" rx="6" fill="var(--card)" stroke="' + c + '"' + (b.k === 'ours' ? ' stroke-width="2"' : '') + '/>' +
+          txt(b.x + b.w / 2, 82 + i * 30, it, 11.5, ctr + ' fill="var(--text)"');
+      });
+      s += '<g data-box="' + b.k + '" opacity="' + (dim ? 0.3 : 1) + '">' + g + '</g>';
+    });
+    // 벽 · 창구: 칸과 칸 사이마다
+    for (let i = 0; i < B.length - 1; i++) {
+      const wx = B[i].x + B[i].w + 12, door = step >= 3;
+      s += '<line x1="' + wx + '" y1="24" x2="' + wx + '" y2="272" stroke="var(--wall)" stroke-width="7" stroke-linecap="round"/>';
+      if (door) s += '<rect data-door="' + i + '" x="' + (wx - 11) + '" y="162" width="22" height="64" rx="4" fill="var(--gate)" stroke="var(--obj-line)"' + (hide ? ' stroke-dasharray="4 3"' : '') + '/>' + txt(wx, 152, '🚪', 13, ctr);
+    }
+    const lastWall = B.length > 1 ? B[B.length - 2].x + B[B.length - 2].w + 12 : null;
+    if (step >= 3 && lastWall !== null) s += txt(lastWall, 292, '🚪 창구: ' + p.gate, 12, ctr + ' font-weight="700" fill="var(--text)"');
+
+    if (step === 1 || step === 2) {
+      // 아직 문이 없음: 직접 손을 뻗어도 벽에 막힘
+      s += '<path d="M600 194 H' + (lastWall + 8) + '" fill="none" stroke="var(--flow)" stroke-width="2.5" marker-end="url(#arrow)"/>';
+      s += txt(lastWall, 199, '✖', 18, ctr + ' fill="var(--flow)" font-weight="700"');
+      s += txt(560, 224, '직접 못 만짐', 12, ctr + ' fill="var(--flow)" font-weight="700"');
+    }
+    if (step === 4 || step === 5) {
+      const left = B[0].x + B[0].w;
+      s += '<path d="M490 182 H' + (left + 2) + '" fill="none" stroke="var(--flow)" stroke-width="2.5" marker-end="url(#arrow)"/>';
+      s += '<path d="M' + left + ' 210 H488" fill="none" stroke="var(--back)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>';
+      s += '<line x1="40" y1="318" x2="76" y2="318" stroke="var(--flow)" stroke-width="2.5" marker-end="url(#arrow)"/>' + txt(84, 322, '부탁 = 🔘 버튼 — 누르면 지금 시킴 (우리 → 기계)', 12, ' fill="var(--text)"');
+      s += '<line x1="40" y1="342" x2="76" y2="342" stroke="var(--back)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>' + txt(84, 346, '알림 = 🔌 소켓에 꽂아 둔 쪽지 — 나중에 불러 줌 (기계 → 우리)', 12, ' fill="var(--text)"');
+    }
+    if (step === 0) s += txt(245, 150, '아직 아무것도 없음 — 우리 코드만 있어요', 13, ctr + ' fill="var(--muted)"');
+    if (hide) {
+      s += '<rect x="498" y="176" width="164" height="40" rx="7" fill="var(--card)" stroke="var(--flow)" stroke-width="2.5"/>' + txt(580, 201, p.code, 11.5, ctr + ' fill="var(--flow)" font-weight="700" font-family="Consolas, monospace"');
+      s += '<rect x="128" y="234" width="220" height="30" rx="7" fill="var(--card)" stroke="var(--muted)"/>' + txt(238, 254, '🙈 여기서부터는 코드에 안 보임', 13, ctr + ' font-weight="700" fill="var(--text)"');
+      s += txt(340, 330, '코드에는 "그냥 함수 한 줄"로만 보여요', 15, ctr + ' font-weight="700" fill="var(--text)"');
+    }
+
+    $('scene').innerHTML = '<g data-step="' + step + '" data-prog="' + cur + '">' + s + '</g>';
+    STEPS.forEach((x, i) => $('st' + i).setAttribute('aria-pressed', i === step));
+    PROGS.forEach((x) => $('p-' + x.id).setAttribute('aria-pressed', x.id === cur));
+    $('say').innerHTML = [
+      '① 우리가 직접 만드는 건 <b>🏢 우리 회사</b>뿐이에요. 🔌 배선(순서 · 잇기), 📘 지침서(판단), ⚙️ 장비(부탁할 일 정리) — 이게 전부예요.',
+      '② 그런데 실제로 그리고 · 받고 · 담는 건 <b>📱 진짜 기계</b>(' + p.mach.join(' · ') + ')예요. 우리 코드는 이걸 <b>직접 못 만져요</b> — 사이에 <b>벽</b>이 있어요.',
+      '③ 기계를 다루는 건 <b>🏭 다른 회사</b>(' + p.vendorName + ')예요. 이 회사와 우리 사이에도 벽이 있어서 <b>서로 안을 몰라요</b>. 몰라도 되게 일부러 세운 벽이에요.',
+      '④ 벽마다 <b>약속된 구멍</b>이 하나씩 나 있어요 = <b>🚪 창구</b>(복도 장비). 정해진 메뉴(' + p.gate + ')로만 오가고, 창구는 <b>넘겨주기만</b> 해요 — 판단은 양쪽 끝에서.',
+      '⑤ 창구로는 두 방향이 오가요. <b>부탁</b>은 🔘 버튼(지금 시킴), <b>알림</b>은 🔌 소켓에 꽂아 둔 쪽지(나중에 불러 줌). ' + p.ex,
+      '⑥ 사실 다른 회사도 또 다른 회사에 부탁해요 — ' + esc(p.vendorName) + ' → ' + p.os + ' → 드라이버 → 기계. 회사마다 <b>바로 옆 회사의 창구에만</b> 부탁해서, 우리는 OS나 드라이버를 몰라도 돼요. 기계가 달라도 같은 코드가 도는 이유예요.',
+      '⑦ 그런데 코드를 열면 <code>' + esc(p.code) + '</code> 같은 <b>한 줄</b>만 보여요. 이게 창구에 부탁하는 거라는 것도, 그 뒤에 벽과 회사 몇 겹과 기계가 있다는 것도 코드엔 안 적혀 있어요. 그래서 "그냥 함수"처럼 외우게 됐고, 그래서 어려웠던 거예요.'
+    ][step];
+  }
+
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  STEPS.forEach((name, i) => {
+    const b = document.createElement('button');
+    b.id = 'st' + i; b.textContent = name;
+    b.addEventListener('click', () => { stop(); step = i; draw(); });
+    $('stepBtns').appendChild(b);
+  });
   PROGS.forEach((p) => {
     const b = document.createElement('button');
     b.id = 'p-' + p.id; b.textContent = p.name;
     b.addEventListener('click', () => { cur = p.id; draw(); });
     $('progBtns').appendChild(b);
   });
-  $('vMap').addEventListener('click', () => { view = 'map'; draw(); });
-  $('vCode').addEventListener('click', () => { view = 'code'; draw(); });
+  $('play').addEventListener('click', () => {
+    stop(); step = 0; draw();
+    timer = setInterval(() => { if (step >= STEPS.length - 1) return stop(); step++; draw(); }, 3000);
+  });
   draw();
 </script>
 </body>
